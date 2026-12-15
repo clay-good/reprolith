@@ -12,8 +12,8 @@ reproduced, partially, or not — for each result, with the reason.
 
 That is what it is *for*, and it is worth being exact about how much of it is done today.
 
-Of the forty-five published certificates, **four** check a reconstruction against numbers read
-from one paper's own tables — one for each model that paper deposited. (Six more are checked
+Of the forty-six published certificates, **four** check a reconstruction against numbers read
+from one paper's own tables — one for each model that paper deposited. (Seven more are checked
 against published numbers too, and the count below says which.) Between them they carry **two
 hundred claims**. One hundred and seventy are
 numbers the paper's own model reports in its tables: ten tissues at 500, 1000 and 1500 mg after a
@@ -106,6 +106,20 @@ the BioModels curation image shows too. The serum line is read and not claimed: 
 vertical stroke inside one pixel column, the defect that keeps 535's Figure 4c unpublished. Both
 claims rest on the hours clock read for 537. Blocked goes from 22 to 21.
 
+**An eleventh is a panel whose doses are drawn inside one pixel column.** Dwivedi et al. 2014's
+Figure 4c plots the anti-IL-6 deposit's serum antibody under 500 and 200 mg every four weeks, and
+each dose is a vertical stroke from trough to peak. A reading of points skipped those columns and
+interpolated across them, a ramp the figure never draws, so the claims failed at every dose whatever
+the model did (worst point 1.8 of scale). The digitizer now records such a column as the range it
+covers (`"vertical_strokes": "as extents"`), and a sample in its slice is judged against that range:
+a run inside it agrees, one outside it misses by its distance to the nearer end. How precisely the
+slice sits along x is **measured off the picture**: the figure's two lines jump for one dose up to
+two columns apart (week 8; the same column at weeks 0 and 4), so a stroke is placed to two columns.
+BIOMD0000000535 then reproduces both curves (normalized distance 0.005 and 0.012), qualified by the
+same hours clock. What this figure can see is stated with it: half the dose and 1.4 times it are not
+reproductions, but anything from 0.7 to 1.3 times it passes, because the digitized-figure band is
+wide against a curve whose tails are small on a 1,400 nmol/l axis. Blocked goes from 21 to 20.
+
 **Not one of the metformin four is a clean pass, and the reason is a unit.** All four of that paper's
 deposited models declare their time unit as 3600·10² seconds — one hundred hours. An area read off
 such a model is, by the model's own units, in nmol·(100 h)/mL, where every table the paper prints
@@ -171,8 +185,8 @@ model's maximal growth rate of **0.873922**, which the publication that distribu
 reports — that certificate also carries the **essential genes and reactions** of the same model,
 checked element for element against COBRApy's single-deletion answer — and the seven basin sizes
 Li et al. 2004 publish for the yeast cell-cycle network, how many initial states reach each of its
-steady states, all seven reproduced exactly. Twelve against a
-publication, then — counting the two acetaminophen models' figures, the FAAH inhibitor's, both anti-IL-6 antibody models' and the 5-lipoxygenase inhibitor's — and thirty-three against a tool or against mathematics — one certificate, the
+steady states, all seven reproduced exactly. Thirteen against a
+publication, then — counting the two acetaminophen models' figures, the FAAH inhibitor's, the three anti-IL-6 antibody models' and the 5-lipoxygenase inhibitor's — and thirty-three against a tool or against mathematics — one certificate, the
 E. coli core one, in both counts, because its growth rate is a publication's number and its two
 essential sets are COBRApy's answers for the same file —
 counted from the certificates themselves by `tests/test_reference_provenance.py`, because this
@@ -696,7 +710,7 @@ With the extra installed the full loop runs end to end: a dossier compiles to SB
 scope-flagged certificate. The blind PK/PD self-validation set lives in
 [`datasets/pkpd_test_set.json`](../datasets/pkpd_test_set.json), labelled from BioModels'
 curation status — which is also the accession prefix, so read that run as evidence of abstention
-discipline (21 abstentions, and seven verdicts stricter than their label — a withheld pass, never
+discipline (20 abstentions, and eight verdicts stricter than their label — a withheld pass, never
 a false one) rather than of blind classification skill; the dataset and
 [docs/self-validation.md](self-validation.md) both spell out why.
 
@@ -935,7 +949,7 @@ That last number is the ranking, so the value four published results rest on is 
 you see and not the twentieth.
 
 It says how much of the corpus each value reaches, because a count of unreviewed values read
-against the size of the repository is its own overstatement: six values under **6 of the 45**
+against the size of the repository is its own overstatement: six values under **7 of the 46**
 standing certificates, not under all of them.
 
 It prints in two parts, and the second is the one worth reading first — or it did. It is where

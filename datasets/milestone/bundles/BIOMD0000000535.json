@@ -1,0 +1,63 @@
+{
+  "assumptions": [
+    {
+      "alternatives": [
+        "the SBML default of seconds, under which twelve weeks is 7,257,600 time units and every dose fires inside the first hour of the figure"
+      ],
+      "attributed_to": "reprolith",
+      "basis": "the events settle it: the doses the paper gives every four weeks fire at time >= 0.1, 672 and 1344, which are weeks 0, 4 and 8 in hours, and the regimen the deposit encodes is the paper's only under that reading",
+      "chosen": "take the model's time to be hours",
+      "description": "the deposit declares no time unit, which in SBML Level 2 is the second, where its dosing events are written in hours",
+      "id": "undeclared-time-unit-read-as-hours",
+      "load_bearing": true,
+      "verification_item": null
+    }
+  ],
+  "engine_pin": {
+    "algorithm": "deterministic-lsoda (judge rev 5bc437ab30ab)",
+    "engine": "copasi",
+    "version": "4.46.300 (Source)"
+  },
+  "entry": "BIOMD0000000535",
+  "mismatches": null,
+  "model": {
+    "detected_format": "sbml",
+    "filename": "worked_examples/Dwivedi2014_IL6_antibody.xml",
+    "validates": true
+  },
+  "non_reconstructable": [],
+  "origin": "author-supplied",
+  "recipe": [
+    {
+      "claim_id": "fig4c-Ab-500mg",
+      "metric": "curve",
+      "output": "[mwf345ed7a_0622_403c_b816_c8749a2c9ded]",
+      "parameter_overrides": {
+        "Dose": 500.0
+      },
+      "protocol": "Dwivedi et al. 2014, Fig 4c (simulated serum anti-IL-6 antibody), serum anti-IL-6 antibody, 500 mg every 4 weeks (red line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, faint open axes, vertical strokes as extents; tick labels read by eye); 97 points, its own interpolation spending 53% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672 for week 4 and >= 1344 for week 8; 168 h to the week)",
+      "steps": 1972,
+      "time_span": "0-1972",
+      "window": [
+        30.0,
+        1972.0
+      ]
+    },
+    {
+      "claim_id": "fig4c-Ab-200mg",
+      "metric": "curve",
+      "output": "[mwf345ed7a_0622_403c_b816_c8749a2c9ded]",
+      "parameter_overrides": {
+        "Dose": 200.0
+      },
+      "protocol": "Dwivedi et al. 2014, Fig 4c (simulated serum anti-IL-6 antibody), serum anti-IL-6 antibody, 200 mg every 4 weeks (cyan line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, faint open axes, vertical strokes as extents; tick labels read by eye); 165 points, its own interpolation spending 76% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672 for week 4 and >= 1344 for week 8; 168 h to the week)",
+      "steps": 1972,
+      "time_span": "0-1972",
+      "window": [
+        30.0,
+        1972.0
+      ]
+    }
+  ],
+  "source_dossier": "BIOMD0000000535"
+}

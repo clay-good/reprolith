@@ -268,6 +268,10 @@ class DossierClaim:
     #: *read*, not in what it computes; so they are recorded beside the footprint, by the same
     #: curator who recorded the assumption, and never inferred from the claim's text.
     rests_on_assumptions: frozenset[str] = frozenset()
+    #: Samples of ``reference_data`` the source shows as a range, not a value, as
+    #: ``(index, low, high)``: a figure's vertical stroke. The value stored at such an index is
+    #: the reading's interpolation and is not what the sample is judged against.
+    reference_bounds: tuple[tuple[int, float, float], ...] = ()
 
     def __post_init__(self) -> None:
         if not self.id.strip():
@@ -313,6 +317,9 @@ class DossierClaim:
         if self.rests_on_assumptions:
             # Omitted when empty, for the same reason and with the same effect on digests.
             record["rests_on_assumptions"] = sorted(self.rests_on_assumptions)
+        if self.reference_bounds:
+            # Omitted when empty, likewise.
+            record["reference_bounds"] = [list(b) for b in self.reference_bounds]
         return record
 
 

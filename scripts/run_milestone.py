@@ -175,6 +175,7 @@ def main() -> None:
                 source_location=curve.cited_source,
                 reference_kind=ReferenceKind.DIGITIZED_FIGURE,
                 reference_data=curve.reference,
+                reference_bounds=curve.bounds,
                 footprint=footprints[curve.species],
                 footprint_origin=FootprintOrigin.DERIVED if footprints[curve.species] else None,
                 rests_on_assumptions=frozenset(record.get("rests_on_assumptions", ())),

@@ -157,6 +157,13 @@ class DigitizedSeries:
     x_axis: Axis
     y_axis: Axis
     points: tuple[tuple[float, float], ...]
+    #: Columns where the line is drawn straight up or down — a dose, a bolus — each as
+    #: ``(x_from, x_to, y_low, y_high)``: the slice of x it fills and the values it covers there.
+    #: Such a column holds no single value, and the curve passes through every value in it.
+    strokes: tuple[tuple[float, float, float, float], ...] = ()
+    #: How precisely the picture places a stroke along x, measured from the picture itself (how
+    #: far apart its lines draw jumps that sit together); required when there are strokes.
+    strokes_located_within: float = 0.0
 
     def __post_init__(self) -> None:
         for field_name in ("claim_id", "figure", "curve", "digitizer"):
@@ -186,6 +193,54 @@ class DigitizedSeries:
                     "along the axis, and two readings at one x are two values for one place"
                 )
             previous = x
+        for x_from, x_to, low, high in self.strokes:
+            if not (x_from < x_to and low <= high):
+                raise ValueError(
+                    f"'{self.curve}' has a stroke [{x_from}, {x_to}] x [{low}, {high}] that is not "
+                    "a slice of x and a range of values"
+                )
+            if not all(self.x_axis.contains(x) for x in (x_from, x_to)) or not all(
+                self.y_axis.contains(y) for y in (low, high)
+            ):
+                raise ValueError(f"'{self.curve}' has a stroke outside its own axes")
+        if self.strokes and not (
+            math.isfinite(self.strokes_located_within) and self.strokes_located_within > 0.0
+        ):
+            raise ValueError(
+                f"'{self.curve}' records strokes and not how precisely the picture places them: "
+                "a stroke's position is only as good as the picture draws it"
+            )
+
+    def stroke_bounds(self, times: Sequence[float]) -> tuple[tuple[int, float, float], ...]:
+        """The samples of ``times`` that fall in a stroke's slice, and the values that slice shows.
+
+        A stroke is a jump the picture draws inside one column, so it says the curve covers every
+        value from its foot to its top somewhere in that slice — not where in it. The slice is
+        widened over any neighbouring column the reading holds no point in (the line hidden or
+        unreadable there, so the jump could be in it), then by how precisely this picture places a
+        stroke at all. Its values are the stroke's extent together with the read points inside the
+        widened slice, since the curve also passes through those. A sample in a slice is judged
+        against that range — a model inside it agrees with the picture, one outside misses by its
+        distance — rather than against an interpolation across a jump the picture does not draw.
+        """
+        xs = [x for x, _ in self.points]
+        slices = []
+        for x_from, x_to, low, high in self.strokes:
+            column = x_to - x_from
+            while x_from - column > xs[0] and not any(x_from - column < x < x_from for x in xs):
+                x_from -= column
+            while x_to + column < xs[-1] and not any(x_to < x < x_to + column for x in xs):
+                x_to += column
+            x_from -= self.strokes_located_within
+            x_to += self.strokes_located_within
+            near = [y for x, y in self.points if x_from <= x <= x_to]
+            slices.append((x_from, x_to, min([low, *near]), max([high, *near])))
+        bounds = []
+        for index, time in enumerate(times):
+            held = [(low, high) for x_from, x_to, low, high in slices if x_from <= time <= x_to]
+            if held:
+                bounds.append((index, min(a for a, _ in held), max(b for _, b in held)))
+        return tuple(bounds)
 
     @property
     def span(self) -> tuple[float, float]:
@@ -249,6 +304,8 @@ class DigitizedSeries:
             "x_axis": self.x_axis.to_dict(),
             "y_axis": self.y_axis.to_dict(),
             "points": [[x, y] for x, y in self.points],
+            **({"strokes": [list(s) for s in self.strokes],
+                "strokes_located_within": self.strokes_located_within} if self.strokes else {}),
         }
 
 
@@ -332,6 +389,16 @@ def read_digitized_figure(text: str) -> tuple[DigitizedSeries, ...]:
                 f"{figure}'s series '{entry.get('curve', '?')}' has a point that is not an "
                 "[x, y] pair of numbers"
             ) from None
+        try:
+            strokes = tuple(
+                (float(a), float(b), float(c), float(d))
+                for a, b, c, d in entry.get("strokes", ())
+            )
+        except (TypeError, ValueError):
+            raise ValueError(
+                f"{figure}'s series '{entry.get('curve', '?')}' has a stroke that is not "
+                "[x_from, x_to, y_low, y_high]"
+            ) from None
         read.append(DigitizedSeries(
             claim_id=str(entry.get("claim", "")),
             figure=figure,
@@ -340,6 +407,8 @@ def read_digitized_figure(text: str) -> tuple[DigitizedSeries, ...]:
             x_axis=x_axis,
             y_axis=y_axis,
             points=pairs,
+            strokes=strokes,
+            strokes_located_within=float(record.get("strokes_located_within", 0.0)),
         ))
     paired = [s.claim_id for s in read]
     duplicated = sorted({c for c in paired if paired.count(c) > 1})
@@ -600,6 +669,8 @@ def in_time_unit(series: DigitizedSeries, *, factor: float, unit: str) -> Digiti
             scale=axis.scale,
         ),
         points=tuple((x * factor, y) for x, y in series.points),
+        strokes=tuple((a * factor, b * factor, c, d) for a, b, c, d in series.strokes),
+        strokes_located_within=series.strokes_located_within * factor,
     )
 
 

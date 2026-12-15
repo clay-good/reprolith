@@ -1,0 +1,71 @@
+{
+  "assessments": [
+    {
+      "assumption_qualified": true,
+      "claim_id": "fig4c-Ab-500mg",
+      "discrepancy": "normalized distance 0.0050, worst point 0.0372 of reference scale (pass budget 0.4000)",
+      "fault_hypothesis": null,
+      "implicated": null,
+      "level": "simulation",
+      "method": "curve-normalized-distance",
+      "protocol": "duration=1972.0, steps=1972, read=[mwf345ed7a_0622_403c_b816_c8749a2c9ded] curve, judged over [30.0, 1972.0]; 282 sample(s) inside a drawn vertical stroke judged against the range it covers, overrides: Dose=500.0",
+      "quantity": "free anti-IL-6 antibody in serum, nmol/l, over the first 1,972 hours of 500 mg given every four weeks (Figure 4c, red line): Dose set to 500, the deposit shipping 300 and its dosing events adding Dose at weeks 0, 4 and 8. Each dose is drawn as a vertical stroke, and the samples in a stroke's slice are judged against the range it covers.",
+      "reference_kind": "digitized-figure",
+      "root_cause": null,
+      "source_location": "Dwivedi et al. 2014, Fig 4c (simulated serum anti-IL-6 antibody), serum anti-IL-6 antibody, 500 mg every 4 weeks (red line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, faint open axes, vertical strokes as extents; tick labels read by eye); 97 points, its own interpolation spending 53% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672 for week 4 and >= 1344 for week 8; 168 h to the week)",
+      "tolerance": "reproduced<=0.2, partial<=0.4 (class-default)",
+      "tolerance_source": "class-default",
+      "verdict": "reproduced"
+    },
+    {
+      "assumption_qualified": true,
+      "claim_id": "fig4c-Ab-200mg",
+      "discrepancy": "normalized distance 0.0119, worst point 0.0308 of reference scale (pass budget 0.4000)",
+      "fault_hypothesis": null,
+      "implicated": null,
+      "level": "simulation",
+      "method": "curve-normalized-distance",
+      "protocol": "duration=1972.0, steps=1972, read=[mwf345ed7a_0622_403c_b816_c8749a2c9ded] curve, judged over [30.0, 1972.0]; 227 sample(s) inside a drawn vertical stroke judged against the range it covers, overrides: Dose=200.0",
+      "quantity": "free anti-IL-6 antibody in serum, nmol/l, over the first 1,972 hours of 200 mg given every four weeks (Figure 4c, cyan line): Dose set to 200, the deposit shipping 300 and its dosing events adding Dose at weeks 0, 4 and 8. Each dose is drawn as a vertical stroke, and the samples in a stroke's slice are judged against the range it covers.",
+      "reference_kind": "digitized-figure",
+      "root_cause": null,
+      "source_location": "Dwivedi et al. 2014, Fig 4c (simulated serum anti-IL-6 antibody), serum anti-IL-6 antibody, 200 mg every 4 weeks (cyan line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, faint open axes, vertical strokes as extents; tick labels read by eye); 165 points, its own interpolation spending 76% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672 for week 4 and >= 1344 for week 8; 168 h to the week)",
+      "tolerance": "reproduced<=0.2, partial<=0.4 (class-default)",
+      "tolerance_source": "class-default",
+      "verdict": "reproduced"
+    }
+  ],
+  "assumptions": [
+    {
+      "alternatives": [
+        "the SBML default of seconds, under which twelve weeks is 7,257,600 time units and every dose fires inside the first hour of the figure"
+      ],
+      "attributed_to": "reprolith",
+      "basis": "the events settle it: the doses the paper gives every four weeks fire at time >= 0.1, 672 and 1344, which are weeks 0, 4 and 8 in hours, and the regimen the deposit encodes is the paper's only under that reading",
+      "chosen": "take the model's time to be hours",
+      "description": "the deposit declares no time unit, which in SBML Level 2 is the second, where its dosing events are written in hours",
+      "id": "undeclared-time-unit-read-as-hours",
+      "load_bearing": true,
+      "verification_item": null
+    }
+  ],
+  "engine_pin": {
+    "algorithm": "deterministic-lsoda (judge rev 5bc437ab30ab)",
+    "engine": "copasi",
+    "version": "4.46.300 (Source)"
+  },
+  "gap_report": [
+    "unit not stated by the artifact: units \u2014 43 of 82 extracted values state no unit in the artifact (Dose, kCRPDecay, kIL6Decay, kIL6Synth, kRAct, \u2026); their magnitudes are recorded, their units are not"
+  ],
+  "overall": "partially-reproduced",
+  "paper": {
+    "doi": "10.1038/psp.2013.64",
+    "pubmed_id": null,
+    "title": "Dwivedi2014 - Crohns IL6 Disease model - Anti-IL6 Antibody"
+  },
+  "scope": {
+    "human": "This certificate attests only to the computational reproducibility of the paper's own results. It makes no claim about biological correctness, model appropriateness, or fitness for any clinical or therapeutic decision.",
+    "machine": "reproducible-not-correct-not-clinical"
+  },
+  "supersedes": null
+}

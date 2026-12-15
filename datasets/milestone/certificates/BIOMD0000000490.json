@@ -3,7 +3,7 @@
     {
       "assumption_qualified": false,
       "claim_id": "fig3a-FEV1-ZL400",
-      "discrepancy": "normalized distance 0.0219, worst point 0.1042 of reference scale (pass budget 0.4000)",
+      "discrepancy": "normalized distance 0.0219, worst point 0.1043 of reference scale (pass budget 0.4000)",
       "fault_hypothesis": null,
       "implicated": null,
       "level": "simulation",
@@ -37,7 +37,7 @@
     {
       "assumption_qualified": false,
       "claim_id": "fig3a-FEV1-ZL800",
-      "discrepancy": "normalized distance 0.0239, worst point 0.1007 of reference scale (pass budget 0.4000)",
+      "discrepancy": "normalized distance 0.0239, worst point 0.1006 of reference scale (pass budget 0.4000)",
       "fault_hypothesis": null,
       "implicated": null,
       "level": "simulation",
@@ -54,7 +54,7 @@
     {
       "assumption_qualified": false,
       "claim_id": "fig3a-FEV1-ZL1000",
-      "discrepancy": "normalized distance 0.0222, worst point 0.1378 of reference scale (pass budget 0.4000)",
+      "discrepancy": "normalized distance 0.0222, worst point 0.1377 of reference scale (pass budget 0.4000)",
       "fault_hypothesis": null,
       "implicated": null,
       "level": "simulation",
@@ -83,7 +83,7 @@
     }
   ],
   "engine_pin": {
-    "algorithm": "deterministic-lsoda (judge rev 044d2bceccb9)",
+    "algorithm": "deterministic-lsoda (judge rev 5bc437ab30ab)",
     "engine": "copasi",
     "version": "4.46.300 (Source)"
   },

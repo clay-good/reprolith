@@ -1,0 +1,67 @@
+{
+ "image": "psp201364f4.jpg",
+ "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3910013/supplementaryFiles",
+ "description": "Dwivedi et al. 2014, Figure 4c: the anti-IL-6 deposit's simulated serum antibody under 500 mg and 200 mg every four weeks for twelve weeks. The image is the publisher's JPEG, unmodified (CC BY-NC-ND 3.0). Its axes are an L in grey (0.44 of black, measured), located in the faint open-axes mode; its x ticks are drawn into the panel and its y ticks out of it, stated per axis. Tick labels read by eye: 0-12 weeks by 2, and 200-1,400 nmol/l by 200. The legend inside the panel is blanked. Line colours are the darkest third of each hue's pixels in the plotting area. Every dose is drawn as a vertical stroke inside one pixel column, which is recorded as the extent it covers ('vertical_strokes': 'as extents') rather than given one value; how precisely the picture places a stroke is measured from it: the two lines' jumps for one dose are drawn up to two columns apart.",
+ "defaults": {
+  "digitizer": "scripts/digitize_figure_panels.py (colour trace, faint open axes, vertical strokes as extents; tick labels read by eye)",
+  "x_unit": "week",
+  "y_unit": "nmol/l",
+  "axes": "open-faint",
+  "ticks": {
+   "x": "inside",
+   "y": "outside"
+  },
+  "vertical_strokes": "as extents"
+ },
+ "panels": [
+  {
+   "panel": "4c",
+   "figure": "Dwivedi et al. 2014, Fig 4c (simulated serum anti-IL-6 antibody)",
+   "crop": [
+    576,
+    0,
+    777,
+    210
+   ],
+   "x_ticks": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+   ],
+   "y_ticks": [
+    200,
+    400,
+    600,
+    800,
+    1000,
+    1200,
+    1400
+   ],
+   "blank": [
+    [
+     139,
+     20,
+     201,
+     52
+    ]
+   ],
+   "reading": "fig4c.json",
+   "series": [
+    {
+     "claim": "fig4c-Ab-500mg",
+     "curve": "serum anti-IL-6 antibody, 500 mg every 4 weeks (red line)",
+     "colour": "#CC4F55"
+    },
+    {
+     "claim": "fig4c-Ab-200mg",
+     "curve": "serum anti-IL-6 antibody, 200 mg every 4 weeks (cyan line)",
+     "colour": "#71BFBF"
+    }
+   ]
+  }
+ ]
+}

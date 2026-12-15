@@ -306,6 +306,71 @@ _FRAME_COLUMN_SHARE = 0.9
 _THIN_PX = 6
 
 
+#: A stroke taller than this in one column is the line drawn straight up or down — a dose, a
+#: bolus, an event — rather than a steep stretch of it: three flat stroke widths.
+_STROKE_PX = 3 * _THIN_PX
+
+
+def _stroke(own: np.ndarray, over: np.ndarray) -> tuple[int, int] | None:
+    """The first and last row of a vertical stroke this line draws in one column, if it draws one.
+
+    A line that jumps inside one column of the picture — an instantaneous dose — is a stroke from
+    the value before the jump to the value after it, and the picture says the curve passes through
+    every value in between during that column's slice of time. A single centre is half the jump,
+    and skipping the column hands it to an interpolation the picture does not show; the extent is
+    what is drawn. Where a line drawn later covers part of the stroke, the hidden part could be
+    anywhere under the covering ink, so the stroke runs over the covering ink it touches.
+    """
+    mine = np.nonzero(own)[0]
+    if mine.size == 0:
+        return None
+    inked = np.nonzero((own + over) > 0)[0]
+    # Runs of inked rows, bridging gaps no wider than two strokes touch across.
+    runs, start = [], inked[0]
+    for previous, row in zip(inked, inked[1:]):
+        if row - previous > _TOUCHING_PX + 1:
+            runs.append((start, previous))
+            start = row
+    runs.append((start, inked[-1]))
+    held = [(a, b) for a, b in runs if ((mine >= a) & (mine <= b)).any()]
+    first, last = min(a for a, _ in held), max(b for _, b in held)
+    if last - first + 1 <= _STROKE_PX:
+        return None
+    return int(first), int(last)
+
+
+def _stroke_spread(strokes: list[list[list[float]]], column: float) -> float:
+    """How far apart, in x, two lines draw the jumps nearest each other: the picture's own measure
+    of where a vertical stroke is.
+
+    Two lines dosed at one time are drawn jumping at one place only to the pixel the plotting
+    program rounded each to, and on Dwivedi et al. 2014's Figure 4c the 500 mg line jumps two
+    columns after the 200 mg line at week 8 and in the same column at weeks 0 and 4. Each line's
+    run of stroke columns is a jump; each jump is paired with the nearest jump of every other line,
+    and the widest pairing gap is how precisely this picture places a jump. A pairing further
+    than four columns is two different events, not one drawn twice, and is not counted. With one
+    line there is nothing to compare, and the caller's floor of one column stands.
+    """
+    starts = []
+    for line in strokes:
+        jumps: list[float] = []
+        previous_end = 0.0
+        for x_lo, x_hi, _, _ in line:
+            if not jumps or x_lo - previous_end > column / 2:
+                jumps.append(x_lo)
+            previous_end = x_hi
+        starts.append(jumps)
+    spread = 0.0
+    for i, mine in enumerate(starts):
+        for other in starts[i + 1:]:
+            for x in mine:
+                if other:
+                    gap = min(abs(x - y) for y in other)
+                    if gap <= 4 * column:
+                        spread = max(spread, gap)
+    return spread
+
+
 def _centre(rows: np.ndarray, weights: np.ndarray) -> float:
     return float((rows * weights).sum() / weights.sum())
 
@@ -451,7 +516,15 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
         top, bottom, left, right = _open_axes(ink)
     else:
         top, bottom, left, right = _frame(ink)
-    inside = panel.get("ticks", "outside") == "inside"
+    # Which way each axis's ticks are drawn: one word for both, or {"x": ..., "y": ...} for a
+    # figure that draws them differently — Dwivedi et al. 2014's Figure 4c puts its x ticks inside
+    # the panel and its y ticks outside it.
+    drawn_ticks = panel.get("ticks", "outside")
+    x_inside, y_inside = (
+        (drawn_ticks.get(axis, "outside") == "inside" for axis in ("x", "y"))
+        if isinstance(drawn_ticks, dict) else (drawn_ticks == "inside",) * 2
+    )
+    inside = x_inside or y_inside
 
     # Ticks sit just outside the frame — left of it for y, below it for x — or, when the manifest
     # says the figure draws them inward, just inside it. An open axis ends at its last tick, so
@@ -468,24 +541,33 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     # it lies against the axis line's own anti-aliased edge, which is grey ink the whole length of
     # the axis, and JPEG ringing where a coloured line crosses the axis lifts that edge over the
     # threshold — on Dwivedi et al. 2014 it read as a tick at row 117, between two real ones.
-    y_band = slice(int(left) + 3, int(left) + 7) if inside else slice(int(left) - 4, int(left))
+    if y_inside:
+        y_band = slice(int(left) + 3, int(left) + 7)
+    elif y_dark < 1.0:
+        # A faint axis is one pixel wide, and its outward ticks end at different distances from
+        # it: within a pixel of its centre on Demin et al. 2013, two pixels short on Dwivedi et
+        # al. 2014's Figure 4c, whose seven fall one column outside a four-column band. Five
+        # columns ending at the line find every tick on both.
+        y_band = slice(int(left) - 5, int(left))
+    else:
+        y_band = slice(int(left) - 4, int(left))
     if covered:
         # Under the curves the axis column is coloured ink, which counts as none, so a tick drawn
         # over it is the darkest thing there and the band takes the column in. Along the visible
         # stub the column is the axis itself, a run a tick would only merge into, so the scan
         # starts below it.
-        y_band = slice(int(left), int(left) + 4) if inside else slice(int(left) - 4, int(left) + 1)
+        y_band = slice(int(left), int(left) + 4) if y_inside else slice(int(left) - 4, int(left) + 1)
         y_lo = stub_end + 1
     y_profile = ink[y_lo:y_hi, y_band].sum(axis=1)
     row = int(round(bottom))
-    if inside and x_dark < 1.0:
+    if x_inside and x_dark < 1.0:
         # A grey axis is one pixel anti-aliased across three, so an inward tick starts on the row
         # beside its edge rather than two rows in; that edge row is in the band, and is taken off
         # with the band's median below. On Dwivedi et al. 2014's Figure 2d the ticks are rows
         # 246-247 over an axis at 248-250, and the black band, 243-246, saw half of one.
         x_band = slice(row - 4, row)
     else:
-        x_band = slice(row - 6, row - 2) if inside else slice(row + 1, row + 5)
+        x_band = slice(row - 6, row - 2) if x_inside else slice(row + 1, row + 5)
     x_profile = ink[x_band, x_lo:x_hi].sum(axis=0)
     if x_dark < 1.0 or y_dark < 1.0:
         # A faint axis is anti-aliased across three pixels, so the band's first row lies on its
@@ -534,8 +616,8 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
         # It also has to happen here, before the common origin below is measured: that is the
         # first inked column of the area, on the ground that nothing but lines is drawn there, and
         # an inward tick is dark ink in exactly the first columns of it.
-        ticks = [[x - 3, bottom - 8, x + 4, bottom + 1] for x in x_ticks]
-        ticks += [[left - 1, y - 3, left + 9, y + 4] for y in y_ticks]
+        ticks = [[x - 3, bottom - 8, x + 4, bottom + 1] for x in x_ticks] if x_inside else []
+        ticks += [[left - 1, y - 3, left + 9, y + 4] for y in y_ticks] if y_inside else []
         tick_blanks = _blank_regions(area, ticks, origin=(r_lo, c_lo), colours=order)
         blanked.append({
             "region": "inward ticks", "count": len(tick_blanks),
@@ -572,9 +654,22 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
         # Everything drawn after this line, which is everything that can be covering it.
         over = sum((coverage[c] for c in order[index + 1:]), np.zeros_like(own))
         points: list[list[float]] = []
+        strokes: list[list[float]] = []
         counts = {"own": 0, "shared": 0, "skipped": 0}
         last: float | None = None
         for j in range(area.shape[1]):
+            if panel.get("vertical_strokes") == "as extents":
+                drawn = _stroke(own[:, j], over[:, j])
+                if drawn is not None:
+                    # Recorded as what the column shows — a time slice and the values the line
+                    # covers in it — and given no single value. Higher on the axis is a lower row.
+                    x_lo, x_hi = xa + xb * (c_lo + j), xa + xb * (c_lo + j + 1)
+                    if x_hi >= panel.get("x_from", float("-inf")):
+                        strokes.append([round(x_lo, 4), round(x_hi, 4),
+                                        y_at(rows[drawn[1]] + 0.5), y_at(rows[drawn[0]] - 0.5)])
+                    counts["stroke"] = counts.get("stroke", 0) + 1
+                    last = None
+                    continue
             row, how = _column(rows, own[:, j], over[:, j], last)
             if row is None:
                 counts["skipped"] += 1
@@ -608,7 +703,8 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
             if not points or points[0][0] > x_start:
                 points.insert(0, [x_start, y_at(row0)])
                 counts["origin"] = 1
-        series_out.append({"claim": series["claim"], "curve": series["curve"], "points": points})
+        series_out.append({"claim": series["claim"], "curve": series["curve"], "points": points,
+                           **({"strokes": strokes} if strokes else {})})
         report["series"].append({"curve": series["curve"], "points": len(points), **counts})
 
     x_minimum = round(xa + xb * left, 4)
@@ -618,9 +714,15 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
         # the ticks calibrate to, which put a snapped origin at day 0 outside an axis starting at
         # day 0.0002. An origin the snap accepted, within a pixel of the line, lies on it.
         x_minimum = float(panel["common_origin"])
+    if any("strokes" in s for s in series_out):
+        column = abs(xb)
+        spread = _stroke_spread([s.get("strokes", []) for s in series_out], column)
+        report["stroke_spread_columns"] = round(spread / column, 2)
     reading = {
         "figure": panel["figure"],
         "digitizer": panel["digitizer"],
+        **({"strokes_located_within": round(max(spread, column), 4)}
+           if any("strokes" in s for s in series_out) else {}),
         "x_axis": {"minimum": x_minimum, "maximum": round(xa + xb * right, 4),
                    "unit": panel["x_unit"]},
         "y_axis": {"minimum": y_at(bottom, 4), "maximum": y_at(top, 4), "unit": panel["y_unit"],

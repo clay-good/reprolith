@@ -471,6 +471,7 @@ def _run_protocol(
     grid_change: float | None = None,
     grid_pass_width: float | None = None,
     judged_from: float = 0.0,
+    ranged: int = 0,
 ) -> str:
     """Describe the run a time-course judgment rests on, for the certificate's protocol field.
 
@@ -502,6 +503,13 @@ def _run_protocol(
         # The run starts at zero either way; this is where the comparison does. A reader who
         # judges the whole run compares points the source never showed.
         stated += f", judged over [{judged_from!r}, {duration!r}]"
+    if ranged:
+        # Which samples were held to a range and not a value, so a reader re-judging the run
+        # point for point knows why those points disagree with the reference file.
+        stated += (
+            f"; {ranged} sample(s) inside a drawn vertical stroke judged against the range it "
+            "covers"
+        )
     if overrides:
         stated += ", overrides: " + ", ".join(f"{name}={value!r}" for name, value in overrides)
     if prior:
@@ -1185,6 +1193,11 @@ class CurveClaim:
     #: a source that shows the curve only from some time in — a log axis cannot draw the zero a
     #: dosed compartment starts at, so a figure on one begins where its line enters the axes.
     judged_from: float = 0.0
+    #: Samples whose source shows a range rather than a value — a figure's vertical stroke, where
+    #: the curve jumps inside one column of the picture — as ``(index into reference, low, high)``.
+    #: Such a sample is judged against the range: a run inside it agrees, one outside it misses by
+    #: its distance to the nearer end. See :meth:`reprolith.DigitizedSeries.stroke_bounds`.
+    bounds: tuple[tuple[int, float, float], ...] = ()
 
     @property
     def cited_source(self) -> str:
@@ -1256,11 +1269,14 @@ def _judge_curve_claim(sbml: str, claim: CurveClaim) -> ClaimAssessment:
     model = _apply_overrides(sbml, claim.parameter_overrides) if claim.parameter_overrides else sbml
     _, values = simulate(model, claim.species, duration=claim.duration, steps=claim.steps)
     values = values[claim.first_judged:]
+    reference = list(claim.reference)
+    for index, low, high in claim.bounds:
+        reference[index] = min(max(values[index], low), high)
     assessment = judge_curve(
         claim_id=claim.claim_id,
         quantity=claim.quantity,
         source_location=claim.cited_source,
-        reference=claim.reference,
+        reference=reference,
         predicted=values,
         reference_kind=claim.reference_kind,
         tolerance=claim.tolerance,
@@ -1276,6 +1292,7 @@ def _judge_curve_claim(sbml: str, claim: CurveClaim) -> ClaimAssessment:
             overrides=claim.parameter_overrides,
             overwritten=_events_overwriting(sbml, claim.parameter_overrides),
             judged_from=claim.judged_from,
+            ranged=len(claim.bounds),
         ),
     )
 

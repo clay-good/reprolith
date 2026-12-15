@@ -68,7 +68,7 @@
     }
   ],
   "engine_pin": {
-    "algorithm": "deterministic-lsoda (judge rev 044d2bceccb9)",
+    "algorithm": "deterministic-lsoda (judge rev 5bc437ab30ab)",
     "engine": "copasi",
     "version": "4.46.300 (Source)"
   },

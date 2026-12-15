@@ -321,6 +321,9 @@ def figure_claims(records: Sequence[Mapping[str, Any]], *, base_dir: Path | str)
         judged_from = float(record.get("judged_from", 0.0))
         first = judged_sample(judged_from, duration=duration, steps=steps)
         reference = curve_reference(reading, duration=duration, steps=steps, first=first)
+        bounds = reading.stroke_bounds(
+            [duration * i / steps for i in range(first, steps + 1)]
+        )
         source = reading.source_line(window=(judged_from, duration))
         if clock is not None:
             source = (
@@ -336,6 +339,7 @@ def figure_claims(records: Sequence[Mapping[str, Any]], *, base_dir: Path | str)
             _states_a_conversion(record["claim_id"], scale, field="value_scale")
             factor = float(scale["factor"])
             reference = tuple(value * factor for value in reference)
+            bounds = tuple((i, low * factor, high * factor) for i, low, high in bounds)
             source = (
                 f"{source}; read in {reading.y_axis.unit} and converted to {scale['unit']} "
                 f"by x{factor:.6g} ({scale['basis']})"
@@ -353,6 +357,7 @@ def figure_claims(records: Sequence[Mapping[str, Any]], *, base_dir: Path | str)
             parameter_overrides=tuple((k, float(v)) for k, v in overrides.items()),
             assumption_qualified=bool(record.get("assumption_qualified", False)),
             judged_from=judged_from,
+            bounds=bounds,
         ))
     return claims
 

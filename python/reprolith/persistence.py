@@ -263,6 +263,10 @@ def dossier_from_dict(record: dict[str, Any]) -> Dossier:
                     else None
                 ),
                 rests_on_assumptions=frozenset(c.get("rests_on_assumptions", ())),
+                reference_bounds=tuple(
+                    (int(i), float(low), float(high))
+                    for i, low, high in c.get("reference_bounds", ())
+                ),
             )
             for c in record["claims"]
         ),

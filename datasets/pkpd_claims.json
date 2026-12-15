@@ -3734,6 +3734,74 @@
      ]
     }
    ]
+  },
+  "BIOMD0000000535": {
+   "model_file": "worked_examples/Dwivedi2014_IL6_antibody.xml",
+   "paper": {
+    "title": "Dwivedi2014 - Crohns IL6 Disease model - Anti-IL6 Antibody",
+    "doi": "10.1038/psp.2013.64"
+   },
+   "duration": 1972.0,
+   "steps": 1972,
+   "claims": [],
+   "assumptions": [
+    {
+     "id": "undeclared-time-unit-read-as-hours",
+     "description": "the deposit declares no time unit, which in SBML Level 2 is the second, where its dosing events are written in hours",
+     "chosen": "take the model's time to be hours",
+     "basis": "the events settle it: the doses the paper gives every four weeks fire at time >= 0.1, 672 and 1344, which are weeks 0, 4 and 8 in hours, and the regimen the deposit encodes is the paper's only under that reading",
+     "load_bearing": true,
+     "alternatives": [
+      "the SBML default of seconds, under which twelve weeks is 7,257,600 time units and every dose fires inside the first hour of the figure"
+     ]
+    }
+   ],
+   "figure_claims": [
+    {
+     "claim_id": "fig4c-Ab-500mg",
+     "quantity": "free anti-IL-6 antibody in serum, nmol/l, over the first 1,972 hours of 500 mg given every four weeks (Figure 4c, red line): Dose set to 500, the deposit shipping 300 and its dosing events adding Dose at weeks 0, 4 and 8. Each dose is drawn as a vertical stroke, and the samples in a stroke's slice are judged against the range it covers.",
+     "species": "mwf345ed7a_0622_403c_b816_c8749a2c9ded",
+     "digitization": "figures/Dwivedi2014_figure4/fig4c.json",
+     "duration": 1972.0,
+     "steps": 1972,
+     "reported_units": "nmol/l",
+     "parameter_overrides": {
+      "Dose": 500.0
+     },
+     "time_scale": {
+      "factor": 168.0,
+      "unit": "h",
+      "basis": "the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672 for week 4 and >= 1344 for week 8; 168 h to the week"
+     },
+     "assumption_qualified": true,
+     "rests_on_assumptions": [
+      "undeclared-time-unit-read-as-hours"
+     ],
+     "judged_from": 30.0
+    },
+    {
+     "claim_id": "fig4c-Ab-200mg",
+     "quantity": "free anti-IL-6 antibody in serum, nmol/l, over the first 1,972 hours of 200 mg given every four weeks (Figure 4c, cyan line): Dose set to 200, the deposit shipping 300 and its dosing events adding Dose at weeks 0, 4 and 8. Each dose is drawn as a vertical stroke, and the samples in a stroke's slice are judged against the range it covers.",
+     "species": "mwf345ed7a_0622_403c_b816_c8749a2c9ded",
+     "digitization": "figures/Dwivedi2014_figure4/fig4c.json",
+     "duration": 1972.0,
+     "steps": 1972,
+     "reported_units": "nmol/l",
+     "parameter_overrides": {
+      "Dose": 200.0
+     },
+     "time_scale": {
+      "factor": 168.0,
+      "unit": "h",
+      "basis": "the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672 for week 4 and >= 1344 for week 8; 168 h to the week"
+     },
+     "assumption_qualified": true,
+     "rests_on_assumptions": [
+      "undeclared-time-unit-read-as-hours"
+     ],
+     "judged_from": 30.0
+    }
+   ]
   }
  }
 }

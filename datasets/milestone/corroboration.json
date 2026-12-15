@@ -27,6 +27,38 @@
     "overrides": {},
     "prior_administrations": []
   },
+  "BIOMD0000000535:fig4c-Ab-200mg": {
+    "distance_at_most": 1e-06,
+    "engine_independent": true,
+    "engine_versions": [
+      "4.46.300 (Source)",
+      "2.7.0"
+    ],
+    "engines": [
+      "copasi",
+      "roadrunner"
+    ],
+    "overrides": {
+      "Dose": 200.0
+    },
+    "prior_administrations": []
+  },
+  "BIOMD0000000535:fig4c-Ab-500mg": {
+    "distance_at_most": 1e-06,
+    "engine_independent": true,
+    "engine_versions": [
+      "4.46.300 (Source)",
+      "2.7.0"
+    ],
+    "engines": [
+      "copasi",
+      "roadrunner"
+    ],
+    "overrides": {
+      "Dose": 500.0
+    },
+    "prior_administrations": []
+  },
   "BIOMD0000000537:fig3a-CRP-Q2W": {
     "distance_at_most": 1e-05,
     "engine_independent": true,

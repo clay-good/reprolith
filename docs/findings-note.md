@@ -7152,3 +7152,19 @@ curation image shows too: the week-12 dose event assigns `Metabolite_6` (the *in
 1e-26) plus the dose, so the deposit runs a first dose again where the paper's figure adds a fourth.
 Blocked 22 → 21. Every class's certificates moved revision, because `certify.py` changed, and were
 regenerated.
+
+## A dose drawn inside one pixel column, placed only as well as the picture places it (2026-12-15)
+
+535's Figure 4c draws every dose as a vertical stroke from trough to peak inside one column. A reading of points
+skips such a column and interpolates across it, a ramp the figure never shows, so its claims failed at
+every peak (worst point 1.80 of scale) however right the model was. The digitizer now records each stroke
+as the slice it fills and the values it covers, and a sample in that slice is judged against the range:
+inside it agrees, outside it is charged the distance to the nearer end. Where the stroke sits along x is
+only as precise as the picture draws it, and that is measured rather than chosen: the figure's two lines
+jump for the week-8 dose two columns apart (zero at weeks 0 and 4), so a stroke is placed to two columns.
+
+Both curves then reproduce (0.005 and 0.012) on the hours clock read for 537. The controls say what that
+pass is worth. With the strokes ignored, both fail. At half the dose, or 1.4 times it, they are partial.
+From 0.7 to 1.3 times the dose they pass, because the digitized-figure band is wide against tails that are
+small on a 1,400 nmol/l axis. The figure checks the regimen's shape and its peaks to about 30%, and no
+closer. Blocked goes from 21 to 20.
