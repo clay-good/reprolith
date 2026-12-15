@@ -47,8 +47,17 @@ dev = ["pytest>=7.0", "ruff>=0.4", "mypy>=1.8"]
 # python-libsbml 5.21.2 is excluded because it segfaults on Python 3.9, in `getMath().deepCopy()`
 # while building events (tests/test_twice_daily_shortfalls.py): two of two 3.9 engine runs with it
 # crashed and neither with 5.21.1 did. 3.11 and 3.12 pass with it, but one patch release is a
-# cheaper exclusion than an interpreter-specific marker.
-engine = ["python-copasi>=4.42,!=4.47.309", "python-libsbml>=5.20,!=5.21.2"]
+# cheaper exclusion than an interpreter-specific marker. It was not: 5.22.0 crashed the same 3.9
+# test the same way (2026-12-15, twice), and like copasi 4.49 it ships no 3.9 wheel, so pip built
+# both from source — thirty-five minutes of the job — into a set that fails a dozen tests before
+# the segfault. On 3.9 both are capped at the last release with a 3.9 wheel, the versions of the
+# last green run; the newer interpreters keep resolving forward.
+engine = [
+    "python-copasi>=4.42,!=4.47.309,<4.49; python_version < '3.10'",
+    "python-copasi>=4.42,!=4.47.309; python_version >= '3.10'",
+    "python-libsbml>=5.20,<5.21.2; python_version < '3.10'",
+    "python-libsbml>=5.20,!=5.21.2; python_version >= '3.10'",
+]
 # The constraint-based (FBA) oracle's linear-programming solver. Optional, like the engine.
 fba = ["scipy>=1.7", "numpy>=1.20"]  # numpy is imported directly, not only through scipy
 # The scalable fixed-point solver for the logical class: a SAT solver (z3) that finds a large
