@@ -7126,3 +7126,29 @@ The same afternoon found why CI's 3.9 engine job had begun failing: python-libsb
 python-copasi 4.49 ship no cp39 wheel, so pip built both from source into a set that fails a dozen
 tests and segfaults in libsbml's `deepCopy`, the crash 5.21.2 had been excluded for. The exclusion
 named one patch release; the cap now names the last release with a 3.9 wheel, for 3.9 only.
+
+## A log axis, an axis the curves hide, a comparison that starts late, and a deposit that restarts its fourth dose (2026-12-15)
+
+Dwivedi et al. 2014's other three deposits were measured before anything was built. 535's Figure 4c
+reads cleanly and still fails: its peaks are drawn at the model's values (about 1,140, 1,270 and 1,310
+nmol/l against 1,173, 1,302 and 1,344), but each is a vertical stroke inside one pixel column, which
+the trace skips and then interpolates across, a ramp the figure never shows. Letting each point match
+the model anywhere within that column (11 h) still leaves a worst point of 0.63-0.73 against a 0.4
+budget, so the comparison is not what is wrong; the interpolation across a skipped column is. That is
+recorded in the roadmap and the certificate was not published.
+
+534's Figure 2d had three obstacles, each now a measured capability. Its y axis is logarithmic, and
+the reader already accepted `log10` while the digitizer could not calibrate one: it now fits the
+ticks to the labels' logarithms. Its y axis is hidden, because every line's opening rise is drawn
+straight up it and only a 14-row stub shows above the tallest curve; the corner is now measured from
+the uncovered x axis, and the ticks are found over the covered column. And a log axis cannot draw the
+zero each compartment starts at, so the reading begins at week 0.196. Curve claims gained
+`judged_from`: the run still starts at zero, and only the comparison starts later, on one of the
+run's own samples (a start between samples is refused, as SED-ML's reader already refuses a shifted
+`outputStartTime`).
+
+The liver reproduces (0.069), the GI tract is partial (0.101), and the deposit carries a defect its
+curation image shows too: the week-12 dose event assigns `Metabolite_6` (the *initial* antibody,
+1e-26) plus the dose, so the deposit runs a first dose again where the paper's figure adds a fourth.
+Blocked 22 → 21. Every class's certificates moved revision, because `certify.py` changed, and were
+regenerated.

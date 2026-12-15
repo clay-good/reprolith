@@ -19,16 +19,16 @@ this file fails rather than shipping a quietly one-engine verdict.
 
 ## The result in one line
 
-**Every one of the 31 entries yielded a verdict, and none of them is a false pass** — nine
-certified reproductions, three of them unqualified, and twenty-two honest abstentions recorded as `blocked` in the agreement
+**Every one of the 31 entries yielded a verdict, and none of them is a false pass** — ten
+certified reproductions, three of them unqualified, and twenty-one honest abstentions recorded as `blocked` in the agreement
 report rather than published as certificates. Only the certified entries have files under
-`certificates/`, so `reprolith certificates-for` returns nothing for the other twenty-two.
+`certificates/`, so `reprolith certificates-for` returns nothing for the other twenty-one.
 
 | Outcome | Count | What it means |
 |---|---|---|
-| `partially-reproduced` | 6 | Every model the metformin paper deposited — claims extracted and verified, and 102 of the 110 reproduced, but not one certificate is unqualified. The three orally-dosed human models each carry a load-bearing salt-form assumption; every entry carrying an AUC claim also carries the deposit's declared time unit, which is one hundred hours where the paper's tables print hours, so an area read off the model is qualified by which reading Reprolith took. The mouse oral-dose entry was this class's one clean pass until that was found. Benson et al. 2014's FAAH-inhibitor model (BIOMD0000000512) reproduces four of six read curves. Dwivedi et al. 2014's anti-IL-6R model (BIOMD0000000537) reproduces all three curves of Figure 3a (`../figures/Dwivedi2014_figure3/`), but its two dosed curves rest on a body weight and an hours clock Reprolith read, so only the placebo is unqualified. |
+| `partially-reproduced` | 7 | Every model the metformin paper deposited — claims extracted and verified, and 102 of the 110 reproduced, but not one certificate is unqualified. The three orally-dosed human models each carry a load-bearing salt-form assumption; every entry carrying an AUC claim also carries the deposit's declared time unit, which is one hundred hours where the paper's tables print hours, so an area read off the model is qualified by which reading Reprolith took. The mouse oral-dose entry was this class's one clean pass until that was found. Benson et al. 2014's FAAH-inhibitor model (BIOMD0000000512) reproduces four of six read curves. Dwivedi et al. 2014's anti-IL-6R model (BIOMD0000000537) reproduces all three curves of Figure 3a (`../figures/Dwivedi2014_figure3/`), but its two dosed curves rest on a body weight and an hours clock Reprolith read, so only the placebo is unqualified. Dwivedi et al. 2014's healthy-volunteer model (BIOMD0000000534) reproduces the liver curve of Figure 2d, read off a log axis (`../figures/Dwivedi2014_figure2/`), and is partial on the GI tract; both rest on the same hours clock. |
 | `reproduced` | 3 | Both models Sluka et al. 2016 deposited, and Demin et al. 2013's 5-lipoxygenase inhibitor model (BIOMD0000000490), whose Figure 3a short-scale panel — four zileuton doses, four times a day, on faint grey axes (`../figures/Demin2013_figure3/`) — reproduces at normalized distances of 0.022-0.024 with no assumption, the deposit stating its own minute clock. Of Sluka's, and their paper prints a table of neither. The whole-body PBPK module (BIOMD0000000619) is one curve, Figure 4, read off the published image (`../figures/Sluka2016_figure4/`). The sub-cellular metabolism module (BIOMD0000000624) is the three crossing curves of Figure 6 (`../figures/Sluka2016_figure6/`), read over forty minutes against a deposit whose clock is seconds — the claims state that conversion. Both reproduce with no assumption, so both certificates are clean, and both are marked as judged against a figure reading. |
-| `blocked` | 22 | Reprolith **abstained** — Reprolith holds no extracted claims for these papers, so there was nothing to reproduce and no model was run. Not a failure to reproduce; a recorded missing input. |
+| `blocked` | 21 | Reprolith **abstained** — Reprolith holds no extracted claims for these papers, so there was nothing to reproduce and no model was run. Not a failure to reproduce; a recorded missing input. |
 
 Raw agreement with the ground-truth labels is 3/31 — and that number is the honest one, not a bad
 one. Read on.
@@ -39,7 +39,7 @@ The agreement metric does an exact match of Reprolith's verdict against the BioM
 matches are the acetaminophen models and the 5-lipoxygenase inhibitor model above. Two things account for the twenty-eight that do not
 match, and neither is a false pass:
 
-1. **22 abstentions.** For 22 entries no claims were extracted from the manuscript, so Reprolith
+1. **21 abstentions.** For 21 entries no claims were extracted from the manuscript, so Reprolith
    returned `blocked` rather than guess. A `blocked` never matches a `reproduced` or
    `not-reproduced` label — by design. This is Design Goal 2 in action: *a confidently wrong
    verdict is worse than an honest blocked.*

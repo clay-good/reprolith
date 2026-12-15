@@ -489,5 +489,5 @@ All four reproduce with no assumption. The deposit states its own clock as a rul
 (`time_day = time / 1440`) and doses through its own `DOSE_zf`, so the claims state settings the
 model already names. This is the third clean pass in the PK/PD set.
 
-What remains is the other twenty-two blocked entries' papers, whose results are only in figures
+What remains is the other twenty-one blocked entries' papers, whose results are only in figures
 and still unread.

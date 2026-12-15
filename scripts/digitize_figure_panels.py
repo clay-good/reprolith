@@ -51,6 +51,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -200,6 +201,41 @@ def _faint_open_axes(ink: np.ndarray) -> tuple[float, float, float, float, float
             f"x axis columns {left:g}-{right:g}"
         )
     return top, bottom, left, right, x_dark, y_dark
+
+
+def _covered_open_axes(ink: np.ndarray) -> tuple[float, float, float, float, float, float, int]:
+    """:func:`_open_axes` for a y axis the curves are drawn over, and where it shows.
+
+    A figure whose every line starts at time zero draws each one's opening rise straight up the y
+    axis, and the coloured strokes hide the grey line under them: on Dwivedi et al. 2014's Figure
+    2d it is visible only as a stub above the tallest curve, 14 rows of a 226-row axis, so no
+    column of the crop is inked down most of it and :func:`_open_axes` finds no y axis at all. The
+    x axis is uncovered, and the corner is measured from it: the y axis is the column where the x
+    axis line ends on the left, and the panel's top is where the stub starts in that column.
+    Returns ``(top, bottom, left, right, x_darkness, y_darkness, stub_end)``: the stub's darkness
+    scales the y tick threshold, and ``stub_end`` is the last row of it, below which the column is
+    the curves' and not the axis's.
+    """
+    height, width = ink.shape
+    rows = _runs(ink.sum(axis=1), _FRAME_SHARE * width * 0.5)
+    if not rows:
+        raise ValueError(f"no x axis found: rows {rows}")
+    bottom = rows[-1]
+    near_x = slice(max(int(round(bottom)) - 1, 0), int(round(bottom)) + 2)
+    along_x = ink[near_x, :].max(axis=0)
+    middle = int(np.argmax(along_x[width // 4: 3 * width // 4])) + width // 4
+    left, right = _line_end(along_x, middle, -1), _line_end(along_x, middle, +1)
+    if right - left < _FRAME_SHARE * width * 0.5:
+        raise ValueError(f"the x axis found is too short: columns {left}-{right}")
+    column = ink[:, max(left - 1, 0): left + 2].max(axis=1)
+    inked = np.nonzero(column[: int(bottom)] > 0.5)[0]
+    if inked.size == 0:
+        raise ValueError(f"no y axis shows above the curves in column {left}")
+    top = int(inked[0])
+    stub_end = _line_end(column, top, +1)
+    x_dark = float(np.median(along_x[left: right + 1]))
+    y_dark = float(np.median(column[top: stub_end + 1]))
+    return float(top), float(bottom), float(left), float(right), x_dark, y_dark, int(stub_end)
 
 
 def _calibrate(ticks: list[float], labels: list[float], axis: str) -> tuple[float, float]:
@@ -403,11 +439,14 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     x0, y0, x1, y1 = panel["crop"]
     crop = image[y0:y1, x0:x1].astype(float)
     ink = _ink(crop)
-    open_axes = panel.get("axes") in ("open", "open-faint")
+    open_axes = panel.get("axes") in ("open", "open-faint", "open-covered")
     # How dark each axis line is, as a share of black: every tick threshold below is scaled by it.
     x_dark = y_dark = 1.0
+    covered = panel.get("axes") == "open-covered"
     if panel.get("axes") == "open-faint":
         top, bottom, left, right, x_dark, y_dark = _faint_open_axes(ink)
+    elif covered:
+        top, bottom, left, right, x_dark, y_dark, stub_end = _covered_open_axes(ink)
     elif open_axes:
         top, bottom, left, right = _open_axes(ink)
     else:
@@ -430,9 +469,23 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     # the axis, and JPEG ringing where a coloured line crosses the axis lifts that edge over the
     # threshold — on Dwivedi et al. 2014 it read as a tick at row 117, between two real ones.
     y_band = slice(int(left) + 3, int(left) + 7) if inside else slice(int(left) - 4, int(left))
+    if covered:
+        # Under the curves the axis column is coloured ink, which counts as none, so a tick drawn
+        # over it is the darkest thing there and the band takes the column in. Along the visible
+        # stub the column is the axis itself, a run a tick would only merge into, so the scan
+        # starts below it.
+        y_band = slice(int(left), int(left) + 4) if inside else slice(int(left) - 4, int(left) + 1)
+        y_lo = stub_end + 1
     y_profile = ink[y_lo:y_hi, y_band].sum(axis=1)
     row = int(round(bottom))
-    x_band = slice(row - 6, row - 2) if inside else slice(row + 1, row + 5)
+    if inside and x_dark < 1.0:
+        # A grey axis is one pixel anti-aliased across three, so an inward tick starts on the row
+        # beside its edge rather than two rows in; that edge row is in the band, and is taken off
+        # with the band's median below. On Dwivedi et al. 2014's Figure 2d the ticks are rows
+        # 246-247 over an axis at 248-250, and the black band, 243-246, saw half of one.
+        x_band = slice(row - 4, row)
+    else:
+        x_band = slice(row - 6, row - 2) if inside else slice(row + 1, row + 5)
     x_profile = ink[x_band, x_lo:x_hi].sum(axis=0)
     if x_dark < 1.0 or y_dark < 1.0:
         # A faint axis is anti-aliased across three pixels, so the band's first row lies on its
@@ -445,8 +498,16 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     y_ticks = [y_lo + c for c in _runs(y_profile, 0.8 * y_dark)]
     x_ticks = [x_lo + c for c in _runs(x_profile, 0.8 * x_dark)]
     xa, xb = _calibrate(x_ticks, panel["x_ticks"], f"panel {panel['panel']} x")
-    # Image rows grow downward, so the labels pair with the ticks bottom-up.
-    ya, yb = _calibrate(sorted(y_ticks, reverse=True), panel["y_ticks"], f"panel {panel['panel']} y")
+    # Image rows grow downward, so the labels pair with the ticks bottom-up. A log axis is evenly
+    # spaced in the labels' logarithms, so that is what the ticks calibrate to, and every value is
+    # read back through 10**: a line's centre is weighed in pixels, which are linear in the log.
+    log_y = panel.get("y_scale", "linear") == "log10"
+    y_labels = [math.log10(v) for v in panel["y_ticks"]] if log_y else panel["y_ticks"]
+    ya, yb = _calibrate(sorted(y_ticks, reverse=True), y_labels, f"panel {panel['panel']} y")
+
+    def y_at(row: float, digits: int = 5) -> float:
+        value = ya + yb * row
+        return float(f"{10.0 ** value:.6g}") if log_y else round(value, digits)
 
     # The plotting area, inside the frame lines, as whole columns and rows.
     c_lo, c_hi = int(np.ceil(left + 1.5)), int(np.floor(right - 1.5))
@@ -500,8 +561,11 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     series_out, report = [], {"panel": panel["panel"], "frame_px": [top, bottom, left, right],
                               "x_ticks_px": x_ticks, "y_ticks_px": y_ticks,
                               "blanked": blanked, "series": []}
-    if panel.get("axes") == "open-faint":
+    if panel.get("axes") in ("open-faint", "open-covered"):
         report["axis_darkness"] = {"x": round(x_dark, 3), "y": round(y_dark, 3)}
+    if covered:
+        # How much of the y axis the picture shows, which is what the corner was measured without.
+        report["y_axis_shows_rows"] = [int(top), stub_end]
     for index, series in enumerate(panel["series"]):
         colour = series["colour"]
         own = coverage[colour]
@@ -520,7 +584,7 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
             x = xa + xb * (c_lo + j + 0.5)
             if x < panel.get("x_from", float("-inf")):
                 continue
-            points.append([round(x, 4), round(ya + yb * row, 5)])
+            points.append([round(x, 4), y_at(row)])
         if origin is not None:
             # Where every line starts. The first column a line can be traced in is often a few
             # tenths of an hour in, because on the opening rise it is under a steeper line drawn
@@ -542,7 +606,7 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
                     f"at {x_start:g}, not where a curve starting there would begin"
                 )
             if not points or points[0][0] > x_start:
-                points.insert(0, [x_start, round(ya + yb * row0, 5)])
+                points.insert(0, [x_start, y_at(row0)])
                 counts["origin"] = 1
         series_out.append({"claim": series["claim"], "curve": series["curve"], "points": points})
         report["series"].append({"curve": series["curve"], "points": len(points), **counts})
@@ -559,8 +623,8 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
         "digitizer": panel["digitizer"],
         "x_axis": {"minimum": x_minimum, "maximum": round(xa + xb * right, 4),
                    "unit": panel["x_unit"]},
-        "y_axis": {"minimum": round(ya + yb * bottom, 4), "maximum": round(ya + yb * top, 4),
-                   "unit": panel["y_unit"]},
+        "y_axis": {"minimum": y_at(bottom, 4), "maximum": y_at(top, 4), "unit": panel["y_unit"],
+                   **({"scale": "log10"} if log_y else {})},
         "series": series_out,
     }
     return reading, report

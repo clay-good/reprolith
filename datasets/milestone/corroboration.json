@@ -1,4 +1,32 @@
 {
+  "BIOMD0000000534:fig2d-Ab-gut": {
+    "distance_at_most": 1e-05,
+    "engine_independent": true,
+    "engine_versions": [
+      "4.46.300 (Source)",
+      "2.7.0"
+    ],
+    "engines": [
+      "copasi",
+      "roadrunner"
+    ],
+    "overrides": {},
+    "prior_administrations": []
+  },
+  "BIOMD0000000534:fig2d-Ab-liver": {
+    "distance_at_most": 1e-05,
+    "engine_independent": true,
+    "engine_versions": [
+      "4.46.300 (Source)",
+      "2.7.0"
+    ],
+    "engines": [
+      "copasi",
+      "roadrunner"
+    ],
+    "overrides": {},
+    "prior_administrations": []
+  },
   "BIOMD0000000537:fig3a-CRP-Q2W": {
     "distance_at_most": 1e-05,
     "engine_independent": true,

@@ -1,0 +1,49 @@
+{
+  "assumptions": [
+    {
+      "alternatives": [
+        "the SBML default of seconds, under which twelve weeks is 7,257,600 time units and every dose fires inside the first hour of the figure"
+      ],
+      "attributed_to": "reprolith",
+      "basis": "the events settle it: the doses the paper gives every four weeks fire at time >= 0.1, 672, 1344 and 2016, which are weeks 0, 4, 8 and 12 in hours, and the regimen the deposit encodes is the paper's only under that reading",
+      "chosen": "take the model's time to be hours",
+      "description": "the deposit declares no time unit, which in SBML Level 2 is the second, where its dosing events are written in hours",
+      "id": "undeclared-time-unit-read-as-hours",
+      "load_bearing": true,
+      "verification_item": null
+    }
+  ],
+  "engine_pin": {
+    "algorithm": "deterministic-lsoda (judge rev 044d2bceccb9)",
+    "engine": "copasi",
+    "version": "4.46.300 (Source)"
+  },
+  "entry": "BIOMD0000000534",
+  "mismatches": null,
+  "model": {
+    "detected_format": "sbml",
+    "filename": "worked_examples/Dwivedi2014_IL6_healthy_volunteers.xml",
+    "validates": true
+  },
+  "non_reconstructable": [],
+  "origin": "author-supplied",
+  "recipe": [
+    {
+      "claim_id": "fig2d-Ab-liver",
+      "metric": "curve",
+      "output": "[mw3667a5e1_02c9_44a0_acb4_b0431faa822d]",
+      "protocol": "Dwivedi et al. 2014, Fig 2d (simulated antibody, 100 mg every four weeks), liver antibody (cyan line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, open axes covered by the curves, log y; tick labels read by eye); 288 points, its own interpolation spending 31% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672, 1344 and 2016 for weeks 4, 8 and 12; 168 h to the week)",
+      "steps": 2657,
+      "time_span": "0-2657"
+    },
+    {
+      "claim_id": "fig2d-Ab-gut",
+      "metric": "curve",
+      "output": "[mwf7796221_1fea_4274_a93e_c00adbf5778c]",
+      "protocol": "Dwivedi et al. 2014, Fig 2d (simulated antibody, 100 mg every four weeks), GI tract antibody (yellow-green line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, open axes covered by the curves, log y; tick labels read by eye); 290 points, its own interpolation spending 25% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672, 1344 and 2016 for weeks 4, 8 and 12; 168 h to the week)",
+      "steps": 2657,
+      "time_span": "0-2657"
+    }
+  ],
+  "source_dossier": "BIOMD0000000534"
+}

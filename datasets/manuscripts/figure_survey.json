@@ -112,7 +112,6 @@
   },
   {
    "entries": [
-    "BIOMD0000000534",
     "BIOMD0000000535",
     "BIOMD0000000536"
    ],
@@ -192,7 +191,10 @@
    ],
    "license": "cc by-nc-nd",
    "paper": "Dwivedi et al. 2014 \u2014 multiscale IL-6 model (Crohn's disease)",
-   "pmcid": "PMC3910013"
+   "pmcid": "PMC3910013",
+   "read": [
+    "BIOMD0000000534"
+   ]
   },
   {
    "entries": [],

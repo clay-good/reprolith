@@ -539,14 +539,17 @@ def resample_series(series: DigitizedSeries, times: Sequence[float]) -> tuple[fl
     return tuple(resampled)
 
 
-def curve_reference(series: DigitizedSeries, *, duration: float, steps: int) -> tuple[float, ...]:
+def curve_reference(
+    series: DigitizedSeries, *, duration: float, steps: int, first: int = 0
+) -> tuple[float, ...]:
     """The digitized curve on the grid a ``duration``/``steps`` run is sampled at.
 
     A curve claim is judged point against point, so the reference must sit on the run's own
     ``steps + 1`` uniform samples over ``[0, duration]``. Sampling it anywhere else is a defect the
     oracle can only see as a length mismatch, and this is the one place that grid is derived from
     the same two numbers the claim already states. A window the curator did not read over raises
-    here rather than being padded.
+    here rather than being padded. ``first`` drops the samples before a claim's comparison starts
+    (:attr:`reprolith.CurveClaim.judged_from`): only those from it on need a reading under them.
     """
     if steps < 1:
         raise ValueError(f"a run of {steps} steps samples no interval to compare over")
@@ -558,7 +561,7 @@ def curve_reference(series: DigitizedSeries, *, duration: float, steps: int) -> 
             f"a window of {duration} has no curve in it: every sample is the initial condition, "
             "and a comparison over it passes whatever the model does"
         )
-    return resample_series(series, [duration * i / steps for i in range(steps + 1)])
+    return resample_series(series, [duration * i / steps for i in range(first, steps + 1)])
 
 
 def in_time_unit(series: DigitizedSeries, *, factor: float, unit: str) -> DigitizedSeries:

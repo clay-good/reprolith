@@ -9,7 +9,6 @@
     "BIOMD0000000320",
     "BIOMD0000000321",
     "BIOMD0000000494",
-    "BIOMD0000000534",
     "BIOMD0000000535",
     "BIOMD0000000536",
     "BIOMD0000000608",
@@ -30,7 +29,7 @@
    "basis": "observed",
    "stage": "ingest",
    "resolution": "explained",
-   "note": "22 of the thirty-one PK/PD entries disagree with their BioModels label because Reprolith returned blocked, not because it judged the paper wrong. Reprolith holds no extracted claims for these papers, so the run reports run.NO_CLAIMS_REASON and abstains without fetching or opening anything; a blocked verdict can never equal a reproduced or not-reproduced label, which is what holds the raw agreement to 3 of 31 \u2014 the three matches are BIOMD0000000619 and BIOMD0000000624, the two models Sluka et al. 2016 deposited, whose Figures 4 and 6 were read off the published images and reproduced, and BIOMD0000000490, Demin et al. 2013's, whose Figure 3a's four zileuton curves reproduce with no assumption, and six entries come back stricter than their label, each for an assumption recorded in its own note. The reason text used to say the claims had not been extracted 'from the shipped model artifact', which named an inspection that never happened \u2014 no artifact is read on this path at all. Explained rather than fixed: the responsible stage is ingestion, and the missing input is each paper's targetable claims read from its manuscript, which is not automated.",
+   "note": "21 of the thirty-one PK/PD entries disagree with their BioModels label because Reprolith returned blocked, not because it judged the paper wrong. Reprolith holds no extracted claims for these papers, so the run reports run.NO_CLAIMS_REASON and abstains without fetching or opening anything; a blocked verdict can never equal a reproduced or not-reproduced label, which is what holds the raw agreement to 3 of 31 \u2014 the three matches are BIOMD0000000619 and BIOMD0000000624, the two models Sluka et al. 2016 deposited, whose Figures 4 and 6 were read off the published images and reproduced, and BIOMD0000000490, Demin et al. 2013's, whose Figure 3a's four zileuton curves reproduce with no assumption, and six entries come back stricter than their label, each for an assumption recorded in its own note. The reason text used to say the claims had not been extracted 'from the shipped model artifact', which named an inspection that never happened \u2014 no artifact is read on this path at all. Explained rather than fixed: the responsible stage is ingestion, and the missing input is each paper's targetable claims read from its manuscript, which is not automated.",
    "evidence": [
     {
      "path": "python/reprolith/run.py",
@@ -581,6 +580,33 @@
      "path": "datasets/figures/Dwivedi2014_figure3/manifest.json",
      "quotes": [
       "\"axes\": \"open\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pkpd-dwivedi-healthy-volunteer-partial-on-the-gut",
+   "kind": "disagreement",
+   "subjects": [
+    "BIOMD0000000534"
+   ],
+   "basis": "observed",
+   "stage": "oracle",
+   "resolution": "explained",
+   "note": "Dwivedi et al. 2014's healthy-volunteer deposit is labelled 'reproduced' by BioModels curation and comes back 'partially-reproduced' here, stricter than the label. Figure 2d, read off a log axis, reproduces in the liver (normalized distance 0.069) and is partial in the GI tract (0.101): the figure draws its troughs about a quarter lower than the deposit runs them, and the liver's about a sixth lower. The deposit also restarts its fourth dose \u2014 its week-12 event assigns the initial antibody (Metabolite_6, 1e-26) plus the dose, not the antibody in serum plus the dose \u2014 which the BioModels curation image shows as well; the paper's figure adds it. Both claims rest on the deposit's clock, which declares no unit while its dosing events are written in hours, so neither is unqualified. Explained, not fixed: the reading and the deposit disagree, and the certificate says by how much.",
+   "evidence": [
+    {
+     "path": "datasets/milestone/certificates/BIOMD0000000534.json",
+     "quotes": [
+      "\"overall\": \"partially-reproduced\"",
+      "\"id\": \"undeclared-time-unit-read-as-hours\""
+     ]
+    },
+    {
+     "path": "datasets/figures/Dwivedi2014_figure2/manifest.json",
+     "quotes": [
+      "\"axes\": \"open-covered\"",
+      "\"y_scale\": \"log10\""
      ]
     }
    ]

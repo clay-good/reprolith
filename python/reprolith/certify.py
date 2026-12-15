@@ -470,6 +470,7 @@ def _run_protocol(
     window: tuple[float, float] | None = None,
     grid_change: float | None = None,
     grid_pass_width: float | None = None,
+    judged_from: float = 0.0,
 ) -> str:
     """Describe the run a time-course judgment rests on, for the certificate's protocol field.
 
@@ -497,6 +498,10 @@ def _run_protocol(
         # is here: on a multiple-dose model the first day and the last are different numbers, and
         # a reader who re-runs the whole thing gets neither.
         stated += f", integrated over [{window[0]!r}, {window[1]!r}]"
+    if judged_from > 0.0:
+        # The run starts at zero either way; this is where the comparison does. A reader who
+        # judges the whole run compares points the source never showed.
+        stated += f", judged over [{judged_from!r}, {duration!r}]"
     if overrides:
         stated += ", overrides: " + ", ".join(f"{name}={value!r}" for name, value in overrides)
     if prior:
@@ -1175,17 +1180,53 @@ class CurveClaim:
     parameter_overrides: tuple[tuple[str, float], ...] = ()
     assumption_qualified: bool = False
     shortfall: Attribution | None = field(default=None)
+    #: Where the comparison starts, on the run's own grid: the run is still from zero, and
+    #: ``reference`` holds only the samples from this time on. SED-ML's ``outputStartTime``, for
+    #: a source that shows the curve only from some time in — a log axis cannot draw the zero a
+    #: dosed compartment starts at, so a figure on one begins where its line enters the axes.
+    judged_from: float = 0.0
 
     @property
     def cited_source(self) -> str:
         """The source a certificate cites for this claim, carrying the reading behind it."""
         return _cited_source(self.source_location, self.reference_kind, self.digitizer)
 
+    @property
+    def first_judged(self) -> int:
+        """The index, on the run's ``steps + 1`` samples, of the first one the claim judges."""
+        return judged_sample(self.judged_from, duration=self.duration, steps=self.steps)
+
     def __post_init__(self) -> None:
         _reading_required(
             self.reference_kind, self.digitizer, f"claim '{self.claim_id}'",
             judged=bool(self.reference), source_location=self.source_location,
         )
+        _ = self.first_judged  # refuses a start off the run's grid or outside it
+
+
+def judged_sample(start: float, *, duration: float, steps: int) -> int:
+    """The index of ``start`` on a run's ``steps + 1`` uniform samples over ``[0, duration]``.
+
+    Refused unless it is one of them: a start between two samples would compare a reference
+    resampled at one set of times against a run sampled at another, the shift the SED-ML reader
+    already refuses for the same reason. Refused too at or past the end, where nothing is judged.
+    """
+    if not math.isfinite(start) or start < 0.0:
+        raise ValueError(f"a comparison cannot start at {start}")
+    if start == 0.0:
+        return 0
+    position = start * steps / duration
+    index = round(position)
+    if abs(position - index) > 1e-9 * max(1.0, position):
+        raise ValueError(
+            f"a comparison starting at {start!r} falls between the run's samples, "
+            f"which are {duration / steps!r} apart: start it on one"
+        )
+    if index >= steps:
+        raise ValueError(
+            f"a comparison starting at {start!r} leaves nothing of a run to {duration!r} to judge"
+        )
+    return int(index)
 
 
 def _judge_curve_claim(sbml: str, claim: CurveClaim) -> ClaimAssessment:
@@ -1214,6 +1255,7 @@ def _judge_curve_claim(sbml: str, claim: CurveClaim) -> ClaimAssessment:
         )
     model = _apply_overrides(sbml, claim.parameter_overrides) if claim.parameter_overrides else sbml
     _, values = simulate(model, claim.species, duration=claim.duration, steps=claim.steps)
+    values = values[claim.first_judged:]
     assessment = judge_curve(
         claim_id=claim.claim_id,
         quantity=claim.quantity,
@@ -1233,6 +1275,7 @@ def _judge_curve_claim(sbml: str, claim: CurveClaim) -> ClaimAssessment:
             read=f"[{claim.species}] curve",
             overrides=claim.parameter_overrides,
             overwritten=_events_overwriting(sbml, claim.parameter_overrides),
+            judged_from=claim.judged_from,
         ),
     )
 

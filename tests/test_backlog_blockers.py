@@ -100,4 +100,4 @@ def test_a_refusal_to_hand_out_work_says_what_the_backlog_is_waiting_on() -> Non
     refusal = claim_work(catalog, {"requester": "an-agent"}, at=1e9)
     assert refusal["claimed"] is False
     assert refusal["blocked_on"] == catalog.backlog_health(1e9)["blocked_on"]
-    assert refusal["blocked_on"][0]["entries"] == 22
+    assert refusal["blocked_on"][0]["entries"] == 21

@@ -1,0 +1,53 @@
+{
+ "image": "psp201364f2.jpg",
+ "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3910013/supplementaryFiles",
+ "description": "Dwivedi et al. 2014, Figure 2d: the healthy-volunteer model's antibody in serum, liver and GI tract under 100 mg every four weeks for sixteen weeks. The image is the publisher's JPEG, unmodified (CC BY-NC-ND 3.0). The y axis is logarithmic, labelled 10^1 and 10^2 (read by eye), and the ticks calibrate to the labels' logarithms. Its axes are an open L in grey; every curve's opening rise is drawn straight up the y axis and hides it, so the corner is measured from the uncovered x axis (the 'open-covered' mode) and the y ticks are found over the covered column. Both axes' ticks are drawn into the panel. x ticks read by eye: 5, 10, 15 weeks. Line colours are the darkest quarter of each hue's pixels in the plotting area. The serum line is read but not claimed: each dose is a vertical stroke inside one pixel column, which the trace skips and interpolates across, the defect recorded for 535's Figure 4c. Liver and GI tract rise over hours, not inside a column.",
+ "defaults": {
+  "digitizer": "scripts/digitize_figure_panels.py (colour trace, open axes covered by the curves, log y; tick labels read by eye)",
+  "x_unit": "week",
+  "y_unit": "nmol/l",
+  "axes": "open-covered",
+  "ticks": "inside",
+  "y_scale": "log10"
+ },
+ "panels": [
+  {
+   "panel": "2d",
+   "figure": "Dwivedi et al. 2014, Fig 2d (simulated antibody, 100 mg every four weeks)",
+   "crop": [
+    460,
+    400,
+    777,
+    665
+   ],
+   "x_ticks": [
+    5,
+    10,
+    15
+   ],
+   "y_ticks": [
+    10,
+    100
+   ],
+   "blank": [],
+   "reading": "fig2d.json",
+   "series": [
+    {
+     "claim": "fig2d-Ab-serum",
+     "curve": "serum antibody (red line)",
+     "colour": "#904143"
+    },
+    {
+     "claim": "fig2d-Ab-liver",
+     "curve": "liver antibody (cyan line)",
+     "colour": "#70B0AB"
+    },
+    {
+     "claim": "fig2d-Ab-gut",
+     "curve": "GI tract antibody (yellow-green line)",
+     "colour": "#CED898"
+    }
+   ]
+  }
+ ]
+}

@@ -21,7 +21,7 @@ from typing import Any
 from .agreement import AgreementReport, build_agreement_report
 from .catalog import CatalogEntry
 from .certificate import build_certificate
-from .certify import Claim, CurveClaim, certify_model
+from .certify import Claim, CurveClaim, certify_model, judged_sample
 from .digitization import curve_reference, in_time_unit, read_digitized_figure
 from .enums import LifecycleState, OverallVerdict
 from .model import Assumption, Certificate, EnginePin, PaperIdentity
@@ -318,8 +318,10 @@ def figure_claims(records: Sequence[Mapping[str, Any]], *, base_dir: Path | str)
             reading = in_time_unit(
                 reading, factor=float(clock["factor"]), unit=str(clock["unit"])
             )
-        reference = curve_reference(reading, duration=duration, steps=steps)
-        source = reading.source_line(window=(0.0, duration))
+        judged_from = float(record.get("judged_from", 0.0))
+        first = judged_sample(judged_from, duration=duration, steps=steps)
+        reference = curve_reference(reading, duration=duration, steps=steps, first=first)
+        source = reading.source_line(window=(judged_from, duration))
         if clock is not None:
             source = (
                 f"{source}; read over an x axis in {read_in} and placed on the run's clock in "
@@ -350,6 +352,7 @@ def figure_claims(records: Sequence[Mapping[str, Any]], *, base_dir: Path | str)
             digitizer=reading.digitizer,
             parameter_overrides=tuple((k, float(v)) for k, v in overrides.items()),
             assumption_qualified=bool(record.get("assumption_qualified", False)),
+            judged_from=judged_from,
         ))
     return claims
 

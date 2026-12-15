@@ -86,6 +86,6 @@ def test_the_public_page_does_not_print_one_sentence_forty_three_times() -> None
     # forty-three times, so the whole page now says it fewer times than one card once did. It was
     # nine cards until the stochastic class's five ensembles were bought up to the size at which a
     # draw stops being a choice the verdict rests on, and their assumptions were discharged.
-    assert page.count("reproduced only under an assumption Reprolith supplied") == 5
+    assert page.count("reproduced only under an assumption Reprolith supplied") == 6
     # The summary still counts what the certificate holds, not what the list shows.
     assert "what was missing (55)" in page

@@ -1,0 +1,71 @@
+{
+  "assessments": [
+    {
+      "assumption_qualified": true,
+      "claim_id": "fig2d-Ab-liver",
+      "discrepancy": "normalized distance 0.0691, worst point 0.3167 of reference scale (pass budget 0.4000)",
+      "fault_hypothesis": null,
+      "implicated": null,
+      "level": "simulation",
+      "method": "curve-normalized-distance",
+      "protocol": "duration=2657.0, steps=2657, read=[mw3667a5e1_02c9_44a0_acb4_b0431faa822d] curve, judged over [33.0, 2657.0]",
+      "quantity": "free anti-IL-6 antibody in liver, nmol/l, from 33 to 2,657 hours of 100 mg given every four weeks (Figure 2d, cyan line), the deposit's own Dose of 100. Judged from hour 33: the axis is logarithmic and the line rises from zero, which it cannot draw, so the reading begins where the line enters the axes. The deposit's fourth dose, at week 12, is written as an assignment of the initial antibody (its parameter Metabolite_6, 1e-26) plus the dose, not of the antibody already in serum plus the dose, so from week 12 the deposit runs a first dose again where the paper ran a fourth; the BioModels curation image shows the same lower fourth peak.",
+      "reference_kind": "digitized-figure",
+      "root_cause": null,
+      "source_location": "Dwivedi et al. 2014, Fig 2d (simulated antibody, 100 mg every four weeks), liver antibody (cyan line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, open axes covered by the curves, log y; tick labels read by eye); 288 points, its own interpolation spending 31% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672, 1344 and 2016 for weeks 4, 8 and 12; 168 h to the week)",
+      "tolerance": "reproduced<=0.2, partial<=0.4 (class-default)",
+      "tolerance_source": "class-default",
+      "verdict": "reproduced"
+    },
+    {
+      "assumption_qualified": true,
+      "claim_id": "fig2d-Ab-gut",
+      "discrepancy": "normalized distance 0.1011, worst point 0.4315 of reference scale (pass budget 0.4000)",
+      "fault_hypothesis": "reconstruction",
+      "implicated": "free anti-IL-6 antibody in the GI tract, nmol/l, from 33 to 2,657 hours of 100 mg given every four weeks (Figure 2d, yellow-green line), the deposit's own Dose of 100. Judged from hour 33: the axis is logarithmic and the line rises from zero, which it cannot draw, so the reading begins where the line enters the axes. The deposit's fourth dose, at week 12, is written as an assignment of the initial antibody (its parameter Metabolite_6, 1e-26) plus the dose, not of the antibody already in serum plus the dose, so from week 12 the deposit runs a first dose again where the paper ran a fourth; the BioModels curation image shows the same lower fourth peak.",
+      "level": "simulation",
+      "method": "curve-normalized-distance",
+      "protocol": "duration=2657.0, steps=2657, read=[mwf7796221_1fea_4274_a93e_c00adbf5778c] curve, judged over [33.0, 2657.0]",
+      "quantity": "free anti-IL-6 antibody in the GI tract, nmol/l, from 33 to 2,657 hours of 100 mg given every four weeks (Figure 2d, yellow-green line), the deposit's own Dose of 100. Judged from hour 33: the axis is logarithmic and the line rises from zero, which it cannot draw, so the reading begins where the line enters the axes. The deposit's fourth dose, at week 12, is written as an assignment of the initial antibody (its parameter Metabolite_6, 1e-26) plus the dose, not of the antibody already in serum plus the dose, so from week 12 the deposit runs a first dose again where the paper ran a fourth; the BioModels curation image shows the same lower fourth peak.",
+      "reference_kind": "digitized-figure",
+      "root_cause": "uncategorized",
+      "source_location": "Dwivedi et al. 2014, Fig 2d (simulated antibody, 100 mg every four weeks), GI tract antibody (yellow-green line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, open axes covered by the curves, log y; tick labels read by eye); 290 points, its own interpolation spending 25% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672, 1344 and 2016 for weeks 4, 8 and 12; 168 h to the week)",
+      "tolerance": "reproduced<=0.2, partial<=0.4 (class-default)",
+      "tolerance_source": "class-default",
+      "verdict": "partial"
+    }
+  ],
+  "assumptions": [
+    {
+      "alternatives": [
+        "the SBML default of seconds, under which twelve weeks is 7,257,600 time units and every dose fires inside the first hour of the figure"
+      ],
+      "attributed_to": "reprolith",
+      "basis": "the events settle it: the doses the paper gives every four weeks fire at time >= 0.1, 672, 1344 and 2016, which are weeks 0, 4, 8 and 12 in hours, and the regimen the deposit encodes is the paper's only under that reading",
+      "chosen": "take the model's time to be hours",
+      "description": "the deposit declares no time unit, which in SBML Level 2 is the second, where its dosing events are written in hours",
+      "id": "undeclared-time-unit-read-as-hours",
+      "load_bearing": true,
+      "verification_item": null
+    }
+  ],
+  "engine_pin": {
+    "algorithm": "deterministic-lsoda (judge rev 044d2bceccb9)",
+    "engine": "copasi",
+    "version": "4.46.300 (Source)"
+  },
+  "gap_report": [
+    "unit not stated by the artifact: units \u2014 43 of 82 extracted values state no unit in the artifact (kCRPDecay, kIL6Decay, kIL6Synth, kRAct, kRLOff, \u2026); their magnitudes are recorded, their units are not"
+  ],
+  "overall": "partially-reproduced",
+  "paper": {
+    "doi": "10.1038/psp.2013.64",
+    "pubmed_id": null,
+    "title": "Dwivedi2014 - Healthy Volunteer IL6 Model"
+  },
+  "scope": {
+    "human": "This certificate attests only to the computational reproducibility of the paper's own results. It makes no claim about biological correctness, model appropriateness, or fitness for any clinical or therapeutic decision.",
+    "machine": "reproducible-not-correct-not-clinical"
+  },
+  "supersedes": null
+}

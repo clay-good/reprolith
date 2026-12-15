@@ -3672,6 +3672,68 @@
      "rests_on_assumptions": []
     }
    ]
+  },
+  "BIOMD0000000534": {
+   "model_file": "worked_examples/Dwivedi2014_IL6_healthy_volunteers.xml",
+   "paper": {
+    "title": "Dwivedi2014 - Healthy Volunteer IL6 Model",
+    "doi": "10.1038/psp.2013.64"
+   },
+   "duration": 2657.0,
+   "steps": 2657,
+   "claims": [],
+   "assumptions": [
+    {
+     "id": "undeclared-time-unit-read-as-hours",
+     "description": "the deposit declares no time unit, which in SBML Level 2 is the second, where its dosing events are written in hours",
+     "chosen": "take the model's time to be hours",
+     "basis": "the events settle it: the doses the paper gives every four weeks fire at time >= 0.1, 672, 1344 and 2016, which are weeks 0, 4, 8 and 12 in hours, and the regimen the deposit encodes is the paper's only under that reading",
+     "load_bearing": true,
+     "alternatives": [
+      "the SBML default of seconds, under which twelve weeks is 7,257,600 time units and every dose fires inside the first hour of the figure"
+     ]
+    }
+   ],
+   "figure_claims": [
+    {
+     "claim_id": "fig2d-Ab-liver",
+     "quantity": "free anti-IL-6 antibody in liver, nmol/l, from 33 to 2,657 hours of 100 mg given every four weeks (Figure 2d, cyan line), the deposit's own Dose of 100. Judged from hour 33: the axis is logarithmic and the line rises from zero, which it cannot draw, so the reading begins where the line enters the axes. The deposit's fourth dose, at week 12, is written as an assignment of the initial antibody (its parameter Metabolite_6, 1e-26) plus the dose, not of the antibody already in serum plus the dose, so from week 12 the deposit runs a first dose again where the paper ran a fourth; the BioModels curation image shows the same lower fourth peak.",
+     "species": "mw3667a5e1_02c9_44a0_acb4_b0431faa822d",
+     "digitization": "figures/Dwivedi2014_figure2/fig2d.json",
+     "duration": 2657.0,
+     "steps": 2657,
+     "judged_from": 33.0,
+     "reported_units": "nmol/l",
+     "time_scale": {
+      "factor": 168.0,
+      "unit": "h",
+      "basis": "the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672, 1344 and 2016 for weeks 4, 8 and 12; 168 h to the week"
+     },
+     "assumption_qualified": true,
+     "rests_on_assumptions": [
+      "undeclared-time-unit-read-as-hours"
+     ]
+    },
+    {
+     "claim_id": "fig2d-Ab-gut",
+     "quantity": "free anti-IL-6 antibody in the GI tract, nmol/l, from 33 to 2,657 hours of 100 mg given every four weeks (Figure 2d, yellow-green line), the deposit's own Dose of 100. Judged from hour 33: the axis is logarithmic and the line rises from zero, which it cannot draw, so the reading begins where the line enters the axes. The deposit's fourth dose, at week 12, is written as an assignment of the initial antibody (its parameter Metabolite_6, 1e-26) plus the dose, not of the antibody already in serum plus the dose, so from week 12 the deposit runs a first dose again where the paper ran a fourth; the BioModels curation image shows the same lower fourth peak.",
+     "species": "mwf7796221_1fea_4274_a93e_c00adbf5778c",
+     "digitization": "figures/Dwivedi2014_figure2/fig2d.json",
+     "duration": 2657.0,
+     "steps": 2657,
+     "judged_from": 33.0,
+     "reported_units": "nmol/l",
+     "time_scale": {
+      "factor": 168.0,
+      "unit": "h",
+      "basis": "the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672, 1344 and 2016 for weeks 4, 8 and 12; 168 h to the week"
+     },
+     "assumption_qualified": true,
+     "rests_on_assumptions": [
+      "undeclared-time-unit-read-as-hours"
+     ]
+    }
+   ]
   }
  }
 }
