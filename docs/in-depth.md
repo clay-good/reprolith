@@ -12,8 +12,8 @@ reproduced, partially, or not — for each result, with the reason.
 
 That is what it is *for*, and it is worth being exact about how much of it is done today.
 
-Of the forty-three published certificates, **four** check a reconstruction against numbers read
-from one paper's own tables — one for each model that paper deposited. (Four more are checked
+Of the forty-four published certificates, **four** check a reconstruction against numbers read
+from one paper's own tables — one for each model that paper deposited. (Five more are checked
 against published numbers too, and the count below says which.) Between them they carry **two
 hundred claims**. One hundred and seventy are
 numbers the paper's own model reports in its tables: ten tissues at 500, 1000 and 1500 mg after a
@@ -77,6 +77,18 @@ at the 1 nmol/l the paper states, so each claim states those settings. Two of th
 readings and are recorded as load-bearing assumptions: the 70 kg body weight behind 560 mg, and the
 deposit's clock, which declares no unit while its dosing events are written in hours. Only the
 placebo curve rests on neither, so it is the only unqualified pass.
+
+**A ninth is a panel whose axes are barely there.** Demin et al. 2013's Figure 3a plots the change in
+FEV1 over two days of zileuton four times a day, at 400, 600, 800 and 1,000 mg, on an L of axes drawn
+in light grey (0.29 and 0.43 of black, measured) with a grey gridline at every quarter day. The
+digitizer now finds a faint L by summing across the line's width and scales its tick thresholds to
+the line's own darkness, and paints the gridlines out: before it did, the purple curve — the least
+saturated of the four — read up to 3.6 points low wherever it crossed one. BIOMD0000000490 reproduces
+all four curves at normalized distances of 0.022 to 0.024 with **no assumption**: the deposit states
+its own clock (`time_day = time / 1440`, so minutes) and doses through its own `DOSE_zf`. That makes
+it the third clean pass, takes the blocked count from 23 to 22, and blind agreement from 2 of 31 to
+3 of 31. Like the FAAH inhibitor's, the deposit states concentrations in a sized compartment the
+rebuild cannot represent, so it is certified by running the file as shipped.
 
 **Not one of the metformin four is a clean pass, and the reason is a unit.** All four of that paper's
 deposited models declare their time unit as 3600·10² seconds — one hundred hours. An area read off
@@ -143,8 +155,8 @@ model's maximal growth rate of **0.873922**, which the publication that distribu
 reports — that certificate also carries the **essential genes and reactions** of the same model,
 checked element for element against COBRApy's single-deletion answer — and the seven basin sizes
 Li et al. 2004 publish for the yeast cell-cycle network, how many initial states reach each of its
-steady states, all seven reproduced exactly. Ten against a
-publication, then — counting the two acetaminophen models' figures, the FAAH inhibitor's and the anti-IL-6R antibody's — and thirty-three against a tool or against mathematics — one certificate, the
+steady states, all seven reproduced exactly. Eleven against a
+publication, then — counting the two acetaminophen models' figures, the FAAH inhibitor's, the anti-IL-6R antibody's and the 5-lipoxygenase inhibitor's — and thirty-three against a tool or against mathematics — one certificate, the
 E. coli core one, in both counts, because its growth rate is a publication's number and its two
 essential sets are COBRApy's answers for the same file —
 counted from the certificates themselves by `tests/test_reference_provenance.py`, because this
@@ -668,7 +680,7 @@ With the extra installed the full loop runs end to end: a dossier compiles to SB
 scope-flagged certificate. The blind PK/PD self-validation set lives in
 [`datasets/pkpd_test_set.json`](../datasets/pkpd_test_set.json), labelled from BioModels'
 curation status — which is also the accession prefix, so read that run as evidence of abstention
-discipline (23 abstentions, and six verdicts stricter than their label — a withheld pass, never
+discipline (22 abstentions, and six verdicts stricter than their label — a withheld pass, never
 a false one) rather than of blind classification skill; the dataset and
 [docs/self-validation.md](self-validation.md) both spell out why.
 
@@ -907,7 +919,7 @@ That last number is the ranking, so the value four published results rest on is 
 you see and not the twentieth.
 
 It says how much of the corpus each value reaches, because a count of unreviewed values read
-against the size of the repository is its own overstatement: five values under **5 of the 43**
+against the size of the repository is its own overstatement: five values under **5 of the 44**
 standing certificates, not under all of them.
 
 It prints in two parts, and the second is the one worth reading first — or it did. It is where

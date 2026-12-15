@@ -27,14 +27,15 @@ Nineteen of the twenty catalogued failure modes are `spec`; the twentieth (engin
 `measured`, and what the measurement showed was its absence. That is the point of keeping the field:
 a category that exists because a spec demands it must not read as loop experience it does not have.
 
-## What the 29 disagreements say
+## What the 28 disagreements say
 
-Only the PK/PD run disagrees with its labels at all; the other five classes agree everywhere. Two
-of its thirty-one entries match — both acetaminophen models Sluka et al. 2016 deposited, each
-judged against curves read off that paper's figures — twenty-three abstain, and six entries that are judged come back
+Only the PK/PD run disagrees with its labels at all; the other five classes agree everywhere. Three
+of its thirty-one entries match — both acetaminophen models Sluka et al. 2016 deposited and the
+5-lipoxygenase inhibitor model Demin et al. 2013 deposited, each judged against curves read off
+its paper's figures — twenty-two abstain, and six entries that are judged come back
 stricter than their label.
 
-- **23 abstentions**, all one note, traced to **ingestion**: Reprolith holds no extracted claims
+- **22 abstentions**, all one note, traced to **ingestion**: Reprolith holds no extracted claims
   for these papers, so there was nothing to reproduce and no model was run — the run abstains, and a
   `blocked` verdict can never equal a `reproduced` label. (This said "the shipped artifact carries
   no machine-checkable claim" until a regression audit noticed the code had been corrected and its

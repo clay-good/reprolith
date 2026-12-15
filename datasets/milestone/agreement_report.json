@@ -1,13 +1,13 @@
 {
-  "agreement_rate": 0.06451612903225806,
-  "agreements": 2,
+  "agreement_rate": 0.0967741935483871,
+  "agreements": 3,
   "confusion": {
     "not-reproduced->blocked": 10,
-    "reproduced->blocked": 13,
+    "reproduced->blocked": 12,
     "reproduced->partially-reproduced": 6,
-    "reproduced->reproduced": 2
+    "reproduced->reproduced": 3
   },
-  "disagreements": 29,
+  "disagreements": 28,
   "per_entry": [
     {
       "actual": "blocked",
@@ -52,8 +52,8 @@
       "source": "BioModels manual-curation status. See Tiwari et al. 2021, 'Reproducibility in systems biology modelling', Mol Syst Biol (doi:10.15252/msb.20209982): ~49% of published models did not reproduce from the manuscript, and these remained outside the curated branch. Curation status is therefore an independent reproducibility signal, not Reprolith's own verdict."
     },
     {
-      "actual": "blocked",
-      "agree": false,
+      "actual": "reproduced",
+      "agree": true,
       "entry": "BIOMD0000000490",
       "expected": "reproduced",
       "source": "BioModels manual-curation status. See Tiwari et al. 2021, 'Reproducibility in systems biology modelling', Mol Syst Biol (doi:10.15252/msb.20209982): ~49% of published models did not reproduce from the manuscript, and these remained outside the curated branch. Curation status is therefore an independent reproducibility signal, not Reprolith's own verdict."

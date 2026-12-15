@@ -1,0 +1,72 @@
+{
+ "image": "psp201349f3.jpg",
+ "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4026633/supplementaryFiles",
+ "description": "Demin et al. 2013, Figure 3a, right panel ('Short scale'): the deposit's simulated change in FEV1 over the first two days of zileuton four times a day at 400, 600, 800 and 1,000 mg. The image is the publisher's JPEG, unmodified (CC BY-NC-ND 3.0). Its axes are an L drawn in light grey, measured at 0.29 (x) and 0.43 (y) of black, so the panel is located in the faint open-axes mode. Tick labels read by eye: the x ticks found are every quarter day from 0.25 to 2 (the 0 tick lies on the y axis and is outside the scan), and the y ticks found are 5 to 20 (the 0 lies on the x axis; the 25 lies above the end of the y axis, which the t=0 dosing arrow covers). The dosing arrows above the curves are blanked (no curve rises above 19%, row 55). A grey gridline stands at every x tick and is painted out: before it was, the purple 1,000 mg curve, the least saturated of the four, read up to 3.6 points low at six of the eight ticks. All four lines leave the origin together, so the panel states a common origin at day 0 (measured at 0.56%); on the near-vertical opening rise the first 0.02-0.12 days of each line are under the others and are not traced, and the reading interpolates from the origin to its first traced column there.",
+ "defaults": {
+  "digitizer": "scripts/digitize_figure_panels.py (colour trace, faint open axes; tick labels read by eye)",
+  "x_unit": "day",
+  "y_unit": "% FEV1 change",
+  "axes": "open-faint",
+  "gridlines": "at x ticks"
+ },
+ "panels": [
+  {
+   "panel": "3a-short",
+   "figure": "Demin et al. 2013, Fig 3a right (simulated FEV1, zileuton q.i.d.)",
+   "crop": [
+    330,
+    0,
+    628,
+    220
+   ],
+   "x_ticks": [
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0
+   ],
+   "y_ticks": [
+    5,
+    10,
+    15,
+    20
+   ],
+   "blank": [
+    [
+     0,
+     0,
+     298,
+     55
+    ]
+   ],
+   "reading": "fig3a.json",
+   "series": [
+    {
+     "claim": "fig3a-FEV1-ZL400",
+     "curve": "ZL 400 mg q.i.d. (blue)",
+     "colour": "#48759F"
+    },
+    {
+     "claim": "fig3a-FEV1-ZL600",
+     "curve": "ZL 600 mg q.i.d. (red)",
+     "colour": "#873534"
+    },
+    {
+     "claim": "fig3a-FEV1-ZL800",
+     "curve": "ZL 800 mg q.i.d. (green)",
+     "colour": "#8FAC6A"
+    },
+    {
+     "claim": "fig3a-FEV1-ZL1000",
+     "curve": "ZL 1,000 mg q.i.d. (purple)",
+     "colour": "#5C4B78"
+    }
+   ],
+   "common_origin": 0
+  }
+ ]
+}

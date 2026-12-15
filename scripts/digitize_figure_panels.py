@@ -23,6 +23,8 @@ What it reads and what it does not:
   three-pixel width, and every threshold that assumed black ink — following each line to its end,
   finding the ticks along it — is scaled by that line's own measured darkness, which the report
   states.
+  Vertical gridlines drawn at the x ticks (``"gridlines": "at x ticks"``) are painted out where the
+  tick scan found them, so a dull line cannot take the gridline's grey for its own edge.
 * **The tick labels do not.** Which number is written under each tick is read by eye and stated in
   the manifest, as it would be typed into any plot digitizer. That is the one human step.
 * **Each curve is read by its colour**, column by column: every pixel whose colour is the line's
@@ -428,10 +430,20 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     # the axis, and JPEG ringing where a coloured line crosses the axis lifts that edge over the
     # threshold — on Dwivedi et al. 2014 it read as a tick at row 117, between two real ones.
     y_band = slice(int(left) + 3, int(left) + 7) if inside else slice(int(left) - 4, int(left))
-    y_ticks = [y_lo + c for c in _runs(ink[y_lo:y_hi, y_band].sum(axis=1), 0.8 * y_dark)]
+    y_profile = ink[y_lo:y_hi, y_band].sum(axis=1)
     row = int(round(bottom))
     x_band = slice(row - 6, row - 2) if inside else slice(row + 1, row + 5)
-    x_ticks = [x_lo + c for c in _runs(ink[x_band, x_lo:x_hi].sum(axis=0), 0.8 * x_dark)]
+    x_profile = ink[x_band, x_lo:x_hi].sum(axis=0)
+    if x_dark < 1.0 or y_dark < 1.0:
+        # A faint axis is anti-aliased across three pixels, so the band's first row lies on its
+        # edge — grey the whole length of the line, which on Demin et al. 2013 adds 0.21 to every
+        # column against a scaled threshold of 0.235, and JPEG noise at column 258 read as a tick.
+        # A tick is what stands above that edge, so the edge is measured as the band's median and
+        # taken off before the threshold is applied.
+        y_profile = y_profile - np.median(y_profile)
+        x_profile = x_profile - np.median(x_profile)
+    y_ticks = [y_lo + c for c in _runs(y_profile, 0.8 * y_dark)]
+    x_ticks = [x_lo + c for c in _runs(x_profile, 0.8 * x_dark)]
     xa, xb = _calibrate(x_ticks, panel["x_ticks"], f"panel {panel['panel']} x")
     # Image rows grow downward, so the labels pair with the ticks bottom-up.
     ya, yb = _calibrate(sorted(y_ticks, reverse=True), panel["y_ticks"], f"panel {panel['panel']} y")
@@ -467,6 +479,20 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
         blanked.append({
             "region": "inward ticks", "count": len(tick_blanks),
             "pixels": {c: sum(b["pixels"][c] for b in tick_blanks) for c in order},
+        })
+    if panel.get("gridlines") == "at x ticks":
+        # A vertical gridline at every x tick is grey, and grey over white is close to the light
+        # edge of a dark, barely saturated line: on Demin et al. 2013's Figure 3a the purple curve
+        # (#5C4B78, 45 levels between its brightest and dullest channel) was read up to 3.6 points
+        # low at six of the eight ticks, its centre pulled down the gridline, and the three more
+        # saturated curves were not. Each gridline is painted out where the tick scan found it, two
+        # pixels wide as drawn and the full height of the area, so every curve loses those columns
+        # rather than one curve gaining a wrong value there; the report says what each colour lost.
+        lines = [[x - 1, top, x + 3, bottom] for x in x_ticks]
+        line_blanks = _blank_regions(area, lines, origin=(r_lo, c_lo), colours=order)
+        blanked.append({
+            "region": "gridlines at x ticks", "count": len(line_blanks),
+            "pixels": {c: sum(b["pixels"][c] for b in line_blanks) for c in order},
         })
     coverage = _coverage(area, order)
     origin = _origin(rows, area) if "common_origin" in panel else None
@@ -521,10 +547,17 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
         series_out.append({"claim": series["claim"], "curve": series["curve"], "points": points})
         report["series"].append({"curve": series["curve"], "points": len(points), **counts})
 
+    x_minimum = round(xa + xb * left, 4)
+    if "common_origin" in panel and 0.0 < x_minimum - float(panel["common_origin"]) <= abs(xb):
+        # On an open axis the origin tick *is* the y axis line, and the line's centre is measured
+        # to a fraction of a pixel: on Demin et al. 2013 it came out 0.03 px right of the zero
+        # the ticks calibrate to, which put a snapped origin at day 0 outside an axis starting at
+        # day 0.0002. An origin the snap accepted, within a pixel of the line, lies on it.
+        x_minimum = float(panel["common_origin"])
     reading = {
         "figure": panel["figure"],
         "digitizer": panel["digitizer"],
-        "x_axis": {"minimum": round(xa + xb * left, 4), "maximum": round(xa + xb * right, 4),
+        "x_axis": {"minimum": x_minimum, "maximum": round(xa + xb * right, 4),
                    "unit": panel["x_unit"]},
         "y_axis": {"minimum": round(ya + yb * bottom, 4), "maximum": round(ya + yb * top, 4),
                    "unit": panel["y_unit"]},

@@ -1,0 +1,102 @@
+{
+  "assessments": [
+    {
+      "assumption_qualified": false,
+      "claim_id": "fig3a-FEV1-ZL400",
+      "discrepancy": "normalized distance 0.0219, worst point 0.1042 of reference scale (pass budget 0.4000)",
+      "fault_hypothesis": null,
+      "implicated": null,
+      "level": "simulation",
+      "method": "curve-normalized-distance",
+      "protocol": "duration=2856.0, steps=2856, read=[FEV1_percent] curve, overrides: DOSE_zf=400.0",
+      "quantity": "change in FEV1 from baseline, % (the deposit's FEV1_percent), over the first two days of zileuton 400 mg four times a day (Figure 3a, right panel, blue line): DOSE_zf set to 400, with the deposit's multiple-dose switch a at its shipped 1 and montelukast at its shipped 0",
+      "reference_kind": "digitized-figure",
+      "root_cause": null,
+      "source_location": "Demin et al. 2013, Fig 3a right (simulated FEV1, zileuton q.i.d.), ZL 400 mg q.i.d. (blue) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, faint open axes; tick labels read by eye); 210 points, its own interpolation spending 7% of the pass budget); read over an x axis in day and placed on the run's clock in min by x1440 (the figure's x axis is days and the deposit runs in minutes by its own rule, time_day = time / 1440 (it declares no unit; its SED-ML runs to 144,000, the hundred days of the long-scale panels); 1,440 min to the day)",
+      "tolerance": "reproduced<=0.2, partial<=0.4 (class-default)",
+      "tolerance_source": "class-default",
+      "verdict": "reproduced"
+    },
+    {
+      "assumption_qualified": false,
+      "claim_id": "fig3a-FEV1-ZL600",
+      "discrepancy": "normalized distance 0.0218, worst point 0.1089 of reference scale (pass budget 0.4000)",
+      "fault_hypothesis": null,
+      "implicated": null,
+      "level": "simulation",
+      "method": "curve-normalized-distance",
+      "protocol": "duration=2856.0, steps=2856, read=[FEV1_percent] curve, overrides: DOSE_zf=600.0",
+      "quantity": "change in FEV1 from baseline, % (the deposit's FEV1_percent), over the first two days of zileuton 600 mg four times a day (Figure 3a, right panel, red line): DOSE_zf set to 600, with the deposit's multiple-dose switch a at its shipped 1 and montelukast at its shipped 0",
+      "reference_kind": "digitized-figure",
+      "root_cause": null,
+      "source_location": "Demin et al. 2013, Fig 3a right (simulated FEV1, zileuton q.i.d.), ZL 600 mg q.i.d. (red) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, faint open axes; tick labels read by eye); 198 points, its own interpolation spending 22% of the pass budget); read over an x axis in day and placed on the run's clock in min by x1440 (the figure's x axis is days and the deposit runs in minutes by its own rule, time_day = time / 1440 (it declares no unit; its SED-ML runs to 144,000, the hundred days of the long-scale panels); 1,440 min to the day)",
+      "tolerance": "reproduced<=0.2, partial<=0.4 (class-default)",
+      "tolerance_source": "class-default",
+      "verdict": "reproduced"
+    },
+    {
+      "assumption_qualified": false,
+      "claim_id": "fig3a-FEV1-ZL800",
+      "discrepancy": "normalized distance 0.0239, worst point 0.1007 of reference scale (pass budget 0.4000)",
+      "fault_hypothesis": null,
+      "implicated": null,
+      "level": "simulation",
+      "method": "curve-normalized-distance",
+      "protocol": "duration=2856.0, steps=2856, read=[FEV1_percent] curve, overrides: DOSE_zf=800.0",
+      "quantity": "change in FEV1 from baseline, % (the deposit's FEV1_percent), over the first two days of zileuton 800 mg four times a day (Figure 3a, right panel, green line): DOSE_zf set to 800, with the deposit's multiple-dose switch a at its shipped 1 and montelukast at its shipped 0",
+      "reference_kind": "digitized-figure",
+      "root_cause": null,
+      "source_location": "Demin et al. 2013, Fig 3a right (simulated FEV1, zileuton q.i.d.), ZL 800 mg q.i.d. (green) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, faint open axes; tick labels read by eye); 188 points, its own interpolation spending 10% of the pass budget); read over an x axis in day and placed on the run's clock in min by x1440 (the figure's x axis is days and the deposit runs in minutes by its own rule, time_day = time / 1440 (it declares no unit; its SED-ML runs to 144,000, the hundred days of the long-scale panels); 1,440 min to the day)",
+      "tolerance": "reproduced<=0.2, partial<=0.4 (class-default)",
+      "tolerance_source": "class-default",
+      "verdict": "reproduced"
+    },
+    {
+      "assumption_qualified": false,
+      "claim_id": "fig3a-FEV1-ZL1000",
+      "discrepancy": "normalized distance 0.0222, worst point 0.1378 of reference scale (pass budget 0.4000)",
+      "fault_hypothesis": null,
+      "implicated": null,
+      "level": "simulation",
+      "method": "curve-normalized-distance",
+      "protocol": "duration=2856.0, steps=2856, read=[FEV1_percent] curve, overrides: DOSE_zf=1000.0",
+      "quantity": "change in FEV1 from baseline, % (the deposit's FEV1_percent), over the first two days of zileuton 1,000 mg four times a day (Figure 3a, right panel, purple line): DOSE_zf set to 1000, with the deposit's multiple-dose switch a at its shipped 1 and montelukast at its shipped 0",
+      "reference_kind": "digitized-figure",
+      "root_cause": null,
+      "source_location": "Demin et al. 2013, Fig 3a right (simulated FEV1, zileuton q.i.d.), ZL 1,000 mg q.i.d. (purple) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, faint open axes; tick labels read by eye); 224 points, its own interpolation spending 9% of the pass budget); read over an x axis in day and placed on the run's clock in min by x1440 (the figure's x axis is days and the deposit runs in minutes by its own rule, time_day = time / 1440 (it declares no unit; its SED-ML runs to 144,000, the hundred days of the long-scale panels); 1,440 min to the day)",
+      "tolerance": "reproduced<=0.2, partial<=0.4 (class-default)",
+      "tolerance_source": "class-default",
+      "verdict": "reproduced"
+    }
+  ],
+  "assumptions": [
+    {
+      "alternatives": [],
+      "attributed_to": "reprolith",
+      "author_can_close": false,
+      "basis": "the claims are judged by running the author's own file under the pin, which is the adopt-and-verify path and needs no rebuild; what is lost is the independent extraction, and with it the gap report and the footprints a budgeted selection would read",
+      "chosen": "the artifact is run as shipped: species 'LTC4_b_out' states an initial concentration in compartment 'Vd_LTC' of size 9.47999954223633; reconstruction is amount-based in a unit compartment and cannot represent this model without rewriting its equations",
+      "description": "this engine could not re-extract the shipped model into a dossier, so no gap report is derived from it and nothing here is rebuilt from its parts",
+      "id": "artifact-not-re-extractable",
+      "load_bearing": false,
+      "verification_item": null
+    }
+  ],
+  "engine_pin": {
+    "algorithm": "deterministic-lsoda (judge rev 9ac794124d8a)",
+    "engine": "copasi",
+    "version": "4.46.300 (Source)"
+  },
+  "gap_report": [],
+  "overall": "reproduced",
+  "paper": {
+    "doi": "10.1038/psp.2013.49",
+    "pubmed_id": null,
+    "title": "Demin2013 - PKPD behaviour - 5-Lipoxygenase inhibitors"
+  },
+  "scope": {
+    "human": "This certificate attests only to the computational reproducibility of the paper's own results. It makes no claim about biological correctness, model appropriateness, or fitness for any clinical or therapeutic decision.",
+    "machine": "reproducible-not-correct-not-clinical"
+  },
+  "supersedes": null
+}

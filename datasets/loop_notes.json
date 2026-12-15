@@ -8,7 +8,6 @@
     "BIOMD0000000241",
     "BIOMD0000000320",
     "BIOMD0000000321",
-    "BIOMD0000000490",
     "BIOMD0000000494",
     "BIOMD0000000534",
     "BIOMD0000000535",
@@ -31,7 +30,7 @@
    "basis": "observed",
    "stage": "ingest",
    "resolution": "explained",
-   "note": "23 of the thirty-one PK/PD entries disagree with their BioModels label because Reprolith returned blocked, not because it judged the paper wrong. Reprolith holds no extracted claims for these papers, so the run reports run.NO_CLAIMS_REASON and abstains without fetching or opening anything; a blocked verdict can never equal a reproduced or not-reproduced label, which is what holds the raw agreement to 2 of 31 \u2014 the two matches are BIOMD0000000619 and BIOMD0000000624, the two models Sluka et al. 2016 deposited, whose Figures 4 and 6 were read off the published images and reproduced, and six entries come back stricter than their label, each for an assumption recorded in its own note. The reason text used to say the claims had not been extracted 'from the shipped model artifact', which named an inspection that never happened \u2014 no artifact is read on this path at all. Explained rather than fixed: the responsible stage is ingestion, and the missing input is each paper's targetable claims read from its manuscript, which is not automated.",
+   "note": "22 of the thirty-one PK/PD entries disagree with their BioModels label because Reprolith returned blocked, not because it judged the paper wrong. Reprolith holds no extracted claims for these papers, so the run reports run.NO_CLAIMS_REASON and abstains without fetching or opening anything; a blocked verdict can never equal a reproduced or not-reproduced label, which is what holds the raw agreement to 3 of 31 \u2014 the three matches are BIOMD0000000619 and BIOMD0000000624, the two models Sluka et al. 2016 deposited, whose Figures 4 and 6 were read off the published images and reproduced, and BIOMD0000000490, Demin et al. 2013's, whose Figure 3a's four zileuton curves reproduce with no assumption, and six entries come back stricter than their label, each for an assumption recorded in its own note. The reason text used to say the claims had not been extracted 'from the shipped model artifact', which named an inspection that never happened \u2014 no artifact is read on this path at all. Explained rather than fixed: the responsible stage is ingestion, and the missing input is each paper's targetable claims read from its manuscript, which is not automated.",
    "evidence": [
     {
      "path": "python/reprolith/run.py",

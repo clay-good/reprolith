@@ -14,7 +14,8 @@
   "paper": "Dwivedi et al. 2014 \u2014 multiscale IL-6 model (Crohn's disease)"
  },
  "PMC4026633": {
-  "entries": [
+  "entries": [],
+  "read": [
    "BIOMD0000000490"
   ],
   "paper": "Demin et al. 2013 \u2014 5-lipoxygenase inhibitor PK/PD"

@@ -8,7 +8,8 @@ difference between them turned out not to be the one everybody assumes.
 
 **It is not panel size.** Zake et al. 2021's panels are 280x257 pixels and all ten were read;
 Koeller et al. 2021's are 234x200 and unreadable. What separates them is measurable, and this
-script measures it on every figure of every blocked paper this corpus can fetch — seven papers, 9 of the 23 blocked entries, listed in
+script measures it on every figure of every blocked paper this corpus can fetch — seven papers, 8 of the 22 blocked entries, plus one paper whose
+entry has since been read and is listed under ``read``, listed in
 ``scripts/figure_survey_papers.json``:
 
 ``frame``

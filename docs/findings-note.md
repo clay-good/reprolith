@@ -7096,3 +7096,33 @@ are recorded, load-bearing assumptions, and their stated bases are the curation 
 triggers, not the fit. So the certificate is partially-reproduced: placebo clean, the two antibody
 arms qualified. Blocked entries go from 24 to 23.
 
+
+## Faint axes, a gridline a dull line took for its own, and a third clean pass (2026-12-15)
+
+Demin et al. 2013 (BIOMD0000000490) was the backlog's named next test: no closed box on any of its
+figures. Its axes turned out to be an L, but drawn in a grey a third as dark as black, one pixel
+wide, so the open-axes locator missed both lines by a hair (78 against a threshold of 87, 65.9
+against 66). The fix is a measurement rather than a lower constant: sum the profile across the
+line's three-pixel width, take each line's darkness along the half nearest the corner, and scale
+line-following and tick detection by it. The faint band then needs its baseline taken off, because
+its first row lies on the axis's own anti-aliased edge: 0.21 of ink everywhere along it, against a
+scaled threshold of 0.235, and JPEG noise at one column read as a ninth tick.
+
+The finding worth keeping is the gridline. Demin draws a grey gridline at every quarter day, and
+grey over white fits the light edge of a dark, barely saturated colour. The purple 1,000 mg curve
+(#5C4B78) read up to 3.6 points low at six of eight ticks while the three more saturated curves
+were untouched, and the blanking report put a number on it: 1,219 pixels of gridline taken as
+purple against 154-189 for each other colour. Painted out where the tick scan found them, the
+errors went.
+
+The deposit needed nothing assumed. It states its clock as a rule (`time_day = time / 1440`) and
+its doses as parameters (`DOSE_zf`, `DOSE_ml`, a multiple-dose switch), so all four curves of
+Figure 3a's short-scale panel reproduce at normalized distances of 0.022-0.024 as a clean pass:
+blocked 23 → 22, blind agreement 2/31 → 3/31. One curve elsewhere disagrees and is not claimed:
+Figure 3b's montelukast 10 mg line falls to about 4% at day 1 where the model gives 2.29, which is
+the value Figure 2 shows for the same dose.
+
+The same afternoon found why CI's 3.9 engine job had begun failing: python-libsbml 5.22.0 and
+python-copasi 4.49 ship no cp39 wheel, so pip built both from source into a set that fails a dozen
+tests and segfaults in libsbml's `deepCopy`, the crash 5.21.2 had been excluded for. The exclusion
+named one patch release; the cap now names the last release with a 3.9 wheel, for 3.9 only.

@@ -164,7 +164,11 @@ def test_every_model_this_repository_ships_states_what_its_outputs_are() -> None
     — and they are *three of its twenty-seven* outputs, because the rest of that model names its
     quantities properly ("Metabolic rate", "Bound Receptor"). Three of twenty-seven is a very
     different report from a hundred and forty of a hundred and sixty-three, and the count is what
-    tells them apart, which is why the whole list is pinned rather than a boolean."""
+    tells them apart, which is why the whole list is pinned rather than a boolean.
+
+    A third arrived with Demin et al. 2013's deposit: `r1` and `r2` are rule-driven parameters
+    (an oxidation and a reduction rate, `k_ox + k_ox2 * Ca / K_Ca2` and its pair) with no name, no
+    notes and no annotation, read only by the two REDOX rules. Rightly reported again."""
     models = sorted(
         path for directory in (_FIXTURES, _DATASETS) for path in directory.rglob("*.xml")
     )
@@ -179,6 +183,7 @@ def test_every_model_this_repository_ships_states_what_its_outputs_are() -> None
             reported[path.name] = found
     assert reported == {
         "BIOMD0000000238.xml": ("X1", "X2", "X3"),
+        "Demin2013_5LO_asthma.xml": ("r1", "r2"),
         "Sluka2016_APAP_metabolism.xml": ("X1",),
     }, reported
 

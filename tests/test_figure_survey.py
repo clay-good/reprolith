@@ -36,7 +36,10 @@ def test_the_survey_covers_the_papers_the_blocked_entries_name() -> None:
     assert len(papers) >= 7, sorted(papers)
     for pmcid, paper in papers.items():
         assert pmcid.startswith("PMC"), pmcid
-        assert paper["entries"], pmcid
+        # A paper whose every blocked entry has since been read off its figures keeps its row —
+        # the measurements are still the record of what the figures were — and names those
+        # entries under `read` instead, so the file never claims they are blocked.
+        assert paper["entries"] or paper.get("read"), pmcid
         assert paper["paper"].strip(), pmcid
         # The licence is recorded for every paper, empty when the service states none: what it
         # decides is whether the image file may be re-encoded, not whether it may be read.
@@ -47,6 +50,7 @@ def test_the_survey_covers_the_papers_the_blocked_entries_name() -> None:
     }
     for paper in papers.values():
         assert not (set(paper["entries"]) & certified), paper["pmcid"]
+        assert set(paper.get("read", ())) <= certified, paper["pmcid"]
 
 
 def test_every_measured_figure_carries_the_three_properties_that_decide_it() -> None:

@@ -294,14 +294,15 @@ def test_the_shipped_repository_names_the_certificate_with_no_second_engine(caps
     cannot re-extract it — and the corroboration is driven from the bundles an extraction produces,
     not from the certificate. The claims are judged by running the file as shipped and nothing
     stands behind them but that one run, which the surface says rather than counting six
-    corroborated certificates out of seven.
+    corroborated certificates out of seven. Demin et al. 2013's deposit, read on 2026-12-15, takes
+    the same route for the same reason (a 9.48 L compartment), so the PK/PD line now names two.
 
     The other half of honesty is here too: one of the spatial comparisons is a **disagreement**,
     printed rather than absorbed."""
     from reprolith.mcp_server import default_data_dir, load_repository
 
     summary = load_repository(default_data_dir(), aggregate=True)[0].corroboration()
-    assert summary["overall"]["uncorroborated_certificates"] == 4
+    assert summary["overall"]["uncorroborated_certificates"] == 5
     assert run(["corroboration"]) == 0
     printed = capsys.readouterr().out
     assert "1 of 5 standing certificate(s) in this class have no second engine" in printed

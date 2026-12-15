@@ -3584,6 +3584,94 @@
      ]
     }
    ]
+  },
+  "BIOMD0000000490": {
+   "model_file": "worked_examples/Demin2013_5LO_asthma.xml",
+   "paper": {
+    "title": "Demin2013 - PKPD behaviour - 5-Lipoxygenase inhibitors",
+    "doi": "10.1038/psp.2013.49"
+   },
+   "duration": 2856.0,
+   "steps": 2856,
+   "claims": [],
+   "figure_claims": [
+    {
+     "claim_id": "fig3a-FEV1-ZL400",
+     "quantity": "change in FEV1 from baseline, % (the deposit's FEV1_percent), over the first two days of zileuton 400 mg four times a day (Figure 3a, right panel, blue line): DOSE_zf set to 400, with the deposit's multiple-dose switch a at its shipped 1 and montelukast at its shipped 0",
+     "species": "FEV1_percent",
+     "digitization": "figures/Demin2013_figure3/fig3a.json",
+     "duration": 2856.0,
+     "steps": 2856,
+     "reported_units": "% FEV1 change",
+     "parameter_overrides": {
+      "DOSE_zf": 400.0
+     },
+     "time_scale": {
+      "factor": 1440.0,
+      "unit": "min",
+      "basis": "the figure's x axis is days and the deposit runs in minutes by its own rule, time_day = time / 1440 (it declares no unit; its SED-ML runs to 144,000, the hundred days of the long-scale panels); 1,440 min to the day"
+     },
+     "assumption_qualified": false,
+     "rests_on_assumptions": []
+    },
+    {
+     "claim_id": "fig3a-FEV1-ZL600",
+     "quantity": "change in FEV1 from baseline, % (the deposit's FEV1_percent), over the first two days of zileuton 600 mg four times a day (Figure 3a, right panel, red line): DOSE_zf set to 600, with the deposit's multiple-dose switch a at its shipped 1 and montelukast at its shipped 0",
+     "species": "FEV1_percent",
+     "digitization": "figures/Demin2013_figure3/fig3a.json",
+     "duration": 2856.0,
+     "steps": 2856,
+     "reported_units": "% FEV1 change",
+     "parameter_overrides": {
+      "DOSE_zf": 600.0
+     },
+     "time_scale": {
+      "factor": 1440.0,
+      "unit": "min",
+      "basis": "the figure's x axis is days and the deposit runs in minutes by its own rule, time_day = time / 1440 (it declares no unit; its SED-ML runs to 144,000, the hundred days of the long-scale panels); 1,440 min to the day"
+     },
+     "assumption_qualified": false,
+     "rests_on_assumptions": []
+    },
+    {
+     "claim_id": "fig3a-FEV1-ZL800",
+     "quantity": "change in FEV1 from baseline, % (the deposit's FEV1_percent), over the first two days of zileuton 800 mg four times a day (Figure 3a, right panel, green line): DOSE_zf set to 800, with the deposit's multiple-dose switch a at its shipped 1 and montelukast at its shipped 0",
+     "species": "FEV1_percent",
+     "digitization": "figures/Demin2013_figure3/fig3a.json",
+     "duration": 2856.0,
+     "steps": 2856,
+     "reported_units": "% FEV1 change",
+     "parameter_overrides": {
+      "DOSE_zf": 800.0
+     },
+     "time_scale": {
+      "factor": 1440.0,
+      "unit": "min",
+      "basis": "the figure's x axis is days and the deposit runs in minutes by its own rule, time_day = time / 1440 (it declares no unit; its SED-ML runs to 144,000, the hundred days of the long-scale panels); 1,440 min to the day"
+     },
+     "assumption_qualified": false,
+     "rests_on_assumptions": []
+    },
+    {
+     "claim_id": "fig3a-FEV1-ZL1000",
+     "quantity": "change in FEV1 from baseline, % (the deposit's FEV1_percent), over the first two days of zileuton 1,000 mg four times a day (Figure 3a, right panel, purple line): DOSE_zf set to 1000, with the deposit's multiple-dose switch a at its shipped 1 and montelukast at its shipped 0",
+     "species": "FEV1_percent",
+     "digitization": "figures/Demin2013_figure3/fig3a.json",
+     "duration": 2856.0,
+     "steps": 2856,
+     "reported_units": "% FEV1 change",
+     "parameter_overrides": {
+      "DOSE_zf": 1000.0
+     },
+     "time_scale": {
+      "factor": 1440.0,
+      "unit": "min",
+      "basis": "the figure's x axis is days and the deposit runs in minutes by its own rule, time_day = time / 1440 (it declares no unit; its SED-ML runs to 144,000, the hundred days of the long-scale panels); 1,440 min to the day"
+     },
+     "assumption_qualified": false,
+     "rests_on_assumptions": []
+    }
+   ]
   }
  }
 }

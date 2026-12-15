@@ -475,5 +475,19 @@ override is measured to matter, and the two the paper does not state outright â€
 behind 560 mg, and the hours the deposit's clock runs in â€” are recorded assumptions, so the
 certificate is partially-reproduced with a clean placebo beside two qualified passes.
 
-What remains is the other twenty-three blocked entries' papers, whose results are only in figures
+**The fifth has axes a third as dark as black.** Demin et al. 2013's Figure 3a
+(`datasets/figures/Demin2013_figure3/`) draws its short-scale panel on an L of light grey lines, one
+pixel wide, with a grey gridline at every quarter day and coloured dosing arrows above the curves.
+The manifest says so (`"axes": "open-faint"`, `"gridlines": "at x ticks"`), and the digitizer
+measures the rest: each line's darkness (0.29 and 0.43 of black), the ticks against thresholds
+scaled to it, each gridline where the tick scan found it. Painting the gridlines out was not
+cosmetic. Before it, the purple 1,000 mg curve, the least saturated of the four, took 1,219 pixels of
+gridline grey for its own and read up to 3.6 points low at six of the eight ticks. The four lines
+leave the origin together, so the panel states a common origin at day 0.
+
+All four reproduce with no assumption. The deposit states its own clock as a rule
+(`time_day = time / 1440`) and doses through its own `DOSE_zf`, so the claims state settings the
+model already names. This is the third clean pass in the PK/PD set.
+
+What remains is the other twenty-two blocked entries' papers, whose results are only in figures
 and still unread.
