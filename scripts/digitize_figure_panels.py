@@ -18,7 +18,11 @@ What it reads and what it does not:
   panel's top and right are where those two lines end. Still a measurement, not a rectangle a
   curator states. Ticks drawn into the panel (``"ticks": "inside"``) are scanned for there, and
   each is painted out where it was found before the trace, since its fringe is colour a line
-  would otherwise be given; the report says what went with them.
+  would otherwise be given; the report says what went with them. Axes drawn in light grey rather
+  than black (``"axes": "open-faint"``) are found the same way on a profile summed across a line's
+  three-pixel width, and every threshold that assumed black ink — following each line to its end,
+  finding the ticks along it — is scaled by that line's own measured darkness, which the report
+  states.
 * **The tick labels do not.** Which number is written under each tick is read by eye and stated in
   the manifest, as it would be typed into any plot digitizer. That is the one human step.
 * **Each curve is read by its colour**, column by column: every pixel whose colour is the line's
@@ -155,6 +159,45 @@ def _open_axes(ink: np.ndarray) -> tuple[float, float, float, float]:
             f"x axis columns {left:g}-{right:g}"
         )
     return top, bottom, left, right
+
+
+def _faint_open_axes(ink: np.ndarray) -> tuple[float, float, float, float, float, float]:
+    """:func:`_open_axes` for axes drawn in light grey, and how dark each line measured.
+
+    Some plotting programs draw their axes in a grey a third as dark as black, one pixel wide and
+    anti-aliased across three. Neither line then clears the share of the crop a black line would,
+    though both are plainly there: on Demin et al. 2013's Figure 3 the x axis peaks at 78 against a
+    threshold of 87 and the y axis at 65.9 against 66. Summing each profile across three adjacent
+    rows (or columns) gathers the line back into one, and its darkness — the median, along the
+    line, of the darkest of the three — is what every later threshold is scaled by: following the
+    line to its end at half of it, and the ticks along it at the same 0.8 a black line uses times
+    it. Returns ``(top, bottom, left, right, x_darkness, y_darkness)``.
+    """
+    height, width = ink.shape
+    across = np.ones(3)
+    rows = _runs(np.convolve(ink.sum(axis=1), across, "same"), _FRAME_SHARE * width * 0.5)
+    cols = _runs(np.convolve(ink.sum(axis=0), across, "same"), _FRAME_SHARE * height * 0.5)
+    if not rows or not cols:
+        raise ValueError(f"no faint axis pair found: rows {rows}, columns {cols}")
+    bottom, left = rows[-1], cols[0]
+    near_x = slice(max(int(round(bottom)) - 1, 0), int(round(bottom)) + 2)
+    near_y = slice(max(int(round(left)) - 1, 0), int(round(left)) + 2)
+    along_x = ink[near_x, :].max(axis=0)
+    along_y = ink[:, near_y].max(axis=1)
+    # Measured over the half of each line nearest the corner, which every L draws: the far half is
+    # what is being looked for, so it cannot be what the threshold is taken from.
+    x_dark = float(np.median(along_x[int(left) + 2: int(left) + 2 + width // 2]))
+    y_dark = float(np.median(along_y[max(int(bottom) - 2 - height // 2, 0): int(bottom) - 2]))
+    if min(x_dark, y_dark) <= 0.05:
+        raise ValueError(f"the faint axes measured no darker than the paper: {x_dark:.2f}, {y_dark:.2f}")
+    top = float(_line_end(along_y / y_dark, int(round(bottom)), -1))
+    right = float(_line_end(along_x / x_dark, int(round(left)), +1))
+    if bottom - top < _FRAME_SHARE * height * 0.5 or right - left < _FRAME_SHARE * width * 0.5:
+        raise ValueError(
+            f"the faint axis lines found do not meet: y axis rows {top:g}-{bottom:g}, "
+            f"x axis columns {left:g}-{right:g}"
+        )
+    return top, bottom, left, right, x_dark, y_dark
 
 
 def _calibrate(ticks: list[float], labels: list[float], axis: str) -> tuple[float, float]:
@@ -358,8 +401,15 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     x0, y0, x1, y1 = panel["crop"]
     crop = image[y0:y1, x0:x1].astype(float)
     ink = _ink(crop)
-    open_axes = panel.get("axes") == "open"
-    top, bottom, left, right = _open_axes(ink) if open_axes else _frame(ink)
+    open_axes = panel.get("axes") in ("open", "open-faint")
+    # How dark each axis line is, as a share of black: every tick threshold below is scaled by it.
+    x_dark = y_dark = 1.0
+    if panel.get("axes") == "open-faint":
+        top, bottom, left, right, x_dark, y_dark = _faint_open_axes(ink)
+    elif open_axes:
+        top, bottom, left, right = _open_axes(ink)
+    else:
+        top, bottom, left, right = _frame(ink)
     inside = panel.get("ticks", "outside") == "inside"
 
     # Ticks sit just outside the frame — left of it for y, below it for x — or, when the manifest
@@ -378,10 +428,10 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     # the axis, and JPEG ringing where a coloured line crosses the axis lifts that edge over the
     # threshold — on Dwivedi et al. 2014 it read as a tick at row 117, between two real ones.
     y_band = slice(int(left) + 3, int(left) + 7) if inside else slice(int(left) - 4, int(left))
-    y_ticks = [y_lo + c for c in _runs(ink[y_lo:y_hi, y_band].sum(axis=1), 0.8)]
+    y_ticks = [y_lo + c for c in _runs(ink[y_lo:y_hi, y_band].sum(axis=1), 0.8 * y_dark)]
     row = int(round(bottom))
     x_band = slice(row - 6, row - 2) if inside else slice(row + 1, row + 5)
-    x_ticks = [x_lo + c for c in _runs(ink[x_band, x_lo:x_hi].sum(axis=0), 0.8)]
+    x_ticks = [x_lo + c for c in _runs(ink[x_band, x_lo:x_hi].sum(axis=0), 0.8 * x_dark)]
     xa, xb = _calibrate(x_ticks, panel["x_ticks"], f"panel {panel['panel']} x")
     # Image rows grow downward, so the labels pair with the ticks bottom-up.
     ya, yb = _calibrate(sorted(y_ticks, reverse=True), panel["y_ticks"], f"panel {panel['panel']} y")
@@ -424,6 +474,8 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     series_out, report = [], {"panel": panel["panel"], "frame_px": [top, bottom, left, right],
                               "x_ticks_px": x_ticks, "y_ticks_px": y_ticks,
                               "blanked": blanked, "series": []}
+    if panel.get("axes") == "open-faint":
+        report["axis_darkness"] = {"x": round(x_dark, 3), "y": round(y_dark, 3)}
     for index, series in enumerate(panel["series"]):
         colour = series["colour"]
         own = coverage[colour]
