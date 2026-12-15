@@ -372,8 +372,8 @@ MUTATIONS: list[tuple[str, str, tuple[str, str], list[str]]] = [
         "the figure check stops asking whether the reading covers the run",
         "cli.py",
         (
-            '    short = window_faults(series, windows, carrier="your document") if windows else ()',
-            "    short = ()",
+            '        short = window_faults(\n            series, windows, carrier="your document",',
+            '        short = () if True else window_faults(\n            series, windows, carrier="your document",',
         ),
         ["tests/test_cli.py"],
     ),
@@ -1500,8 +1500,8 @@ MUTATIONS: list[tuple[str, str, tuple[str, str], list[str]]] = [
     (
         "a first passage and a noise statistic are left out of the settling count",
         "stochastic.py",
-        ("    if observed_mean is not None:\n        clause += _settling_clause(\n            reported=claim.reported_mean, observed=observed_mean, relative_sem=relative_sem,\n            trajectories=claim.trajectories,",
-         "    if False:\n        clause += _settling_clause(\n            reported=claim.reported_mean, observed=observed_mean, relative_sem=relative_sem,\n            trajectories=claim.trajectories,"),
+        ("    elif observed_mean is not None:\n        clause += _settling_clause(\n            reported=claim.reported_mean, observed=observed_mean, relative_sem=relative_sem,\n            trajectories=claim.trajectories,",
+         "    elif False:\n        clause += _settling_clause(\n            reported=claim.reported_mean, observed=observed_mean, relative_sem=relative_sem,\n            trajectories=claim.trajectories,"),
         ["tests/test_stochastic.py"],
     ),
     # --- an unsolvable program is reported, not thrown, 2026-09-08 ------------------------------
