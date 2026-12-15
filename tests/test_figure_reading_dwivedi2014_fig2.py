@@ -125,3 +125,42 @@ def test_the_published_certificate() -> None:
     for assessment in certificate["assessments"]:
         assert assessment["assumption_qualified"]
         assert "judged over [33.0, 2657.0]" in assessment["protocol"]
+
+
+def test_the_published_recipe_and_its_sed_ml_say_where_the_comparison_starts() -> None:
+    """The dossier holds the reference from hour 33 on, so the recipe beside it must say so.
+
+    Before it did, the bundle published ``0-2657`` at 2,657 steps next to a reference of 2,625
+    values: a reader re-running the recipe had more samples than the reference and nothing saying
+    which ones it covers. SED-ML states the same thing natively, as ``outputStartTime``, and an
+    independent reader is asked whether it agrees.
+    """
+    from reprolith import build_bundle_sedml
+    from reprolith.persistence import bundle_from_dict
+
+    record = json.loads(
+        (_DATASETS / "milestone" / "bundles" / "BIOMD0000000534.json").read_text(encoding="utf-8")
+    )
+    dossier = json.loads(
+        (_DATASETS / "milestone" / "dossiers" / "BIOMD0000000534.json").read_text(encoding="utf-8")
+    )
+    for step in record["recipe"]:
+        assert step["window"] == [33.0, 2657.0]
+        (claim,) = [c for c in dossier["claims"] if c["id"] == step["claim_id"]]
+        assert len(claim["reference_data"]) == step["steps"] - 33 + 1
+
+    exported = build_bundle_sedml(
+        bundle_from_dict(record),
+        (_DATASETS / _ENTRY["model_file"]).read_text(encoding="utf-8"),
+    )
+    assert exported.unexpressed == ()
+    assert 'outputStartTime="33.0"' in exported.sedml
+    assert 'numberOfSteps="2624"' in exported.sedml
+    libsedml = pytest.importorskip(
+        "libsedml", reason="the optional 'validate' extra (python-libsedml) is not installed"
+    )
+    document = libsedml.readSedMLFromString(exported.sedml)
+    assert document.getNumErrors() == 0, document.getErrorLog().toString()
+    simulation = document.getSimulation(0)
+    assert (simulation.getOutputStartTime(), simulation.getOutputEndTime(),
+            simulation.getNumberOfSteps()) == (33.0, 2657.0, 2624)

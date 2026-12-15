@@ -34,7 +34,11 @@
       "output": "[mw3667a5e1_02c9_44a0_acb4_b0431faa822d]",
       "protocol": "Dwivedi et al. 2014, Fig 2d (simulated antibody, 100 mg every four weeks), liver antibody (cyan line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, open axes covered by the curves, log y; tick labels read by eye); 288 points, its own interpolation spending 31% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672, 1344 and 2016 for weeks 4, 8 and 12; 168 h to the week)",
       "steps": 2657,
-      "time_span": "0-2657"
+      "time_span": "0-2657",
+      "window": [
+        33.0,
+        2657.0
+      ]
     },
     {
       "claim_id": "fig2d-Ab-gut",
@@ -42,7 +46,11 @@
       "output": "[mwf7796221_1fea_4274_a93e_c00adbf5778c]",
       "protocol": "Dwivedi et al. 2014, Fig 2d (simulated antibody, 100 mg every four weeks), GI tract antibody (yellow-green line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, open axes covered by the curves, log y; tick labels read by eye); 290 points, its own interpolation spending 25% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time >= 672, 1344 and 2016 for weeks 4, 8 and 12; 168 h to the week)",
       "steps": 2657,
-      "time_span": "0-2657"
+      "time_span": "0-2657",
+      "window": [
+        33.0,
+        2657.0
+      ]
     }
   ],
   "source_dossier": "BIOMD0000000534"

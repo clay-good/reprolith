@@ -210,7 +210,11 @@ def main() -> None:
             RecipeStep(claim_id=curve.claim_id, protocol=curve.cited_source,
                        output=f"[{curve.species}]", time_span=f"0-{curve.duration:g}",
                        steps=curve.steps, parameter_overrides=curve.parameter_overrides,
-                       metric="curve")
+                       metric="curve",
+                       # The part of the run the comparison is over, when it starts late: the
+                       # dossier's reference holds only those samples, and a recipe saying 0 to
+                       # the end alone would pair them with a run they do not cover.
+                       window=(curve.judged_from, curve.duration) if curve.judged_from else None)
             for curve in curves
         )
         bundle = ReconstructionBundle(

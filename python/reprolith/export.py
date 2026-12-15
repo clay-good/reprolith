@@ -724,7 +724,7 @@ def build_bundle_sedml(
 
     expressed: list[str] = []
     unexpressed: list[str] = []
-    known_runs: dict[tuple[float, int], str] = {}
+    known_runs: dict[tuple[float, int, float], str] = {}
     known_tasks: dict[tuple[str, str], str] = {}
     known_models: dict[tuple[tuple[str, float], ...], str] = {}
 
@@ -733,17 +733,17 @@ def build_bundle_sedml(
         if plan is None:
             unexpressed.append(f"claim '{step.claim_id}': {reason}")
             continue
-        duration, count = plan.duration, plan.steps
+        duration, count, start = plan.duration, plan.steps, plan.start
         ordinal = len(expressed) + 1
 
-        run = known_runs.get((duration, count))
+        run = known_runs.get((duration, count, start))
         if run is None:
             run = f"simulation{len(known_runs) + 1}"
-            known_runs[(duration, count)] = run
+            known_runs[(duration, count, start)] = run
             course = ET.SubElement(simulations, "uniformTimeCourse", {
                 "id": run,
                 "initialTime": "0",
-                "outputStartTime": "0",
+                "outputStartTime": repr(start) if start else "0",
                 "outputEndTime": repr(duration),
                 "numberOfSteps": str(count),
             })
@@ -831,6 +831,9 @@ class _Runnable:
     duration: float
     steps: int
     output: str
+    #: Where the output starts, for a curve compared from some time in: SED-ML's
+    #: ``outputStartTime``, with ``steps`` then counting the intervals from it to the end.
+    start: float = 0.0
 
 
 def _plan(
@@ -857,7 +860,14 @@ def _plan(
             "restarted from the state each one ended in — and a uniform time course cannot state "
             "a run that begins from another run's end"
         )
-    if step.window is not None:
+    curve_from: float = 0.0
+    if step.window is not None and step.metric == "curve":
+        # A curve compared from some time in is still a run from zero: only its output starts
+        # later, which is exactly what SED-ML's ``outputStartTime`` states. Written that way the
+        # document samples the same times the comparison did, and refusing it — as an area over
+        # part of a run is refused below — would drop a claim the format can say exactly.
+        curve_from = float(step.window[0])
+    elif step.window is not None:
         # The claim's area is over part of the run, and a report of the whole time course does not
         # say which part. Written as one anyway it would be adopted as a whole-run area — the same
         # model, a plausible number, and nothing to say it answers a different question. The
@@ -892,6 +902,17 @@ def _plan(
             "the model declares no parameter named " + ", ".join(missing)
             + "; an override aimed at a parameter that is not there runs the unmodified model"
         )
+    if curve_from > 0.0:
+        first = curve_from * int(step.steps) / duration
+        if abs(first - round(first)) > 1e-9 * max(1.0, first) or round(first) >= int(step.steps):
+            return None, (
+                f"the curve is compared from {curve_from!r}, which is not one of the run's "
+                f"{int(step.steps)} samples over '{step.time_span}'"
+            )
+        return _Runnable(
+            duration=duration, steps=int(step.steps) - round(first), output=output_id,
+            start=curve_from,
+        ), ""
     return _Runnable(duration=duration, steps=int(step.steps), output=output_id), ""
 
 
