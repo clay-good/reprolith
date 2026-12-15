@@ -1,0 +1,102 @@
+{
+  "assessments": [
+    {
+      "assumption_qualified": false,
+      "claim_id": "fig3a-CRP-placebo",
+      "discrepancy": "normalized distance 0.0011, worst point 0.0035 of reference scale (pass budget 0.4000)",
+      "fault_hypothesis": null,
+      "implicated": null,
+      "level": "simulation",
+      "method": "curve-normalized-distance",
+      "protocol": "duration=2008.0, steps=2008, read=[CRP____of_baseline] curve, overrides: Dose=0.0, parameter_1=0.0, mw1c4bc9c3_52ad_4ef7_bf7f_97b0e2101ead=1000.0",
+      "quantity": "serum CRP as a percentage of its value at time 0 over the first 2,008 of the 2,016 hours Figure 3a plots (the trace's last column is 11.96 weeks), placebo: no antibody given (Kd 1 nmol/l, which the paper states it assigned the simulated antibody for this figure; the deposit ships 2.5 pmol/l (kIL6RUnbind 2.5 over kIL6RBind 1000) and the override raises the off-rate to 1000. Which rate carries the change is measured not to matter here: lowering the on-rate to 2.5 instead moves neither curve by more than 0.04 points)",
+      "reference_kind": "digitized-figure",
+      "root_cause": null,
+      "source_location": "Dwivedi et al. 2014, Fig 3a (simulated serum CRP, % of baseline), serum CRP, placebo (red line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, open axes, inward ticks; tick labels read by eye); 607 points, its own interpolation spending 1% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time > 672 for week 4 and > 1344 for week 8; 168 h to the week)",
+      "tolerance": "reproduced<=0.2, partial<=0.4 (class-default)",
+      "tolerance_source": "class-default",
+      "verdict": "reproduced"
+    },
+    {
+      "assumption_qualified": true,
+      "claim_id": "fig3a-CRP-Q4W",
+      "discrepancy": "normalized distance 0.0110, worst point 0.0397 of reference scale (pass budget 0.4000)",
+      "fault_hypothesis": null,
+      "implicated": null,
+      "level": "simulation",
+      "method": "curve-normalized-distance",
+      "protocol": "duration=2008.0, steps=2008, read=[CRP____of_baseline] curve, overrides: Dose=560.0, parameter_1=0.0, mw1c4bc9c3_52ad_4ef7_bf7f_97b0e2101ead=1000.0",
+      "quantity": "serum CRP as a percentage of its value at time 0 over the first 2,008 of the 2,016 hours Figure 3a plots (the trace's last column is 11.96 weeks), 8 mg/kg anti-IL-6R\u03b1 intravenously every 4 weeks, at weeks 0, 4 and 8 (the deposit's Dose, which its week-0, week-4 and week-8 events add; DoseQ2W 0) (Kd 1 nmol/l, which the paper states it assigned the simulated antibody for this figure; the deposit ships 2.5 pmol/l (kIL6RUnbind 2.5 over kIL6RBind 1000) and the override raises the off-rate to 1000. Which rate carries the change is measured not to matter here: lowering the on-rate to 2.5 instead moves neither curve by more than 0.04 points)",
+      "reference_kind": "digitized-figure",
+      "root_cause": null,
+      "source_location": "Dwivedi et al. 2014, Fig 3a (simulated serum CRP, % of baseline), serum CRP, 8 mg/kg anti-IL-6R\u03b1 every 4 weeks (cyan line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, open axes, inward ticks; tick labels read by eye); 576 points, its own interpolation spending 2% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time > 672 for week 4 and > 1344 for week 8; 168 h to the week)",
+      "tolerance": "reproduced<=0.2, partial<=0.4 (class-default)",
+      "tolerance_source": "class-default",
+      "verdict": "reproduced"
+    },
+    {
+      "assumption_qualified": true,
+      "claim_id": "fig3a-CRP-Q2W",
+      "discrepancy": "normalized distance 0.0167, worst point 0.0247 of reference scale (pass budget 0.4000)",
+      "fault_hypothesis": null,
+      "implicated": null,
+      "level": "simulation",
+      "method": "curve-normalized-distance",
+      "protocol": "duration=2008.0, steps=2008, read=[CRP____of_baseline] curve, overrides: Dose=0.0, parameter_1=560.0, mw1c4bc9c3_52ad_4ef7_bf7f_97b0e2101ead=1000.0",
+      "quantity": "serum CRP as a percentage of its value at time 0 over the first 2,008 of the 2,016 hours Figure 3a plots (the trace's last column is 11.96 weeks), 8 mg/kg anti-IL-6R\u03b1 intravenously every 2 weeks, at weeks 0 to 10 (the deposit's DoseQ2W, which all six of its events add; Dose 0, since the week-0, 4 and 8 events add both) (Kd 1 nmol/l, which the paper states it assigned the simulated antibody for this figure; the deposit ships 2.5 pmol/l (kIL6RUnbind 2.5 over kIL6RBind 1000) and the override raises the off-rate to 1000. Which rate carries the change is measured not to matter here: lowering the on-rate to 2.5 instead moves neither curve by more than 0.04 points)",
+      "reference_kind": "digitized-figure",
+      "root_cause": null,
+      "source_location": "Dwivedi et al. 2014, Fig 3a (simulated serum CRP, % of baseline), serum CRP, 8 mg/kg anti-IL-6R\u03b1 every 2 weeks (yellow-green line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, open axes, inward ticks; tick labels read by eye); 609 points, its own interpolation spending 1% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time > 672 for week 4 and > 1344 for week 8; 168 h to the week)",
+      "tolerance": "reproduced<=0.2, partial<=0.4 (class-default)",
+      "tolerance_source": "class-default",
+      "verdict": "reproduced"
+    }
+  ],
+  "assumptions": [
+    {
+      "alternatives": [
+        "the SBML default of seconds, under which twelve weeks is 7,257,600 time units and every dose fires inside the first hour of the figure"
+      ],
+      "attributed_to": "reprolith",
+      "basis": "the events settle it: the doses the paper gives at weeks 4 and 8 fire at time > 672 and time > 1344, which are those weeks in hours, and the regimen the deposit encodes is the paper's only under that reading",
+      "chosen": "take the model's time to be hours",
+      "description": "the deposit declares no time unit, which in SBML Level 2 is the second, where its dosing events are written in hours",
+      "id": "undeclared-time-unit-read-as-hours",
+      "load_bearing": true,
+      "verification_item": null
+    },
+    {
+      "alternatives": [
+        "60 kg (480 mg), which moves the Q2W curve by up to 10 points of baseline",
+        "80 kg (640 mg), which moves it by up to 12",
+        "the deposit's own default of 300 mg, which moves it by up to 30"
+      ],
+      "attributed_to": "reprolith",
+      "basis": "BioModels' curation notes for this deposit state that Figure 3a was simulated at 560 mg every 2 and every 4 weeks; 70 kg is the conventional reference adult the paper does not override",
+      "chosen": "560 mg per dose, 8 mg/kg for a 70 kg patient",
+      "description": "the paper doses 8 mg/kg; the deposit's dose input is milligrams per administration",
+      "id": "body-weight",
+      "load_bearing": true,
+      "verification_item": null
+    }
+  ],
+  "engine_pin": {
+    "algorithm": "deterministic-lsoda (judge rev 9ac794124d8a)",
+    "engine": "copasi",
+    "version": "4.46.300 (Source)"
+  },
+  "gap_report": [
+    "unit not stated by the artifact: units \u2014 44 of 84 extracted values state no unit in the artifact (Dose, kCRPDecay, kIL6Decay, kIL6Synth, kRAct, \u2026); their magnitudes are recorded, their units are not"
+  ],
+  "overall": "partially-reproduced",
+  "paper": {
+    "doi": "10.1038/psp.2013.64",
+    "pubmed_id": null,
+    "title": "Dwivedi2014 - Crohns IL6 Disease model - Anti-IL6R Antibody"
+  },
+  "scope": {
+    "human": "This certificate attests only to the computational reproducibility of the paper's own results. It makes no claim about biological correctness, model appropriateness, or fitness for any clinical or therapeutic decision.",
+    "machine": "reproducible-not-correct-not-clinical"
+  },
+  "supersedes": null
+}

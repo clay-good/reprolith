@@ -456,5 +456,24 @@ compartment and this engine's reconstruction is amount-based, so the certificate
 limit of its own and no gap report, because being unable to re-extract an artifact is not the
 author's omission.
 
-What remains is the other twenty-four blocked entries' papers, whose results are only in figures
+**The fourth has no box at all.** Dwivedi et al. 2014's Figure 3a (`datasets/figures/Dwivedi2014_figure3/`)
+plots simulated serum CRP under placebo and two antibody regimens on a panel drawn with only a y
+axis and an x axis, and the digitizer could locate a panel only by its frame. With `"axes": "open"`
+it locates one by those two lines instead, still from the picture: the leftmost column inked down
+most of the crop, the lowest row inked across it, and where each line ends. Its ticks are drawn
+*into* the panel (`"ticks": "inside"`), so each is painted out where the scan found it before the
+trace — their JPEG fringe is colour a line would otherwise be given, and unpainted the week-8 tick
+put a 15-point spike in one curve. Two labelled ticks cannot be seen, one under the placebo line
+and one in the corner, and the labels leave them out; the calibration still checks that, because
+the gap is uneven where a wrong label set would be even (refused at 43-71% of a step). The lines
+are drawn from the y axis, a sixth of a week before week 0, so the reading keeps those columns
+rather than snapping an origin onto the tick — the snap was tried, and its own check refused it.
+
+All three curves reproduce, at settings the deposit does not ship: as shipped it is the Q4W arm at
+300 mg and a Kd of 2.5 pmol/l, while the figure is 560 mg at the 1 nmol/l the paper states. Each
+override is measured to matter, and the two the paper does not state outright — the body weight
+behind 560 mg, and the hours the deposit's clock runs in — are recorded assumptions, so the
+certificate is partially-reproduced with a clean placebo beside two qualified passes.
+
+What remains is the other twenty-three blocked entries' papers, whose results are only in figures
 and still unread.

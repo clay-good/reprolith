@@ -1,0 +1,66 @@
+{
+ "description": "Figure 3a of Dwivedi et al. 2014 (CPT: Pharmacometrics & Systems Pharmacology 3(1): e89, doi:10.1038/psp.2013.64, CC BY-NC-ND 3.0): the paper's own simulation of serum CRP, normalized so that it is 100 at time 0, under placebo and under 8 mg/kg intravenous anti-IL-6R\u03b1 antibody every four weeks (Q4W) and every two weeks (Q2W). Panel b of the same figure is clinical data and is not read. The image is redistributed unmodified, in the publisher's own JPEG bytes, which is what that licence permits; the readings beside it are measurements of it. Read by scripts/digitize_figure_panels.py in its colour mode with open axes: the panel is drawn with a y axis and an x axis and no box, so it is located from those two lines rather than a frame \u2014 the y axis is the leftmost column inked down most of the crop, the x axis the lowest row inked across it, and the panel's top and right are where those lines end. The ticks are drawn inward. Read by eye: the tick labels, and which regimen each legend entry names. Two of the y axis's labelled ticks are not there to be found, and the labels are stated for the ticks that are: the tick at 100 lies under the placebo line, which is drawn over it, and the tick at 50 is the corner where the two axes meet. The calibration still checks the pairing, because the gap is uneven where a wrong label set would be even: stating 100 for the top tick, or starting the labels at 50, is refused at 43% of a step from evenly spaced, and a gap moved one tick down at 71%, against the 3% it allows. The legend sits inside the panel in the curves' own colours and is painted out, checked first by measuring that in columns 525 to 612 the Q4W curve never comes below row 241 and the Q2W curve never above row 381, while the swatches occupy rows 265 to 362. For the first two weeks the Q4W and Q2W curves are one curve, the same dose, and the Q2W line is drawn over the Q4W one; the trace gives the covered line the position it shares with the one over it, and its report counts those columns as shared. The inward ticks are themselves inside the plotting area, and each is painted out where the scan found it before the trace: their JPEG fringe is a faint wash of colour the trace would otherwise give to a line \u2014 unpainted, the week-8 tick put a 15-point spike in the Q4W curve and the week-0 tick cost it its first two weeks. The lines are drawn from the y axis itself, a sixth of a week before the week-0 tick, so the reading keeps those columns and week 0 is read between two of them rather than snapped onto the tick. A common-origin snap was tried and its own check refused it: the lines' first ink is 6.9 px before the tick, not where a curve starting there would begin.",
+ "image": "psp201364f3.jpg",
+ "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3910013/supplementaryFiles",
+ "defaults": {
+  "digitizer": "scripts/digitize_figure_panels.py (colour trace, open axes, inward ticks; tick labels read by eye)",
+  "x_unit": "week",
+  "y_unit": "% of baseline",
+  "axes": "open",
+  "ticks": "inside"
+ },
+ "panels": [
+  {
+   "panel": "3a",
+   "figure": "Dwivedi et al. 2014, Fig 3a (simulated serum CRP, % of baseline)",
+   "crop": [
+    0,
+    0,
+    750,
+    600
+   ],
+   "x_ticks": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+   ],
+   "y_ticks": [
+    60,
+    70,
+    80,
+    90,
+    110
+   ],
+   "blank": [
+    [
+     525,
+     250,
+     745,
+     374
+    ]
+   ],
+   "reading": "fig3a.json",
+   "series": [
+    {
+     "claim": "fig3a-CRP-placebo",
+     "curve": "serum CRP, placebo (red line)",
+     "colour": "#CC4F55"
+    },
+    {
+     "claim": "fig3a-CRP-Q4W",
+     "curve": "serum CRP, 8 mg/kg anti-IL-6R\u03b1 every 4 weeks (cyan line)",
+     "colour": "#71BFBF"
+    },
+    {
+     "claim": "fig3a-CRP-Q2W",
+     "curve": "serum CRP, 8 mg/kg anti-IL-6R\u03b1 every 2 weeks (yellow-green line)",
+     "colour": "#D1DC98"
+    }
+   ]
+  }
+ ]
+}

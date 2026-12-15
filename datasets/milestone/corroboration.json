@@ -1,4 +1,58 @@
 {
+  "BIOMD0000000537:fig3a-CRP-Q2W": {
+    "distance_at_most": 1e-05,
+    "engine_independent": true,
+    "engine_versions": [
+      "4.46.300 (Source)",
+      "2.7.0"
+    ],
+    "engines": [
+      "copasi",
+      "roadrunner"
+    ],
+    "overrides": {
+      "Dose": 0.0,
+      "mw1c4bc9c3_52ad_4ef7_bf7f_97b0e2101ead": 1000.0,
+      "parameter_1": 560.0
+    },
+    "prior_administrations": []
+  },
+  "BIOMD0000000537:fig3a-CRP-Q4W": {
+    "distance_at_most": 1e-05,
+    "engine_independent": true,
+    "engine_versions": [
+      "4.46.300 (Source)",
+      "2.7.0"
+    ],
+    "engines": [
+      "copasi",
+      "roadrunner"
+    ],
+    "overrides": {
+      "Dose": 560.0,
+      "mw1c4bc9c3_52ad_4ef7_bf7f_97b0e2101ead": 1000.0,
+      "parameter_1": 0.0
+    },
+    "prior_administrations": []
+  },
+  "BIOMD0000000537:fig3a-CRP-placebo": {
+    "distance_at_most": 1e-06,
+    "engine_independent": true,
+    "engine_versions": [
+      "4.46.300 (Source)",
+      "2.7.0"
+    ],
+    "engines": [
+      "copasi",
+      "roadrunner"
+    ],
+    "overrides": {
+      "Dose": 0.0,
+      "mw1c4bc9c3_52ad_4ef7_bf7f_97b0e2101ead": 1000.0,
+      "parameter_1": 0.0
+    },
+    "prior_administrations": []
+  },
   "BIOMD0000000619:fig4-venous-APAP": {
     "distance_at_most": 1e-06,
     "engine_independent": true,

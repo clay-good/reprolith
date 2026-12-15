@@ -7064,3 +7064,35 @@ engine's own limit — not load-bearing, so it withholds nothing and joins no qu
 Two guards earned their keep here within hours of being written: the interpolation cost identified
 the unreadable curve before any model was consulted, and the ingester's refusal said exactly which
 compartment and why.
+
+## A panel with no box, and a deposit that runs a different regimen from the one its notes said
+
+Dwivedi et al. 2014 were blocked on one line of geometry: Figure 3a is drawn with an L of axes and
+no frame, and the digitizer found panels only by their frames. It now locates one by its two axis
+lines (`"axes": "open"`), measured from the picture like a frame is, and reads ticks drawn into the
+panel (`"ticks": "inside"`). The four readings already committed regenerate byte-identical.
+
+**Inward ticks are inside the plotting area, and that cost two defects before it was handled.** Their
+JPEG fringe is a faint wash of colour, and the trace gives every such pixel to the line it fits
+best: the week-8 tick pulled the cyan line's centre 360 rows down, a 15-point spike, and the
+week-0 tick made the column where that line is covered by another look 388 pixels tall, so two
+weeks of it were skipped instead of shared. Each tick is now painted out where the scan found it,
+and the report counts what went with them — 77 fringe pixels of cyan, none of either other line.
+A third came from the scan itself: the inward band started on the axis line's own anti-aliased
+edge, and ringing where the red line crosses the axis read as a tick between two real ones. Both
+regression tests were checked to go red against the code without each fix.
+
+**The backlog's own note on this paper was wrong, and reading the event *assignments* rather than
+their triggers is what showed it.** It said the deposit doses at weeks 0, 2, 4, 6, 8 and 10 and so
+*is* the Q2W curve as shipped. The week-2, 6 and 10 events add `DoseQ2W`, which ships at 0: as
+shipped, BIOMD0000000537 is the Q4W arm, at 300 mg and a Kd of 2.5 pmol/l. The figure is 560 mg
+(BioModels' curation notes; 8 mg/kg for 70 kg) at the 1 nmol/l the paper says it assigned. Run so,
+all three curves reproduce. Each override was measured rather than argued for: at the shipped Kd
+the curves are 70-97 points of baseline away; at the shipped dose up to 30; at 60 or 80 kg instead
+of 70 up to 10-12. Which rate constant carries the Kd change does not matter (0.04 points), so that
+is stated in the claim rather than recorded as an assumption. The body weight and the deposit's
+clock — it declares no time unit, which in Level 2 means seconds, while its triggers are in hours —
+are recorded, load-bearing assumptions, and their stated bases are the curation notes and the
+triggers, not the fit. So the certificate is partially-reproduced: placebo clean, the two antibody
+arms qualified. Blocked entries go from 24 to 23.
+

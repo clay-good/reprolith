@@ -13,7 +13,6 @@
     "BIOMD0000000534",
     "BIOMD0000000535",
     "BIOMD0000000536",
-    "BIOMD0000000537",
     "BIOMD0000000608",
     "BIOMD0000000673",
     "BIOMD0000000765",
@@ -32,7 +31,7 @@
    "basis": "observed",
    "stage": "ingest",
    "resolution": "explained",
-   "note": "24 of the thirty-one PK/PD entries disagree with their BioModels label because Reprolith returned blocked, not because it judged the paper wrong. Reprolith holds no extracted claims for these papers, so the run reports run.NO_CLAIMS_REASON and abstains without fetching or opening anything; a blocked verdict can never equal a reproduced or not-reproduced label, which is what holds the raw agreement to 2 of 31 \u2014 the two matches are BIOMD0000000619 and BIOMD0000000624, the two models Sluka et al. 2016 deposited, whose Figures 4 and 6 were read off the published images and reproduced, and five entries come back stricter than their label, each for an assumption recorded in its own note. The reason text used to say the claims had not been extracted 'from the shipped model artifact', which named an inspection that never happened \u2014 no artifact is read on this path at all. Explained rather than fixed: the responsible stage is ingestion, and the missing input is each paper's targetable claims read from its manuscript, which is not automated.",
+   "note": "23 of the thirty-one PK/PD entries disagree with their BioModels label because Reprolith returned blocked, not because it judged the paper wrong. Reprolith holds no extracted claims for these papers, so the run reports run.NO_CLAIMS_REASON and abstains without fetching or opening anything; a blocked verdict can never equal a reproduced or not-reproduced label, which is what holds the raw agreement to 2 of 31 \u2014 the two matches are BIOMD0000000619 and BIOMD0000000624, the two models Sluka et al. 2016 deposited, whose Figures 4 and 6 were read off the published images and reproduced, and six entries come back stricter than their label, each for an assumption recorded in its own note. The reason text used to say the claims had not been extracted 'from the shipped model artifact', which named an inspection that never happened \u2014 no artifact is read on this path at all. Explained rather than fixed: the responsible stage is ingestion, and the missing input is each paper's targetable claims read from its manuscript, which is not automated.",
    "evidence": [
     {
      "path": "python/reprolith/run.py",
@@ -556,6 +555,33 @@
      "path": "datasets/figures/Benson2014_figure5/manifest.json",
      "quotes": [
       "read but not claimed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pkpd-dwivedi-qualified-by-a-weight-and-a-clock",
+   "kind": "disagreement",
+   "subjects": [
+    "BIOMD0000000537"
+   ],
+   "basis": "observed",
+   "stage": "oracle",
+   "resolution": "explained",
+   "note": "Dwivedi et al. 2014's anti-IL-6R deposit is labelled 'reproduced' by BioModels curation and comes back 'partially-reproduced' here, stricter than the label. All three curves of Figure 3a reproduce \u2014 placebo, and 8 mg/kg every four and every two weeks \u2014 but not as shipped: the deposit ships the Q4W arm at 300 mg and a Kd of 2.5 pmol/l, and the figure is 560 mg at the 1 nmol/l the paper states it assigned. Two of the settings that gets there are Reprolith's own readings and recorded as load-bearing assumptions: the body weight behind 560 mg (8 mg/kg for 70 kg, from BioModels' curation notes; 60 or 80 kg moves the Q2W curve by 10 to 12 points of baseline), and the deposit's clock, which declares no unit \u2014 the SBML Level 2 default is the second \u2014 while its dosing events are written in hours. An assumption-qualified pass cannot carry a clean overall, so only the placebo curve, which no clock or weight changes, is unqualified. Explained, not fixed: the downgrade is the honesty invariant working.",
+   "evidence": [
+    {
+     "path": "datasets/milestone/certificates/BIOMD0000000537.json",
+     "quotes": [
+      "\"overall\": \"partially-reproduced\"",
+      "\"id\": \"body-weight\"",
+      "\"id\": \"undeclared-time-unit-read-as-hours\""
+     ]
+    },
+    {
+     "path": "datasets/figures/Dwivedi2014_figure3/manifest.json",
+     "quotes": [
+      "\"axes\": \"open\""
      ]
     }
    ]

@@ -173,7 +173,7 @@ The count travels in every report and both surfaces print it:
 A paper that mixes the two says so in its `limits`, naming how many of each, because a selection
 that spent one budget on two kinds of evidence under one name has not said what it did.
 
-Measured on this corpus: **204 of 204** claims across the six dossiers carry a footprint derived
+Measured on this corpus: **207 of 207** claims across the seven dossiers carry a footprint derived
 from the model, and none is curator-stated. What that number does not say is the reach — those
 six are the only dossiers here, so the derivation covers 6 of the 31 seeded entries and none of
 the other five classes.

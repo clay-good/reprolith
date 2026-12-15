@@ -8,14 +8,16 @@ difference between them turned out not to be the one everybody assumes.
 
 **It is not panel size.** Zake et al. 2021's panels are 280x257 pixels and all ten were read;
 Koeller et al. 2021's are 234x200 and unreadable. What separates them is measurable, and this
-script measures it on every figure of every blocked paper this corpus can fetch — seven papers, 10 of the 24 blocked entries, listed in
+script measures it on every figure of every blocked paper this corpus can fetch — seven papers, 9 of the 23 blocked entries, listed in
 ``scripts/figure_survey_papers.json``:
 
 ``frame``
     Whether the panel is drawn as a closed box. The colour trace locates the plotting area by
     finding two long horizontal and two long vertical runs of ink; a figure drawn with L-shaped
-    axes has no such thing, and no amount of curator patience substitutes for it. This is the
-    obstacle most often mistaken for resolution.
+    axes has no such thing. This is the obstacle most often mistaken for resolution. The digitizer
+    has since gained an open-axes mode (`"axes": "open"`) that finds an L instead, and Dwivedi's
+    Figure 3a was read with it, so `frame` now says which mode a figure needs rather than whether
+    one can read it.
 
     This paragraph named Dwivedi et al. 2014 and Demin et al. 2013 as the frameless pair, from
     memory. The survey's first measurement appeared to refute it for Dwivedi — five of eight

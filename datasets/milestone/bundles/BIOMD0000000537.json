@@ -1,0 +1,86 @@
+{
+  "assumptions": [
+    {
+      "alternatives": [
+        "the SBML default of seconds, under which twelve weeks is 7,257,600 time units and every dose fires inside the first hour of the figure"
+      ],
+      "attributed_to": "reprolith",
+      "basis": "the events settle it: the doses the paper gives at weeks 4 and 8 fire at time > 672 and time > 1344, which are those weeks in hours, and the regimen the deposit encodes is the paper's only under that reading",
+      "chosen": "take the model's time to be hours",
+      "description": "the deposit declares no time unit, which in SBML Level 2 is the second, where its dosing events are written in hours",
+      "id": "undeclared-time-unit-read-as-hours",
+      "load_bearing": true,
+      "verification_item": null
+    },
+    {
+      "alternatives": [
+        "60 kg (480 mg), which moves the Q2W curve by up to 10 points of baseline",
+        "80 kg (640 mg), which moves it by up to 12",
+        "the deposit's own default of 300 mg, which moves it by up to 30"
+      ],
+      "attributed_to": "reprolith",
+      "basis": "BioModels' curation notes for this deposit state that Figure 3a was simulated at 560 mg every 2 and every 4 weeks; 70 kg is the conventional reference adult the paper does not override",
+      "chosen": "560 mg per dose, 8 mg/kg for a 70 kg patient",
+      "description": "the paper doses 8 mg/kg; the deposit's dose input is milligrams per administration",
+      "id": "body-weight",
+      "load_bearing": true,
+      "verification_item": null
+    }
+  ],
+  "engine_pin": {
+    "algorithm": "deterministic-lsoda (judge rev 9ac794124d8a)",
+    "engine": "copasi",
+    "version": "4.46.300 (Source)"
+  },
+  "entry": "BIOMD0000000537",
+  "mismatches": null,
+  "model": {
+    "detected_format": "sbml",
+    "filename": "worked_examples/Dwivedi2014_IL6R_antibody.xml",
+    "validates": true
+  },
+  "non_reconstructable": [],
+  "origin": "author-supplied",
+  "recipe": [
+    {
+      "claim_id": "fig3a-CRP-placebo",
+      "metric": "curve",
+      "output": "[CRP____of_baseline]",
+      "parameter_overrides": {
+        "Dose": 0.0,
+        "mw1c4bc9c3_52ad_4ef7_bf7f_97b0e2101ead": 1000.0,
+        "parameter_1": 0.0
+      },
+      "protocol": "Dwivedi et al. 2014, Fig 3a (simulated serum CRP, % of baseline), serum CRP, placebo (red line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, open axes, inward ticks; tick labels read by eye); 607 points, its own interpolation spending 1% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time > 672 for week 4 and > 1344 for week 8; 168 h to the week)",
+      "steps": 2008,
+      "time_span": "0-2008"
+    },
+    {
+      "claim_id": "fig3a-CRP-Q4W",
+      "metric": "curve",
+      "output": "[CRP____of_baseline]",
+      "parameter_overrides": {
+        "Dose": 560.0,
+        "mw1c4bc9c3_52ad_4ef7_bf7f_97b0e2101ead": 1000.0,
+        "parameter_1": 0.0
+      },
+      "protocol": "Dwivedi et al. 2014, Fig 3a (simulated serum CRP, % of baseline), serum CRP, 8 mg/kg anti-IL-6R\u03b1 every 4 weeks (cyan line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, open axes, inward ticks; tick labels read by eye); 576 points, its own interpolation spending 2% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time > 672 for week 4 and > 1344 for week 8; 168 h to the week)",
+      "steps": 2008,
+      "time_span": "0-2008"
+    },
+    {
+      "claim_id": "fig3a-CRP-Q2W",
+      "metric": "curve",
+      "output": "[CRP____of_baseline]",
+      "parameter_overrides": {
+        "Dose": 0.0,
+        "mw1c4bc9c3_52ad_4ef7_bf7f_97b0e2101ead": 1000.0,
+        "parameter_1": 560.0
+      },
+      "protocol": "Dwivedi et al. 2014, Fig 3a (simulated serum CRP, % of baseline), serum CRP, 8 mg/kg anti-IL-6R\u03b1 every 2 weeks (yellow-green line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, open axes, inward ticks; tick labels read by eye); 609 points, its own interpolation spending 1% of the pass budget); read over an x axis in week and placed on the run's clock in h by x168 (the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time > 672 for week 4 and > 1344 for week 8; 168 h to the week)",
+      "steps": 2008,
+      "time_span": "0-2008"
+    }
+  ],
+  "source_dossier": "BIOMD0000000537"
+}

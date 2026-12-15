@@ -13,6 +13,12 @@ What it reads and what it does not:
   ticks. A tick count that disagrees with the labels, or ticks that are not evenly spaced, stop the
   reading — that is a mis-calibration, the failure that produces values ordered, smooth, plausible
   and off by a constant factor.
+* **A panel with no box is located by its two axes** (``"axes": "open"``): the y axis is the
+  leftmost column inked down most of the crop, the x axis the lowest row inked across it, and the
+  panel's top and right are where those two lines end. Still a measurement, not a rectangle a
+  curator states. Ticks drawn into the panel (``"ticks": "inside"``) are scanned for there, and
+  each is painted out where it was found before the trace, since its fringe is colour a line
+  would otherwise be given; the report says what went with them.
 * **The tick labels do not.** Which number is written under each tick is read by eye and stated in
   the manifest, as it would be typed into any plot digitizer. That is the one human step.
 * **Each curve is read by its colour**, column by column: every pixel whose colour is the line's
@@ -99,6 +105,56 @@ def _frame(ink: np.ndarray) -> tuple[float, float, float, float]:
     if len(rows) < 2 or len(cols) < 2:
         raise ValueError(f"no frame found: rows {rows}, columns {cols}")
     return rows[0], rows[-1], cols[0], cols[-1]
+
+
+#: How far along an open axis's line a gap may run before the line is taken to have ended: an
+#: inward tick or the stroke of a curve crossing the axis can lighten a pixel or two of it.
+_AXIS_GAP_PX = 2
+
+
+def _line_end(profile: np.ndarray, start: int, step: int) -> int:
+    """The last index of the inked run in ``profile`` from ``start`` towards ``step``."""
+    end, gap, i = start, 0, start
+    while 0 <= i + step < profile.size and gap <= _AXIS_GAP_PX:
+        i += step
+        if profile[i] > 0.5:
+            end, gap = i, 0
+        else:
+            gap += 1
+    return end
+
+
+def _open_axes(ink: np.ndarray) -> tuple[float, float, float, float]:
+    """(top, bottom, left, right) of a panel drawn with two axis lines and no box.
+
+    Many figures draw only a y axis and an x axis — an L, not a closed frame — and :func:`_frame`
+    rightly finds no frame there: it needs two long lines each way. Here the panel is located from
+    the one pair that is drawn, and it is still *measured* rather than stated: the y axis is the
+    leftmost column inked down most of the crop and the x axis the lowest row inked across most of
+    it, each to a fraction of a pixel, and the panel's top and right are where those two lines end.
+    Those ends are where a plotting program stops an axis, which is its range; the ticks the
+    calibration then finds along each line are what says what that range is worth.
+    """
+    height, width = ink.shape
+    rows = _runs(ink.sum(axis=1), _FRAME_SHARE * width * 0.5)
+    cols = _runs(ink.sum(axis=0), _FRAME_SHARE * height * 0.5)
+    if not rows or not cols:
+        raise ValueError(f"no axis pair found: rows {rows}, columns {cols}")
+    bottom, left = rows[-1], cols[0]
+    # Along each line, the darkest of the rows (or columns) it is drawn in, so a line two or three
+    # pixels thick that anti-aliases onto its neighbours is followed as one.
+    near_x = slice(max(int(round(bottom)) - 1, 0), int(round(bottom)) + 2)
+    near_y = slice(max(int(round(left)) - 1, 0), int(round(left)) + 2)
+    along_x = ink[near_x, :].max(axis=0)
+    along_y = ink[:, near_y].max(axis=1)
+    top = float(_line_end(along_y, int(round(bottom)), -1))
+    right = float(_line_end(along_x, int(round(left)), +1))
+    if bottom - top < _FRAME_SHARE * height * 0.5 or right - left < _FRAME_SHARE * width * 0.5:
+        raise ValueError(
+            f"the axis lines found do not meet: y axis rows {top:g}-{bottom:g}, "
+            f"x axis columns {left:g}-{right:g}"
+        )
+    return top, bottom, left, right
 
 
 def _calibrate(ticks: list[float], labels: list[float], axis: str) -> tuple[float, float]:
@@ -302,14 +358,30 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     x0, y0, x1, y1 = panel["crop"]
     crop = image[y0:y1, x0:x1].astype(float)
     ink = _ink(crop)
-    top, bottom, left, right = _frame(ink)
+    open_axes = panel.get("axes") == "open"
+    top, bottom, left, right = _open_axes(ink) if open_axes else _frame(ink)
+    inside = panel.get("ticks", "outside") == "inside"
 
-    # Ticks sit just outside the frame: left of it for y, below it for x.
-    lo, hi = int(round(top)) + 2, int(round(bottom)) - 1
-    y_ticks = [lo + c for c in _runs(ink[lo:hi, int(left) - 4:int(left)].sum(axis=1), 0.8)]
-    lo, hi = int(round(left)) + 2, int(round(right)) - 1
-    below = int(round(bottom)) + 1
-    x_ticks = [lo + c for c in _runs(ink[below:below + 4, lo:hi].sum(axis=0), 0.8)]
+    # Ticks sit just outside the frame — left of it for y, below it for x — or, when the manifest
+    # says the figure draws them inward, just inside it. An open axis ends at its last tick, so
+    # its scan runs past the line's top and right ends; a frame's corners are the frame, so its
+    # scan stops short of them. Each scan stops short of the *other* axis's line, which would
+    # otherwise read as one long tick in the band.
+    if open_axes:
+        y_lo, y_hi = int(round(top)) - 3, int(round(bottom)) - 3
+        x_lo, x_hi = int(round(left)) + 3, int(round(right)) + 4
+    else:
+        y_lo, y_hi = int(round(top)) + 2, int(round(bottom)) - 1
+        x_lo, x_hi = int(round(left)) + 2, int(round(right)) - 1
+    # An inward band starts a pixel further from the line than an outward one ends: on the inside
+    # it lies against the axis line's own anti-aliased edge, which is grey ink the whole length of
+    # the axis, and JPEG ringing where a coloured line crosses the axis lifts that edge over the
+    # threshold — on Dwivedi et al. 2014 it read as a tick at row 117, between two real ones.
+    y_band = slice(int(left) + 3, int(left) + 7) if inside else slice(int(left) - 4, int(left))
+    y_ticks = [y_lo + c for c in _runs(ink[y_lo:y_hi, y_band].sum(axis=1), 0.8)]
+    row = int(round(bottom))
+    x_band = slice(row - 6, row - 2) if inside else slice(row + 1, row + 5)
+    x_ticks = [x_lo + c for c in _runs(ink[x_band, x_lo:x_hi].sum(axis=0), 0.8)]
     xa, xb = _calibrate(x_ticks, panel["x_ticks"], f"panel {panel['panel']} x")
     # Image rows grow downward, so the labels pair with the ticks bottom-up.
     ya, yb = _calibrate(sorted(y_ticks, reverse=True), panel["y_ticks"], f"panel {panel['panel']} y")
@@ -328,6 +400,24 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     # report says how many pixels of each colour went with it, so a rectangle that swallowed part
     # of a curve is visible rather than silent.
     blanked = _blank_regions(area, panel.get("blank", ()), origin=(r_lo, c_lo), colours=order)
+    if inside:
+        # Inward ticks are drawn *in* the plotting area, and their JPEG fringe is a faint wash of
+        # colour a trace gives to whichever line it fits best. On Dwivedi et al. 2014 the fringe of
+        # the week-8 tick read as cyan and pulled that line's centre 360 rows down, a 15-point
+        # spike; the week-0 tick made the column where the Q4W line is covered look 388 px tall,
+        # so it was skipped instead of shared and two weeks of the curve went unread. Each tick is
+        # painted out where the scan found it — an image measurement, not a curator's rectangle —
+        # and reported like the legend is, so a tick that took a line's pixels with it says so.
+        # It also has to happen here, before the common origin below is measured: that is the
+        # first inked column of the area, on the ground that nothing but lines is drawn there, and
+        # an inward tick is dark ink in exactly the first columns of it.
+        ticks = [[x - 3, bottom - 8, x + 4, bottom + 1] for x in x_ticks]
+        ticks += [[left - 1, y - 3, left + 9, y + 4] for y in y_ticks]
+        tick_blanks = _blank_regions(area, ticks, origin=(r_lo, c_lo), colours=order)
+        blanked.append({
+            "region": "inward ticks", "count": len(tick_blanks),
+            "pixels": {c: sum(b["pixels"][c] for b in tick_blanks) for c in order},
+        })
     coverage = _coverage(area, order)
     origin = _origin(rows, area) if "common_origin" in panel else None
 

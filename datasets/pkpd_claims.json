@@ -3479,6 +3479,111 @@
      }
     }
    ]
+  },
+  "BIOMD0000000537": {
+   "model_file": "worked_examples/Dwivedi2014_IL6R_antibody.xml",
+   "paper": {
+    "title": "Dwivedi2014 - Crohns IL6 Disease model - Anti-IL6R Antibody",
+    "doi": "10.1038/psp.2013.64"
+   },
+   "duration": 2008.0,
+   "steps": 2008,
+   "claims": [],
+   "assumptions": [
+    {
+     "id": "undeclared-time-unit-read-as-hours",
+     "description": "the deposit declares no time unit, which in SBML Level 2 is the second, where its dosing events are written in hours",
+     "chosen": "take the model's time to be hours",
+     "basis": "the events settle it: the doses the paper gives at weeks 4 and 8 fire at time > 672 and time > 1344, which are those weeks in hours, and the regimen the deposit encodes is the paper's only under that reading",
+     "load_bearing": true,
+     "alternatives": [
+      "the SBML default of seconds, under which twelve weeks is 7,257,600 time units and every dose fires inside the first hour of the figure"
+     ]
+    },
+    {
+     "id": "body-weight",
+     "description": "the paper doses 8 mg/kg; the deposit's dose input is milligrams per administration",
+     "chosen": "560 mg per dose, 8 mg/kg for a 70 kg patient",
+     "basis": "BioModels' curation notes for this deposit state that Figure 3a was simulated at 560 mg every 2 and every 4 weeks; 70 kg is the conventional reference adult the paper does not override",
+     "load_bearing": true,
+     "alternatives": [
+      "60 kg (480 mg), which moves the Q2W curve by up to 10 points of baseline",
+      "80 kg (640 mg), which moves it by up to 12",
+      "the deposit's own default of 300 mg, which moves it by up to 30"
+     ]
+    }
+   ],
+   "figure_claims": [
+    {
+     "claim_id": "fig3a-CRP-placebo",
+     "quantity": "serum CRP as a percentage of its value at time 0 over the first 2,008 of the 2,016 hours Figure 3a plots (the trace's last column is 11.96 weeks), placebo: no antibody given (Kd 1 nmol/l, which the paper states it assigned the simulated antibody for this figure; the deposit ships 2.5 pmol/l (kIL6RUnbind 2.5 over kIL6RBind 1000) and the override raises the off-rate to 1000. Which rate carries the change is measured not to matter here: lowering the on-rate to 2.5 instead moves neither curve by more than 0.04 points)",
+     "species": "CRP____of_baseline",
+     "digitization": "figures/Dwivedi2014_figure3/fig3a.json",
+     "duration": 2008.0,
+     "steps": 2008,
+     "reported_units": "% of baseline",
+     "parameter_overrides": {
+      "Dose": 0.0,
+      "parameter_1": 0.0,
+      "mw1c4bc9c3_52ad_4ef7_bf7f_97b0e2101ead": 1000.0
+     },
+     "time_scale": {
+      "factor": 168.0,
+      "unit": "h",
+      "basis": "the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time > 672 for week 4 and > 1344 for week 8; 168 h to the week"
+     },
+     "assumption_qualified": false,
+     "rests_on_assumptions": []
+    },
+    {
+     "claim_id": "fig3a-CRP-Q4W",
+     "quantity": "serum CRP as a percentage of its value at time 0 over the first 2,008 of the 2,016 hours Figure 3a plots (the trace's last column is 11.96 weeks), 8 mg/kg anti-IL-6R\u03b1 intravenously every 4 weeks, at weeks 0, 4 and 8 (the deposit's Dose, which its week-0, week-4 and week-8 events add; DoseQ2W 0) (Kd 1 nmol/l, which the paper states it assigned the simulated antibody for this figure; the deposit ships 2.5 pmol/l (kIL6RUnbind 2.5 over kIL6RBind 1000) and the override raises the off-rate to 1000. Which rate carries the change is measured not to matter here: lowering the on-rate to 2.5 instead moves neither curve by more than 0.04 points)",
+     "species": "CRP____of_baseline",
+     "digitization": "figures/Dwivedi2014_figure3/fig3a.json",
+     "duration": 2008.0,
+     "steps": 2008,
+     "reported_units": "% of baseline",
+     "parameter_overrides": {
+      "Dose": 560.0,
+      "parameter_1": 0.0,
+      "mw1c4bc9c3_52ad_4ef7_bf7f_97b0e2101ead": 1000.0
+     },
+     "time_scale": {
+      "factor": 168.0,
+      "unit": "h",
+      "basis": "the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time > 672 for week 4 and > 1344 for week 8; 168 h to the week"
+     },
+     "assumption_qualified": true,
+     "rests_on_assumptions": [
+      "undeclared-time-unit-read-as-hours",
+      "body-weight"
+     ]
+    },
+    {
+     "claim_id": "fig3a-CRP-Q2W",
+     "quantity": "serum CRP as a percentage of its value at time 0 over the first 2,008 of the 2,016 hours Figure 3a plots (the trace's last column is 11.96 weeks), 8 mg/kg anti-IL-6R\u03b1 intravenously every 2 weeks, at weeks 0 to 10 (the deposit's DoseQ2W, which all six of its events add; Dose 0, since the week-0, 4 and 8 events add both) (Kd 1 nmol/l, which the paper states it assigned the simulated antibody for this figure; the deposit ships 2.5 pmol/l (kIL6RUnbind 2.5 over kIL6RBind 1000) and the override raises the off-rate to 1000. Which rate carries the change is measured not to matter here: lowering the on-rate to 2.5 instead moves neither curve by more than 0.04 points)",
+     "species": "CRP____of_baseline",
+     "digitization": "figures/Dwivedi2014_figure3/fig3a.json",
+     "duration": 2008.0,
+     "steps": 2008,
+     "reported_units": "% of baseline",
+     "parameter_overrides": {
+      "Dose": 0.0,
+      "parameter_1": 560.0,
+      "mw1c4bc9c3_52ad_4ef7_bf7f_97b0e2101ead": 1000.0
+     },
+     "time_scale": {
+      "factor": 168.0,
+      "unit": "h",
+      "basis": "the figure's x axis is weeks and the deposit runs in hours: it states no time unit, and its dosing events fire at time > 672 for week 4 and > 1344 for week 8; 168 h to the week"
+     },
+     "assumption_qualified": true,
+     "rests_on_assumptions": [
+      "undeclared-time-unit-read-as-hours",
+      "body-weight"
+     ]
+    }
+   ]
   }
  }
 }

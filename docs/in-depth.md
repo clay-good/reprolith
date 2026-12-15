@@ -12,8 +12,8 @@ reproduced, partially, or not — for each result, with the reason.
 
 That is what it is *for*, and it is worth being exact about how much of it is done today.
 
-Of the forty-two published certificates, **four** check a reconstruction against numbers read
-from one paper's own tables — one for each model that paper deposited. (Two more are checked
+Of the forty-three published certificates, **four** check a reconstruction against numbers read
+from one paper's own tables — one for each model that paper deposited. (Four more are checked
 against published numbers too, and the count below says which.) Between them they carry **two
 hundred claims**. One hundred and seventy are
 numbers the paper's own model reports in its tables: ten tissues at 500, 1000 and 1500 mg after a
@@ -68,7 +68,17 @@ compartment where the reconstruction is amount-based — so this is the first en
 by adopt-and-verify, with that limit on the certificate as this engine's rather than as the
 paper's, and deliberately not in the gap report an author reads under "fix before you submit".
 
-**Not one of the four is a clean pass, and the reason is a unit.** All four of this paper's
+**An eighth is a panel with no box around it.** Dwivedi et al. 2014's Figure 3a plots C-reactive
+protein, as a percentage of baseline, under placebo and an anti-IL-6R antibody dosed every four and
+every two weeks — on L-shaped axes with ticks drawn inward, which the colour trace could not locate
+until it gained an open-axes mode. BIOMD0000000537 reproduces all three curves, but not as shipped:
+the deposit runs the four-weekly arm at 300 mg with a 2.5 pmol/l affinity, and the figure is 560 mg
+at the 1 nmol/l the paper states, so each claim states those settings. Two of them are Reprolith's
+readings and are recorded as load-bearing assumptions: the 70 kg body weight behind 560 mg, and the
+deposit's clock, which declares no unit while its dosing events are written in hours. Only the
+placebo curve rests on neither, so it is the only unqualified pass.
+
+**Not one of the metformin four is a clean pass, and the reason is a unit.** All four of that paper's
 deposited models declare their time unit as 3600·10² seconds — one hundred hours. An area read off
 such a model is, by the model's own units, in nmol·(100 h)/mL, where every table the paper prints
 says nmol·h/mL. A **time to peak** is the same statement with nothing else in it: read entirely in
@@ -133,8 +143,8 @@ model's maximal growth rate of **0.873922**, which the publication that distribu
 reports — that certificate also carries the **essential genes and reactions** of the same model,
 checked element for element against COBRApy's single-deletion answer — and the seven basin sizes
 Li et al. 2004 publish for the yeast cell-cycle network, how many initial states reach each of its
-steady states, all seven reproduced exactly. Nine against a
-publication, then — counting the two acetaminophen models' figures and the FAAH inhibitor's — and thirty-three against a tool or against mathematics — one certificate, the
+steady states, all seven reproduced exactly. Ten against a
+publication, then — counting the two acetaminophen models' figures, the FAAH inhibitor's and the anti-IL-6R antibody's — and thirty-three against a tool or against mathematics — one certificate, the
 E. coli core one, in both counts, because its growth rate is a publication's number and its two
 essential sets are COBRApy's answers for the same file —
 counted from the certificates themselves by `tests/test_reference_provenance.py`, because this
@@ -658,7 +668,7 @@ With the extra installed the full loop runs end to end: a dossier compiles to SB
 scope-flagged certificate. The blind PK/PD self-validation set lives in
 [`datasets/pkpd_test_set.json`](../datasets/pkpd_test_set.json), labelled from BioModels'
 curation status — which is also the accession prefix, so read that run as evidence of abstention
-discipline (24 abstentions, and five verdicts stricter than their label — a withheld pass, never
+discipline (23 abstentions, and six verdicts stricter than their label — a withheld pass, never
 a false one) rather than of blind classification skill; the dataset and
 [docs/self-validation.md](self-validation.md) both spell out why.
 
@@ -897,7 +907,7 @@ That last number is the ranking, so the value four published results rest on is 
 you see and not the twentieth.
 
 It says how much of the corpus each value reaches, because a count of unreviewed values read
-against the size of the repository is its own overstatement: three values under **4 of the 42**
+against the size of the repository is its own overstatement: five values under **5 of the 43**
 standing certificates, not under all of them.
 
 It prints in two parts, and the second is the one worth reading first — or it did. It is where

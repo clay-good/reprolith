@@ -167,7 +167,7 @@ def test_the_front_page_claims_no_clean_pass_while_no_certificate_is_one() -> No
         return  # a clean pass exists again; the page is free to say so, and should.
     for overstatement in ("clean, unqualified pass", "first in this class to come back"):
         assert overstatement not in _README, overstatement
-    assert "Not one of the four is a clean pass" in _README
+    assert "Not one of the metformin four is a clean pass" in _README
 
 
 _WORDED = {
