@@ -12,7 +12,7 @@ reproduced, partially, or not — for each result, with the reason.
 
 That is what it is *for*, and it is worth being exact about how much of it is done today.
 
-Of the forty-six published certificates, **four** check a reconstruction against numbers read
+Of the forty-seven published certificates, **five** check a reconstruction against numbers read
 from one paper's own tables — one for each model that paper deposited. (Seven more are checked
 against published numbers too, and the count below says which.) Between them they carry **two
 hundred claims**. One hundred and seventy are
@@ -710,8 +710,9 @@ With the extra installed the full loop runs end to end: a dossier compiles to SB
 scope-flagged certificate. The blind PK/PD self-validation set lives in
 [`datasets/pkpd_test_set.json`](../datasets/pkpd_test_set.json), labelled from BioModels'
 curation status — which is also the accession prefix, so read that run as evidence of abstention
-discipline (20 abstentions, and eight verdicts stricter than their label — a withheld pass, never
-a false one) rather than of blind classification skill; the dataset and
+discipline (19 abstentions, eight verdicts stricter than their label — a withheld pass, never
+a false one, and one stronger, on a non-curated deposit certified against its own paper's figure)
+rather than of blind classification skill; the dataset and
 [docs/self-validation.md](self-validation.md) both spell out why.
 
 Constraint-based (FBA) models reproduce a different kind of claim — an optimization outcome, not
@@ -949,7 +950,7 @@ That last number is the ranking, so the value four published results rest on is 
 you see and not the twentieth.
 
 It says how much of the corpus each value reaches, because a count of unreviewed values read
-against the size of the repository is its own overstatement: six values under **7 of the 46**
+against the size of the repository is its own overstatement: six values under **7 of the 47**
 standing certificates, not under all of them.
 
 It prints in two parts, and the second is the one worth reading first — or it did. It is where

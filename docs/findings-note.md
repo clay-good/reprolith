@@ -7168,3 +7168,24 @@ pass is worth. With the strokes ignored, both fail. At half the dose, or 1.4 tim
 From 0.7 to 1.3 times the dose they pass, because the digitized-figure band is wide against tails that are
 small on a 1,400 nmol/l axis. The figure checks the regimen's shape and its peaks to about 30%, and no
 closer. Blocked goes from 21 to 20.
+
+## A guard that refused a dose, and a label that was never a verdict (2026-12-15)
+
+Koeller et al. 2021's ICG deposit gives its bolus through a **rate rule** on `IVDOSE_icg`. The override
+guard refused it, on the ground that a parameter a rule determines is recomputed and the override
+would not take. That is true of an *assignment* rule and false of a rate rule, whose target keeps its
+own value as the rule's initial condition: the refusal rejected an override that moves the venous peak
+from 18.6 to 74.3 umol/l. The guard now filters on `isAssignment()`, and the regression test checks
+both directions — that the value lands in the document, and that the run moves with it, because a
+guard loosened on an argument alone is how an override that does not take gets published as one that
+did. The same shape sits in `_carry_state_forward`, where over-refusal only stops a run rather than
+publishing something false; it is left alone and recorded here rather than changed unmeasured.
+
+The certificate that followed is the corpus's first verdict **stronger** than its label, which the
+agreement report calls a false pass and which is published under that name. The label is BioModels
+curation status and this is a `MODEL` accession: it records that nobody curated the deposit, not that
+the deposit fails. Ten of the thirty-one entries carry a label of that kind, and until now every one
+of them was blocked, so the question never arose. The detector was not loosened to make the sentence
+go away — `reprolith self-validation` still prints 'a false pass' — and the page that used to claim
+'no false pass' now names the entry and states what its label is worth. A reader can check: the
+certificate, the reading, the image and the controls are all committed.

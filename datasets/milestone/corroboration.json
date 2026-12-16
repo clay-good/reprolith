@@ -3265,5 +3265,22 @@
     ],
     "overrides": {},
     "prior_administrations": []
+  },
+  "MODEL2301090001:fig2g-ICG-2.0mgkg": {
+    "distance_at_most": 1e-06,
+    "engine_independent": true,
+    "engine_versions": [
+      "4.46.300 (Source)",
+      "2.7.0"
+    ],
+    "engines": [
+      "copasi",
+      "roadrunner"
+    ],
+    "overrides": {
+      "BW": 64.8,
+      "IVDOSE_icg": 129.6
+    },
+    "prior_administrations": []
   }
 }

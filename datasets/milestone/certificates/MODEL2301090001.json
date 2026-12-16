@@ -1,0 +1,39 @@
+{
+  "assessments": [
+    {
+      "assumption_qualified": false,
+      "claim_id": "fig2g-ICG-2.0mgkg",
+      "discrepancy": "normalized distance 0.0230, worst point 0.0582 of reference scale (pass budget 0.4000)",
+      "fault_hypothesis": null,
+      "implicated": null,
+      "level": "simulation",
+      "method": "curve-normalized-distance",
+      "protocol": "duration=62.0, steps=248, read=[Cve_icg] curve, judged over [2.0, 62.0], overrides: IVDOSE_icg=129.6, BW=64.8",
+      "quantity": "venous plasma ICG, umol/l, over the first 62 minutes after a 2.0 mg/kg bolus (Figure 2G, red line): IVDOSE_icg set to 129.6 mg and BW to 64.8 kg, the deposit shipping 0 mg at its 75 kg reference adult, because the paper's Table 1 gives 64.8 kg for Meijer et al. 1988, whose protocol this panel simulates. The comparison starts at minute 2, the first column clear of the box's edge: the bolus is given over 5 s and its whole rise is drawn inside the covered edge.",
+      "reference_kind": "digitized-figure",
+      "root_cause": null,
+      "source_location": "Koeller et al. 2021, Fig 2G (simulated venous ICG after 0.5, 1.0 and 2.0 mg/kg), venous ICG, 2.0 mg/kg (red line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, covered box; tick labels read by eye); 96 points, its own interpolation spending 11% of the pass budget); read in umol/l and converted to mmol/l by x0.001 (the figure's y axis is umol/l and the deposit states this species in mmole per litre, the unit the comparison is made in; 1 umol/l is 0.001 mmol/l)",
+      "tolerance": "reproduced<=0.2, partial<=0.4 (class-default)",
+      "tolerance_source": "class-default",
+      "verdict": "reproduced"
+    }
+  ],
+  "assumptions": [],
+  "engine_pin": {
+    "algorithm": "deterministic-lsoda (judge rev b5dca65fcfc9)",
+    "engine": "copasi",
+    "version": "4.46.300 (Source)"
+  },
+  "gap_report": [],
+  "overall": "reproduced",
+  "paper": {
+    "doi": "10.3389/fphys.2021.730418",
+    "pubmed_id": null,
+    "title": "Koeller2021 - PBPK model of ICG liver function tests"
+  },
+  "scope": {
+    "human": "This certificate attests only to the computational reproducibility of the paper's own results. It makes no claim about biological correctness, model appropriateness, or fitness for any clinical or therapeutic decision.",
+    "machine": "reproducible-not-correct-not-clinical"
+  },
+  "supersedes": null
+}

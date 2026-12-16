@@ -1,0 +1,36 @@
+{
+  "assumptions": [],
+  "engine_pin": {
+    "algorithm": "deterministic-lsoda (judge rev b5dca65fcfc9)",
+    "engine": "copasi",
+    "version": "4.46.300 (Source)"
+  },
+  "entry": "MODEL2301090001",
+  "mismatches": null,
+  "model": {
+    "detected_format": "sbml",
+    "filename": "worked_examples/Koeller2021_ICG_body.xml",
+    "validates": true
+  },
+  "non_reconstructable": [],
+  "origin": "author-supplied",
+  "recipe": [
+    {
+      "claim_id": "fig2g-ICG-2.0mgkg",
+      "metric": "curve",
+      "output": "[Cve_icg]",
+      "parameter_overrides": {
+        "BW": 64.8,
+        "IVDOSE_icg": 129.6
+      },
+      "protocol": "Koeller et al. 2021, Fig 2G (simulated venous ICG after 0.5, 1.0 and 2.0 mg/kg), venous ICG, 2.0 mg/kg (red line) (digitized from the figure with scripts/digitize_figure_panels.py (colour trace, covered box; tick labels read by eye); 96 points, its own interpolation spending 11% of the pass budget); read in umol/l and converted to mmol/l by x0.001 (the figure's y axis is umol/l and the deposit states this species in mmole per litre, the unit the comparison is made in; 1 umol/l is 0.001 mmol/l)",
+      "steps": 248,
+      "time_span": "0-62",
+      "window": [
+        2.0,
+        62.0
+      ]
+    }
+  ],
+  "source_dossier": "MODEL2301090001"
+}

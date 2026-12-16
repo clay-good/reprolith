@@ -422,9 +422,7 @@
   },
   {
    "carried_from": "an earlier run; this one reached HTTP Error 503: Service Temporarily Unavailable",
-   "entries": [
-    "MODEL2301090001"
-   ],
+   "entries": [],
    "error": "HTTP Error 503: Service Temporarily Unavailable",
    "figures": [
     {
@@ -502,7 +500,10 @@
    ],
    "license": "cc by",
    "paper": "Koeller et al. 2021 \u2014 ICG liver function PBPK",
-   "pmcid": "PMC8646028"
+   "pmcid": "PMC8646028",
+   "read": [
+    "MODEL2301090001"
+   ]
   },
   {
    "carried_from": "an earlier run; this one reached HTTP Error 503: Service Temporarily Unavailable",

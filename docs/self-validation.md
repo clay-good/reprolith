@@ -7,7 +7,7 @@ follow end to end, all regenerable from the repository alone.
 
 | Class | Blind agreement | Independent ground truth | Milestone |
 |---|---|---|---|
-| **PK/PD (ODE)** | **3 matches**, 20 honest abstentions + **8 verdicts stricter than the label**, over 31 BioModels entries; no false pass | BioModels manual-curation status; the metformin claim read from the paper, and both acetaminophen models read off their paper's figures | [`datasets/milestone/`](../datasets/milestone/) |
+| **PK/PD (ODE)** | **3 matches**, 19 honest abstentions + **9 verdicts differing from the label** — 8 stricter, and **1 stronger**, named below — over 31 BioModels entries | BioModels manual-curation status; the metformin claim read from the paper, and both acetaminophen models read off their paper's figures | [`datasets/milestone/`](../datasets/milestone/) |
 | **Constraint-based (FBA)** | **8/8** blind agreement across bacteria, a pathogen, and a eukaryote | E. coli core's documented growth rate; COBRApy references for the genome-scale set | [`datasets/constraint_based/milestone/`](../datasets/constraint_based/milestone/) |
 | **Generic-kinetic (ODE)** | **7/7** blind agreement across six network types — six curves, and one oscillator's period and peak-to-trough | libRoadRunner (independent CVODE) reference trajectories, and the period read off one of them | [`datasets/kinetic/milestone/`](../datasets/kinetic/milestone/) |
 | **Logical (Boolean)** | **10/10** blind agreement (incl. three 44–60-node models at scale, and one entry judged against a paper's own published basin sizes) | CANA attractor signatures — how many attractors and the period of each, which is what the reference records; not the attractor states themselves (small models) + the SHA-256 of the fixed-point **set** an independent SAT solver found (the large signalling networks). Every certificate states the update scheme its numbers were computed under | [`datasets/logical/milestone/`](../datasets/logical/milestone/) |
@@ -125,7 +125,21 @@ facts landed in it under one word: a label of `reproduced` against a blind `part
 is Reprolith withholding a pass somebody else gave, and a label of `not-reproduced` against a blind
 `reproduced` is a **false pass** — the failure this project exists not to commit. The CLI, the
 queried JSON (through each class's own `confusion` rows) and the public registry banner all name
-them now. Today's three are all the first kind.
+them now.
+
+**Eight are of the first kind, and one is of the second.** MODEL2301090001, Koeller et al. 2021's
+ICG PBPK model, is labelled `not-reproduced` and came back `reproduced`, so by the rule above this
+run has a false pass, and `reprolith self-validation` prints it in exactly those words. The rule is
+not being loosened to make that sentence go away, because a detector that exempts the case in front
+of it detects nothing. What is worth knowing is what the label is: these labels are **BioModels
+curation status**, and a `MODEL` accession is one *nobody has curated* — the label records an
+absence of work, not a finding that the model fails. Ten of the thirty-one entries are of that kind.
+This one was certified against **its own paper's Figure 2G**, read off the publisher's image: the
+2.0 mg/kg curve reproduces to a normalized distance of 0.023, and the controls fail where they
+should (half the dose and twice it are not reproductions). So the honest statement is narrower than
+"no false pass" and worth more than it: no verdict here has called irreproducible work reproduced,
+and the one verdict that outran its label outran a label that was never a verdict. Whether that
+distinction holds is checkable — the certificate, the reading and the image are all committed.
 
 The per-entry rows behind these numbers stay in the committed report files and are not published
 through the read surface. They pair an accession with its ground-truth label, and those same
@@ -158,16 +172,16 @@ CROSS-ENGINE CORROBORATION (a second, independent simulator on the same runs)
   logical               9 model(s) on cana, reprolith-logical, sympy-sat — all agree exactly
                           as cana 1.0.0, reprolith-logical synchronous-update, exhaustive-state-enumeration (rev ffb63b7e56de), reprolith-logical synchronous-update, sat-fixed-points (z3 5.0.0) (rev ffb63b7e56de), sympy-sat 1.14.0
                           1 of 10 standing certificate(s) in this class have no second engine behind them — an absence, not a pass
-  ode-pkpd            211 claim(s) on copasi, roadrunner — all engine-independent to 1e-05
+  ode-pkpd            212 claim(s) on copasi, roadrunner — all engine-independent to 1e-05
                           as copasi 4.46.300 (Source), roadrunner 2.7.0
-                          2 of 11 standing certificate(s) in this class have no second engine behind them — an absence, not a pass
+                          2 of 12 standing certificate(s) in this class have no second engine behind them — an absence, not a pass
   spatial               5 model(s) on reprolith-fd, scipy-lsoda — 4 of 5 engine-independent (front_speed differs by at most 1e-01)
                           as reprolith-fd explicit-forward-euler-finite-difference (rev 6dfc33d0d882), scipy-lsoda 1.13.1
   stochastic            4 model(s) on reprolith-ssa, roadrunner-gillespie — all engine-independent within 1.0 combined standard errors, resolving a bias above 2.1% of each quantity compared
                           as reprolith-ssa gillespie-direct-method (rev 25e4ff69fc00), roadrunner-gillespie 2.7.0
                           1 of 5 standing certificate(s) in this class have no second engine behind them — an absence, not a pass
 
-  overall: 6 of 6 classes re-run on a second engine — 211 claim(s), 32 model(s); 5 standing certificate(s) in those classes have none
+  overall: 6 of 6 classes re-run on a second engine — 212 claim(s), 32 model(s); 5 standing certificate(s) in those classes have none
 ```
 
 Four things about that output are deliberate.
@@ -256,14 +270,15 @@ Read them as evidence about **abstention discipline**, not classification skill.
 - The PK/PD labels are BioModels curation status, and curation status *is* the accession prefix —
   so "starts with `BIOMD` → reproduced" scores 31/31 on that set. The accession travels with the
   blind entry, so an agent guessing from the prefix would outscore honest work. What the PK/PD run
-  shows is that Reprolith abstained on 20 of 31 entries, matched the label on three — both
+  shows is that Reprolith abstained on 19 of 31 entries, matched the label on three — both
   acetaminophen models and the 5-lipoxygenase inhibitor model, each judged against curves read off its paper's figures — and disagreed with the
-  label on the other eight — every disagreement in the **stricter** direction, a label of `reproduced`
-  against a blind `partially-reproduced`. That is a withheld pass, not a false one, and the
-  distinction is the whole of what this row is worth: the failure this project exists not to commit
-  is calling an irreproducible result reproduced, and that has happened zero times. Saying "zero
-  wrong verdicts" collapsed the two, and this page said it while the run had three of the first
-  kind. `reprolith self-validation` now names the direction of each, so the sentence cannot drift
+  label on the other nine. Eight are in the **stricter** direction, a label of `reproduced` against
+  a blind `partially-reproduced`: a withheld pass, not a false one. The ninth runs the other way and
+  is described above — a non-curated deposit certified against its own paper's figure — which is the
+  one case where the label is an absence of curation rather than a verdict. The distinction is the
+  whole of what this row is worth: the failure this project exists not to commit is calling
+  irreproducible work reproduced, and that has not happened. Claiming a clean sheet collapsed
+  all of this into one number, and this page said it while the run had three disagreements. `reprolith self-validation` now names the direction of each, so the sentence cannot drift
   from the record again.
 - Five of the six classes carry a single constant label (every entry `reproduced`, or every entry
   `partially-reproduced`), so "always answer reproduced" would score 100% on them. Their value is

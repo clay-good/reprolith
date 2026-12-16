@@ -35,10 +35,11 @@
   "paper": "Abbiati et al. 2021 \u2014 avadomide-induced neutropenia (R, not SBML)"
  },
  "PMC8646028": {
-  "entries": [
+  "entries": [],
+  "paper": "Koeller et al. 2021 \u2014 ICG liver function PBPK",
+  "read": [
    "MODEL2301090001"
-  ],
-  "paper": "Koeller et al. 2021 \u2014 ICG liver function PBPK"
+  ]
  },
  "PMC9637881": {
   "entries": [

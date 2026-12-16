@@ -2,7 +2,8 @@
   "agreement_rate": 0.0967741935483871,
   "agreements": 3,
   "confusion": {
-    "not-reproduced->blocked": 10,
+    "not-reproduced->blocked": 9,
+    "not-reproduced->reproduced": 1,
     "reproduced->blocked": 10,
     "reproduced->partially-reproduced": 8,
     "reproduced->reproduced": 3
@@ -164,7 +165,7 @@
       "source": "BioModels manual-curation status. See Tiwari et al. 2021, 'Reproducibility in systems biology modelling', Mol Syst Biol (doi:10.15252/msb.20209982): ~49% of published models did not reproduce from the manuscript, and these remained outside the curated branch. Curation status is therefore an independent reproducibility signal, not Reprolith's own verdict."
     },
     {
-      "actual": "blocked",
+      "actual": "reproduced",
       "agree": false,
       "entry": "MODEL2301090001",
       "expected": "not-reproduced",

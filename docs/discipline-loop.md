@@ -32,16 +32,16 @@ a category that exists because a spec demands it must not read as loop experienc
 Only the PK/PD run disagrees with its labels at all; the other five classes agree everywhere. Three
 of its thirty-one entries match — both acetaminophen models Sluka et al. 2016 deposited and the
 5-lipoxygenase inhibitor model Demin et al. 2013 deposited, each judged against curves read off
-its paper's figures — twenty abstain, and eight entries that are judged come back
+its paper's figures — nineteen abstain, and nine entries that are judged come back
 stricter than their label.
 
-- **20 abstentions**, all one note, traced to **ingestion**: Reprolith holds no extracted claims
+- **19 abstentions**, all one note, traced to **ingestion**: Reprolith holds no extracted claims
   for these papers, so there was nothing to reproduce and no model was run — the run abstains, and a
   `blocked` verdict can never equal a `reproduced` label. (This said "the shipped artifact carries
   no machine-checkable claim" until a regression audit noticed the code had been corrected and its
   two explanatory documents had not: nothing is fetched or opened on that path.) Recorded as *explained*, not fixed — closing them needs each paper's claims
   read from the manuscript (tasks 2.1–2.3), not a tolerance or oracle change.
-- **8 more-careful verdicts** — every metformin model that paper deposited; Benson et al.
+- **9 verdicts differing from the label** — eight of them more careful. Every metformin model that paper deposited; Benson et al.
   2014's FAAH-inhibitor model, whose six read curves include two the worst point of a steep
   descent puts outside the band; and Dwivedi et al. 2014's anti-IL-6R model, whose two dosed
   curves of Figure 3a reproduce only at a body weight and a clock Reprolith read and records as

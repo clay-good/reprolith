@@ -19,7 +19,6 @@
     "MODEL2003190002",
     "MODEL2003190006",
     "MODEL2211040001",
-    "MODEL2301090001",
     "MODEL2301090002",
     "MODEL2412180001",
     "MODEL2412270001",
@@ -28,7 +27,7 @@
    "basis": "observed",
    "stage": "ingest",
    "resolution": "explained",
-   "note": "20 of the thirty-one PK/PD entries disagree with their BioModels label because Reprolith returned blocked, not because it judged the paper wrong. Reprolith holds no extracted claims for these papers, so the run reports run.NO_CLAIMS_REASON and abstains without fetching or opening anything; a blocked verdict can never equal a reproduced or not-reproduced label, which is what holds the raw agreement to 3 of 31 \u2014 the three matches are BIOMD0000000619 and BIOMD0000000624, the two models Sluka et al. 2016 deposited, whose Figures 4 and 6 were read off the published images and reproduced, and BIOMD0000000490, Demin et al. 2013's, whose Figure 3a's four zileuton curves reproduce with no assumption, and six entries come back stricter than their label, each for an assumption recorded in its own note. The reason text used to say the claims had not been extracted 'from the shipped model artifact', which named an inspection that never happened \u2014 no artifact is read on this path at all. Explained rather than fixed: the responsible stage is ingestion, and the missing input is each paper's targetable claims read from its manuscript, which is not automated.",
+   "note": "19 of the thirty-one PK/PD entries disagree with their BioModels label because Reprolith returned blocked, not because it judged the paper wrong. Reprolith holds no extracted claims for these papers, so the run reports run.NO_CLAIMS_REASON and abstains without fetching or opening anything; a blocked verdict can never equal a reproduced or not-reproduced label, which is what holds the raw agreement to 3 of 31 \u2014 the three matches are BIOMD0000000619 and BIOMD0000000624, the two models Sluka et al. 2016 deposited, whose Figures 4 and 6 were read off the published images and reproduced, and BIOMD0000000490, Demin et al. 2013's, whose Figure 3a's four zileuton curves reproduce with no assumption, and six entries come back stricter than their label, each for an assumption recorded in its own note. The reason text used to say the claims had not been extracted 'from the shipped model artifact', which named an inspection that never happened \u2014 no artifact is read on this path at all. Explained rather than fixed: the responsible stage is ingestion, and the missing input is each paper's targetable claims read from its manuscript, which is not automated.",
    "evidence": [
     {
      "path": "python/reprolith/run.py",
@@ -632,6 +631,31 @@
      "path": "datasets/figures/Dwivedi2014_figure4/manifest.json",
      "quotes": [
       "\"vertical_strokes\": \"as extents\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pkpd-koeller-icg-stronger-than-its-label",
+   "kind": "disagreement",
+   "subjects": [
+    "MODEL2301090001"
+   ],
+   "basis": "observed",
+   "stage": "oracle",
+   "resolution": "explained",
+   "note": "Koeller et al. 2021's ICG liver-function PBPK deposit is labelled 'not-reproduced' and comes back 'reproduced' \u2014 the only verdict in this corpus stronger than its label, which the agreement report calls a false pass and which is published under that name rather than exempted. The label is BioModels curation status and this is a MODEL accession, so it records that nobody curated the deposit, not that the deposit fails. The certificate judges the 2.0 mg/kg bolus of the paper's own Figure 2G, read off the publisher's image: normalized distance 0.023, worst point 0.058, no assumption, the deposit declaring its own minute clock. Controls fail where they should \u2014 half the dose is partial and twice it fails \u2014 so the figure is discriminating, within 0.7 to 1.3 times the stated dose. Explained, not fixed: the detector stays strict and the case is named.",
+   "evidence": [
+    {
+     "path": "datasets/milestone/certificates/MODEL2301090001.json",
+     "quotes": [
+      "\"overall\": \"reproduced\""
+     ]
+    },
+    {
+     "path": "docs/self-validation.md",
+     "quotes": [
+      "MODEL2301090001"
      ]
     }
    ]

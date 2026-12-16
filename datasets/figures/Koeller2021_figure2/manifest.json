@@ -1,0 +1,65 @@
+{
+ "image": "fphys-12-730418-g0002.jpg",
+ "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8646028/supplementaryFiles",
+ "description": "Koeller et al. 2021, Figure 2G: the ICG PBPK model's simulated venous concentration after 0.5, 1.0 and 2.0 mg/kg boluses, drawn over Meijer et al. 1988's data. The image is the publisher's JPEG, unmodified (CC BY 4.0). Its box is grey (0.39 of black, measured) and the three boluses' rises are drawn up its left edge, which shows in 93 of 140 rows; the 'box-covered' mode measures that edge from where the uncovered bottom edge starts. Its x ticks are one row long with the labels four rows below the axis, so the tick band is stated as two rows deep. The 0 and 70 minute ticks are the box's corners and are not searched for. Tick labels read by eye: 10-60 min by 10, and 0-80 umol/l by 20. The legend inside the panel is blanked. Each simulated line shares its colour with its dataset's dashed line and square markers. The red line reads clean, because its markers sit below it and those columns are skipped. The green and blue lines read 1.3-1.7 umol/l high from 10 to 40 min, where their markers sit on them, so both are read and not claimed.",
+ "defaults": {
+  "digitizer": "scripts/digitize_figure_panels.py (colour trace, covered box; tick labels read by eye)",
+  "x_unit": "min",
+  "y_unit": "umol/l",
+  "axes": "box-covered",
+  "tick_band_px": 2
+ },
+ "panels": [
+  {
+   "panel": "2G",
+   "figure": "Koeller et al. 2021, Fig 2G (simulated venous ICG after 0.5, 1.0 and 2.0 mg/kg)",
+   "crop": [
+    360,
+    165,
+    530,
+    335
+   ],
+   "x_ticks": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+   ],
+   "y_ticks": [
+    0,
+    20,
+    40,
+    60,
+    80
+   ],
+   "blank": [
+    [
+     70,
+     8,
+     165,
+     62
+    ]
+   ],
+   "reading": "fig2g.json",
+   "series": [
+    {
+     "claim": "fig2g-ICG-0.5mgkg",
+     "curve": "venous ICG, 0.5 mg/kg (green line)",
+     "colour": "#2E8B2E"
+    },
+    {
+     "claim": "fig2g-ICG-1.0mgkg",
+     "curve": "venous ICG, 1.0 mg/kg (blue line)",
+     "colour": "#3050F0"
+    },
+    {
+     "claim": "fig2g-ICG-2.0mgkg",
+     "curve": "venous ICG, 2.0 mg/kg (red line)",
+     "colour": "#F02020"
+    }
+   ]
+  }
+ ]
+}

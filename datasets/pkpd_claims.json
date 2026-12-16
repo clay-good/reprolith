@@ -3802,6 +3802,37 @@
      "judged_from": 30.0
     }
    ]
+  },
+  "MODEL2301090001": {
+   "model_file": "worked_examples/Koeller2021_ICG_body.xml",
+   "paper": {
+    "title": "Koeller2021 - PBPK model of ICG liver function tests",
+    "doi": "10.3389/fphys.2021.730418"
+   },
+   "duration": 62.0,
+   "steps": 248,
+   "claims": [],
+   "figure_claims": [
+    {
+     "claim_id": "fig2g-ICG-2.0mgkg",
+     "quantity": "venous plasma ICG, umol/l, over the first 62 minutes after a 2.0 mg/kg bolus (Figure 2G, red line): IVDOSE_icg set to 129.6 mg and BW to 64.8 kg, the deposit shipping 0 mg at its 75 kg reference adult, because the paper's Table 1 gives 64.8 kg for Meijer et al. 1988, whose protocol this panel simulates. The comparison starts at minute 2, the first column clear of the box's edge: the bolus is given over 5 s and its whole rise is drawn inside the covered edge.",
+     "species": "Cve_icg",
+     "digitization": "figures/Koeller2021_figure2/fig2g.json",
+     "duration": 62.0,
+     "steps": 248,
+     "judged_from": 2.0,
+     "reported_units": "umol/l",
+     "parameter_overrides": {
+      "IVDOSE_icg": 129.6,
+      "BW": 64.8
+     },
+     "value_scale": {
+      "factor": 0.001,
+      "unit": "mmol/l",
+      "basis": "the figure's y axis is umol/l and the deposit states this species in mmole per litre, the unit the comparison is made in; 1 umol/l is 0.001 mmol/l"
+     }
+    }
+   ]
   }
  }
 }

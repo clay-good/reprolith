@@ -706,8 +706,16 @@ def _apply_overrides(sbml: str, overrides: tuple[tuple[str, float], ...]) -> str
     # threefold. What remains is a real gap — an override the certificate reports without saying an
     # event may overwrite it — but closing it needs the trigger evaluated over the protocol window,
     # not a name lookup, so it is recorded in docs/findings-note.md rather than guessed at here.
+    # A *rate* rule is deliberately not on this list either, and for a different reason than an
+    # event: the solver integrates it from the parameter's own value, which is therefore the rule's
+    # initial condition and is read on every run. Koeller et al. 2021's ICG deposit gives its bolus
+    # that way — `IVDOSE_icg` falls under a rate rule as the injected dose enters the blood — and
+    # refusing it rejected an override that moves the peak from 18.6 to 74.3 umol/l. An initial
+    # assignment on the same symbol does make the value inert, and is still refused below.
     determined = {
-        model.getRule(i).getVariable() for i in range(model.getNumRules())
+        model.getRule(i).getVariable()
+        for i in range(model.getNumRules())
+        if model.getRule(i).isAssignment()
     } | {
         model.getInitialAssignment(i).getSymbol()
         for i in range(model.getNumInitialAssignments())

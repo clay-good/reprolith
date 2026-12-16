@@ -203,6 +203,45 @@ def _faint_open_axes(ink: np.ndarray) -> tuple[float, float, float, float, float
     return top, bottom, left, right, x_dark, y_dark
 
 
+def _covered_box(ink: np.ndarray) -> tuple[float, float, float, float, float, float]:
+    """:func:`_frame` for a box whose left edge the curves are drawn over, and how dark it is.
+
+    A figure whose lines all start with a bolus draws each one's rise up the box's left edge, and
+    the coloured strokes hide the grey line under them: on Koeller et al. 2021's Figure 2G that
+    edge is inked down 93 of its 140 rows, short of the share a frame edge must clear, so
+    :func:`_frame` finds the top, the bottom and the right edge and no left one. The bottom edge is
+    not covered, and it starts where the box's corner is, so the left edge is measured there: the
+    first column of the bottom edge's run, followed outward from its middle at half its darkness.
+    The box's darkness is measured along its uncovered edges — the bottom for the x ticks, the
+    right for the y ticks — the same median of the darkest of three that
+    :func:`_faint_open_axes` takes. Returns ``(top, bottom, left, right, x_dark, y_dark)``.
+    """
+    height, width = ink.shape
+    # The rows and the right edge as :func:`_frame` finds them, one pixel wide: summed across three
+    # as :func:`_faint_open_axes` does, the legend's and the tick labels' text rows clear the
+    # threshold too, and the bottom edge is no longer the last run.
+    rows = _runs(ink.sum(axis=1), _FRAME_SHARE * width * 0.5)
+    cols = _runs(ink.sum(axis=0), _FRAME_SHARE * height * 0.5)
+    if len(rows) < 2 or not cols:
+        raise ValueError(f"no covered box found: rows {rows}, columns {cols}")
+    top, bottom, right = rows[0], rows[-1], cols[-1]
+    near_x = slice(max(int(round(bottom)) - 1, 0), int(round(bottom)) + 2)
+    near_r = slice(max(int(round(right)) - 1, 0), int(round(right)) + 2)
+    along_x = ink[near_x, :].max(axis=0)
+    along_r = ink[:, near_r].max(axis=1)
+    # The right half of the bottom edge is box, whatever the left half is: the edge is measured
+    # there and followed left from its middle.
+    middle = int(right) // 2
+    x_dark = float(np.median(along_x[middle: int(right) - 2]))
+    y_dark = float(np.median(along_r[int(top) + 2: int(bottom) - 2]))
+    if min(x_dark, y_dark) <= 0.05:
+        raise ValueError(f"the box measured no darker than the paper: {x_dark:.2f}, {y_dark:.2f}")
+    left = float(_line_end(along_x / x_dark, middle, -1))
+    if right - left < _FRAME_SHARE * width * 0.5:
+        raise ValueError(f"the box's bottom edge runs only from column {left:g} to {right:g}")
+    return top, bottom, left, right, x_dark, y_dark
+
+
 def _covered_open_axes(ink: np.ndarray) -> tuple[float, float, float, float, float, float, int]:
     """:func:`_open_axes` for a y axis the curves are drawn over, and where it shows.
 
@@ -510,6 +549,8 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     covered = panel.get("axes") == "open-covered"
     if panel.get("axes") == "open-faint":
         top, bottom, left, right, x_dark, y_dark = _faint_open_axes(ink)
+    elif panel.get("axes") == "box-covered":
+        top, bottom, left, right, x_dark, y_dark = _covered_box(ink)
     elif covered:
         top, bottom, left, right, x_dark, y_dark, stub_end = _covered_open_axes(ink)
     elif open_axes:
@@ -567,7 +608,11 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
         # 246-247 over an axis at 248-250, and the black band, 243-246, saw half of one.
         x_band = slice(row - 4, row)
     else:
-        x_band = slice(row - 6, row - 2) if x_inside else slice(row + 1, row + 5)
+        # Outward ticks four rows deep unless the manifest states otherwise: on Koeller et al.
+        # 2021's Figure 2G they are one row long and the labels start four rows below the axis,
+        # so a four-row band reads the labels' tops as eleven ticks for eight labels.
+        depth = int(panel.get("tick_band_px", 4))
+        x_band = slice(row - 6, row - 2) if x_inside else slice(row + 1, row + 1 + depth)
     x_profile = ink[x_band, x_lo:x_hi].sum(axis=0)
     if x_dark < 1.0 or y_dark < 1.0:
         # A faint axis is anti-aliased across three pixels, so the band's first row lies on its
@@ -577,6 +622,14 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
         # taken off before the threshold is applied.
         y_profile = y_profile - np.median(y_profile)
         x_profile = x_profile - np.median(x_profile)
+    if panel.get("axes") == "box-covered":
+        # A one-pixel tick that falls between two columns is drawn half as dark in each: on Koeller
+        # et al. 2021's Figure 2G the 50-minute tick reads grey 182 and 186 in columns 123 and 124,
+        # where the other ticks read 149-155 in one, and neither half clears the threshold. Summing
+        # each position with its neighbours gathers a split tick back into one and leaves a whole
+        # one's centre where it was, since its neighbours add the same on both sides.
+        y_profile = np.convolve(y_profile, np.ones(3), "same")
+        x_profile = np.convolve(x_profile, np.ones(3), "same")
     y_ticks = [y_lo + c for c in _runs(y_profile, 0.8 * y_dark)]
     x_ticks = [x_lo + c for c in _runs(x_profile, 0.8 * x_dark)]
     xa, xb = _calibrate(x_ticks, panel["x_ticks"], f"panel {panel['panel']} x")
@@ -643,7 +696,7 @@ def read_panel(image: np.ndarray, panel: dict[str, Any]) -> tuple[dict[str, Any]
     series_out, report = [], {"panel": panel["panel"], "frame_px": [top, bottom, left, right],
                               "x_ticks_px": x_ticks, "y_ticks_px": y_ticks,
                               "blanked": blanked, "series": []}
-    if panel.get("axes") in ("open-faint", "open-covered"):
+    if panel.get("axes") in ("open-faint", "open-covered", "box-covered"):
         report["axis_darkness"] = {"x": round(x_dark, 3), "y": round(y_dark, 3)}
     if covered:
         # How much of the y axis the picture shows, which is what the corner was measured without.

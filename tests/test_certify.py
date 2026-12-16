@@ -745,3 +745,57 @@ def test_a_window_the_run_does_not_reach_is_refused_rather_than_answered() -> No
         _metric(times, values, "auc", (3.9, 4.1))
     # Two is the least that reads anything, and still reads it.
     assert _metric(times, values, "auc", (3.0, 4.0)) == pytest.approx(3.5)
+
+
+def test_a_rate_rules_target_is_overridable_because_the_solver_reads_its_value() -> None:
+    """The refusal above covers an *assignment* rule, whose target is recomputed. A rate rule's
+    target is not: the solver integrates it from the parameter's own value, so that value is the
+    rule's initial condition and the override takes.
+
+    Refusing it rejected a real dose. Koeller et al. 2021's ICG deposit gives its bolus through a
+    rate rule on `IVDOSE_icg`, and the whole venous curve scales with the value refused here. The
+    two directions are both checked: the override must land in the document, and the run must
+    move with it — a guard loosened on an argument alone is how an override that does not take
+    gets published as one that did.
+    """
+    pytest.importorskip(
+        "libsbml", reason="the optional 'engine' extra (python-libsbml) is not installed"
+    )
+    from reprolith.certify import _apply_overrides
+
+    dosed = """<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model id="bolus">
+    <listOfCompartments><compartment id="c" size="1" constant="true"/></listOfCompartments>
+    <listOfSpecies>
+      <species id="C" compartment="c" initialConcentration="0" hasOnlySubstanceUnits="false"
+               boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="DOSE" value="1" constant="false"/>
+      <parameter id="ka" value="2" constant="true"/>
+    </listOfParameters>
+    <listOfRules>
+      <rateRule variable="DOSE">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply><times/><apply><minus/><ci>ka</ci></apply><ci>DOSE</ci></apply>
+        </math>
+      </rateRule>
+      <rateRule variable="C">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply><times/><ci>ka</ci><ci>DOSE</ci></apply>
+        </math>
+      </rateRule>
+    </listOfRules>
+  </model>
+</sbml>"""
+    assert "7" in _apply_overrides(dosed, (("DOSE", 7.0),))
+
+    from reprolith.engine import simulate
+
+    pytest.importorskip("COPASI", reason="the optional 'engine' extra is not installed")
+    peaks = [
+        max(simulate(_apply_overrides(dosed, (("DOSE", d),)), "C", duration=4.0, steps=40)[1])
+        for d in (1.0, 7.0)
+    ]
+    assert peaks[1] == pytest.approx(7.0 * peaks[0], rel=1e-6)
